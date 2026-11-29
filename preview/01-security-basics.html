@@ -2394,11 +2394,11 @@ main{padding-top:26px}
       r.hidden=false;
     }
     if(EXP.work==="held")
-      row("y-work","held","is not enough, because your login asks for a second step");
+      row("y-work","held","is not enough, because you said your login asks for a second step");
     else if(EXP.work==="unsure")
       row("y-work","unsure","may be enough, because you said you would have to check");
     else if(EXP.work==="open")
-      row("y-work","open","opens your work account, because the login asks for nothing else");
+      row("y-work","open","opens your work account, because you said your login asks for nothing else");
     else document.getElementById("y-work").hidden=true;
 
     var d=document.getElementById("y-dwell");
