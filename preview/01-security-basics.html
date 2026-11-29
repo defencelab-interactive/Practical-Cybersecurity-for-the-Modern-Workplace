@@ -941,9 +941,12 @@ html{overflow-x:clip}
    No border, no card. Light type over the dark, on a soft plate with no edge,
    and a trail of dots back to her so it is plainly her talking. */
 .spkbox{position:absolute;inset:0;pointer-events:none}
+.spk.gone{opacity:0;pointer-events:none;transition:opacity .5s ease}
 .spk{position:absolute;width:300px;opacity:0;transform:translateY(8px);
  transition:opacity .45s ease,transform .45s ease;pointer-events:none}
 .spk.in{opacity:1;transform:none}
+/* .spk.in is still on a retired passage, so this has to come after it */
+.spk.in.gone,.spk.gone{opacity:0;pointer-events:none}
 /* no plate and no edge: the night is already dark enough to read light type
    on, and anything with a boundary turns back into a panel */
 .spk p{font-size:16.5px;line-height:1.6;color:#EAEDE9;
@@ -1357,15 +1360,15 @@ html.bigtouch .introgo{margin-top:16px}
 .introsay .who{margin-bottom:10px}
 .introsay p{color:var(--tn)}
 @media (min-width:900px){
-  .introwrap{max-width:1040px;display:grid;align-items:center;
-   grid-template-columns:minmax(0,1fr) auto;gap:0 40px}
+  /* Her words and the way on are one block, and she sits beside it rather
+     than off in the far corner with the button adrift under the middle of
+     the page. The two rows are the block; she spans both. */
+  .introwrap{max-width:900px;display:grid;align-items:center;
+   grid-template-columns:minmax(0,1fr) auto;gap:0 44px}
   .introsay{grid-column:1;grid-row:1;text-align:left}
-  .introsky{grid-column:2;grid-row:1;margin-bottom:0}
-  .intromap{grid-column:1 / -1;grid-row:2;margin-top:30px;padding-top:24px;
-   border-top:1px solid rgba(237,239,236,.09)}
-  .introgo{grid-column:1 / -1;grid-row:3;margin-top:22px}
-  .introowl .owl{width:230px}
-  .moon{width:300px;height:300px;top:-72px}
+  .introsky{grid-column:2;grid-row:1 / span 2;margin-bottom:0}
+  .introowl .owl{width:208px}
+  .moon{width:276px;height:276px;top:-66px}
 }
 @media (min-width:900px) and (max-height:625px){
   .introowl .owl{width:190px}
@@ -1399,6 +1402,9 @@ body:not(.begun) .shell{display:none}
 body.wide main{max-width:none;flex:1 1 auto;padding:0 clamp(20px,4vw,54px) 20px}
 body.wide .body-wrap{padding-right:0}
 .greet .go-on{width:100%;max-width:420px;margin-top:26px}
+@media (min-width:900px){
+  .greet .go-on{grid-column:1;grid-row:2;justify-self:start;margin-top:24px}
+}
 /* The moon was offset for a centred entrance where her column was the width
    of the page. On her own page she stands in a narrow column beside her
    words, so the moon goes behind her rather than out to one side. */
@@ -1868,7 +1874,7 @@ main{padding-top:26px}
       <div class="introsay">
         <div class="who">Edda</div>
         <p>I am Edda. You answered that one with nobody helping, which is how the rest of it goes: the question is yours, then I tell you what the same answer meant somewhere real.</p>
-        <p>A real company, real dates, and what it cost. I am not on every page.</p>
+        <p>Somewhere real is one company, one month of 2024, and what it actually cost them.</p>
       </div>
     </div>
   </section>
@@ -2523,10 +2529,10 @@ main{padding-top:26px}
       c:["What happened to it?"],
       p:["The page you are picturing belonged to <b>Change Healthcare</b>, which moves the paperwork between a doctor, a pharmacy and whoever pays. About a third of American patient records go through it.",
          "Somebody outside had a working employee password, and the page accepted it. To every system inside he was a trusted employee getting on with the job."]},
-   3:{w:"How long it took here",
-      c:["And nobody noticed?","What did it cost?"],
-      p:["Hold your answer against this one. <b>Nine days.</b> He read files, copied whole databases, learned where the valuable things were, and for everyone else it was an ordinary week.",
-         "On the ninth day <b>it all locked at once</b>, and a payment was demanded. Pharmacies could not check what a patient's insurance covered, and people went home without their prescription.",
+   3:{w:"Change Healthcare, February 2024",
+      c:["And nobody noticed?","What did it cost them?"],
+      p:["Hold your answer against theirs. Nobody at Change Healthcare noticed for <b>nine days</b>, while he read files, copied whole databases and worked out where the valuable things were. For everyone else it was an ordinary working week.",
+         "On the ninth day <b>it all locked at once</b>, and a payment was demanded. Pharmacies across the United States could not check what a patient's insurance covered, and people went home without their prescription.",
          "Paying the $22 million was the chief executive's own decision, he told the Senate. <b>The year cost $3.1 billion</b>, by the company's own annual accounts, before penalties and lawsuits. And nobody there was careless: it was a password that worked and a page that asked for nothing else."]},
    6:{w:"The last thing from me",
       c:["And that is it?"],
@@ -2667,7 +2673,10 @@ main{padding-top:26px}
     var gapY=20;
     function stack(from){
       var y=from;
-      sayEls.forEach(function(el){ el.style.top=Math.round(y)+"px"; y+=el.offsetHeight+gapY; });
+      sayEls.forEach(function(el){
+        if(el.classList.contains("gone")) return;
+        el.style.top=Math.round(y)+"px"; y+=el.offsetHeight+gapY;
+      });
       if(sayOn && sayEls.length){
         var last=sayEls[sayEls.length-1];
         sayOn.style.left=last.style.left;
@@ -2676,9 +2685,35 @@ main{padding-top:26px}
       }
       return y;
     }
+    var top=document.querySelector(".top");
+    var floor=(top ? top.getBoundingClientRect().bottom : 58) - z.top + 14;
+    var ceiling=window.innerHeight-24-z.top;
     var end=stack(sayTop);
-    var over=end-(window.innerHeight-24-z.top);
-    if(over>0) stack(Math.max(16,sayTop-over));
+    /* Pushing the stack up to make room used to run the first line under
+       the header, which is fixed and opaque, so the stack stops at the
+       header. If it still does not fit, the oldest passage leaves: she is
+       talking, and what she said three paragraphs ago has been read. */
+    if(end-ceiling>0) end=stack(floor);
+    for(var guard=0; end-ceiling>0 && guard<8; guard++){
+      var oldest=null;
+      for(var i2=0;i2<sayEls.length;i2++){
+        if(!sayEls[i2].classList.contains("gone")){ oldest=sayEls[i2]; break; }
+      }
+      if(!oldest || oldest===sayEls[sayEls.length-1]) break;
+      oldest.classList.add("gone");
+      end=stack(floor);
+    }
+    /* the label is who is speaking and what this is about, so it follows
+       the stack rather than leaving with the passage it was born in */
+    var lbl=sayBox.querySelector(".who"), firstVis=null;
+    for(var i3=0;i3<sayEls.length;i3++){
+      if(!sayEls[i3].classList.contains("gone")){ firstVis=sayEls[i3]; break; }
+    }
+    if(lbl && firstVis && lbl.parentNode!==firstVis){
+      firstVis.insertBefore(lbl, firstVis.firstChild);
+      end=stack(floor);
+    }
+    if(end-ceiling<=0 && sayTop<floor) stack(floor);
     /* three dots along the straight line from the words to her head, so the
        trail points at the bird wherever either of them happens to be */
     var hx=r.left+r.width/2-z.left, hy=r.top+r.height*0.30-z.top;
@@ -3290,7 +3325,7 @@ main{padding-top:26px}
     if(!sc || sc.querySelector(".dec")) return;
     /* on her page the way on belongs under her words, inside the centred
        block, not stranded against the left edge of a full-width step */
-    var anchor=sc.querySelector(".introwrap")||sc;
+    var anchor=sc.querySelector(".introsay")||sc.querySelector(".introwrap")||sc;
     setTimeout(function(){offerNext(null,anchor);}, sc.id==="greet" ? 1500 : 700);
   };
   /* The three situations went with the three items they tested. What is
