@@ -2862,10 +2862,12 @@ main{padding-top:26px}
   })();
 
   /* ---- the tour of the first page ---- */
+  /* She is not on this page any more, so the caption that pointed to her
+     side pointed at nothing. The first page is one column and two things
+     to know. */
   var TOUR=[
     {sel:"#segs",   side:"down", t:"How far along you are, and what you have earned"},
-    {sel:"#g-opts", side:"side", t:"Pick one. The page then shows what actually happens"},
-    {owl:true,      side:"side", t:"Her side. From here on she waits until you have answered"}
+    {sel:"#g-opts", side:"side", t:"Pick one. The page then shows what actually happens"}
   ];
   (function(){
     var started=false, wrap=null, timers=[];
