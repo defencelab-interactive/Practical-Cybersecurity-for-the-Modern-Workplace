@@ -130,6 +130,12 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 }
 @media (prefers-reduced-motion:reduce){ body::before{transition:none} }
 
+/* the three outcomes, said by her rather than printed above the course */
+.spk .outc{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.spk .outc li{position:relative;padding-left:16px;font-size:15px;line-height:1.5;
+ color:var(--tn)}
+.spk .outc li:before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;
+ border-radius:1px;background:var(--ac)}
 /* the night sky carries over from the entrance, faintly */
 .nsky{position:fixed;inset:0;z-index:0;pointer-events:none;display:none}
 @media (min-width:1240px){ .nsky{display:block} }
@@ -852,6 +858,7 @@ html{overflow-x:clip}
   .roost{width:92px}
   .spk{width:244px}
   .spk p{font-size:15.5px}
+  .spk .outc li{font-size:15.5px}
 }
 @media (min-width:1440px){
   main{max-width:580px;flex-basis:580px}
@@ -1026,17 +1033,6 @@ html.bigtouch .opt.dim .mk{width:0;height:0;margin:0;border:0;opacity:0}
 /* What the reader walks out with, as outcomes they can check themselves
    against, inside her own frame rather than running on as one sentence.
    They arrive one after another, so the eye counts them. */
-.outc{list-style:none;margin-top:12px}
-.outc li{position:relative;padding-left:19px;margin-top:9px;
- font-size:15.5px;line-height:1.5;color:var(--tm);
- opacity:0;transform:translateY(6px);
- transition:opacity .6s ease,transform .6s ease}
-.outc li:before{content:"";position:absolute;left:0;top:.52em;
- width:7px;height:7px;border-radius:2px;background:var(--ac)}
-.introsay.up .outc li{opacity:1;transform:none}
-.introsay.up .outc li:nth-child(2){transition-delay:.3s}
-.introsay.up .outc li:nth-child(3){transition-delay:.6s}
-@media (prefers-reduced-motion:reduce){ .outc li{transition:none} }
 .intromap{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;margin-top:18px;
  text-align:left}
 .intromap .im{padding-left:14px;border-left:2px solid rgba(52,183,125,.35)}
@@ -1154,8 +1150,6 @@ body.started .intro{display:none}
   .introsky{margin-bottom:6px}
   .introsay{padding:11px 18px}
   .introsay p+p{margin-top:7px}
-  .outc{margin-top:9px}
-  .outc li{margin-top:7px}
   .intromap{margin-top:8px}
   .introgo{margin-top:11px}
 }
@@ -1537,7 +1531,7 @@ main{padding-top:26px}
       <div class="mark">Defence<span>Lab</span></div>
       <nav class="tnav" aria-label="Course navigation">
         <button type="button" class="tn" id="navback" hidden><i>&larr;</i><span>Back</span></button>
-        <button type="button" class="tn" id="navhome"><span>Intro</span></button>
+        <button type="button" class="tn" id="navhome"><span>Start</span></button>
       </nav>
     </div>
     <div class="xp" id="xp">0 XP</div>
@@ -1618,51 +1612,10 @@ main{padding-top:26px}
 </svg>
 </template>
 
-<section class="intro" id="intro">
-  <div class="introwrap">
-    <div class="introsky">
-      <svg class="moon" viewBox="0 0 220 220" aria-hidden="true">
-        <defs>
-          <radialGradient id="moonglow" cx="50%" cy="50%" r="50%">
-            <stop offset="34%" stop-color="rgba(232,237,230,.30)"/>
-            <stop offset="66%" stop-color="rgba(232,237,230,.09)"/>
-            <stop offset="100%" stop-color="rgba(232,237,230,0)"/>
-          </radialGradient>
-        </defs>
-        <circle cx="110" cy="110" r="108" fill="url(#moonglow)"/>
-        <circle cx="110" cy="110" r="52" fill="#E8EDE6" opacity=".92"/>
-        <circle cx="124" cy="95" r="8" fill="#D2DACF" opacity=".55"/>
-        <circle cx="95" cy="124" r="11" fill="#D2DACF" opacity=".42"/>
-        <circle cx="118" cy="130" r="5.5" fill="#D2DACF" opacity=".5"/>
-        <circle cx="99" cy="97" r="4" fill="#D2DACF" opacity=".35"/>
-      </svg>
-      <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i>
-      <i class="star s4"></i><i class="star s5"></i>
-      <div class="introowl" id="introowl"></div>
-    </div>
-    <div class="introsay">
-      <div class="who">Edda</div>
-      <p>I am Edda, your guide through this. I will not answer the questions for you, but I will tell you what each answer meant for a real company.</p>
-      <p>By the end you will know:</p>
-      <ul class="outc">
-        <li>whether a stolen password alone could open your email, your bank or your work account</li>
-        <li>which settings change that answer, and how to switch each one on</li>
-        <li>what to do in the first ten minutes after a mistake</li>
-      </ul>
-    </div>
-    <div class="intromap">
-      <div class="im">
-        <div class="imk"><span class="onlywide">On the left: </span>the questions</div>
-        <p>They are about you. Your own password, your own accounts, your own working week.</p>
-      </div>
-      <div class="im">
-        <div class="imk"><span class="onlywide">On the right: </span>me</div>
-        <p>With the case those questions came from. A real company, real dates, and what it actually cost. None of it is invented, and the people in it were doing their jobs.</p>
-      </div>
-    </div>
-    <button class="introgo" id="introgo">Start <i>&rarr;</i></button>
-  </div>
-</section>
+<!-- There is no entrance any more. The first thing on the screen is a
+     question about the reader's own password, answered before anybody has
+     been told anything, and Edda arrives afterwards to introduce herself
+     and say how the rest of it works. -->
 
 <div class="nsky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -1681,7 +1634,7 @@ main{padding-top:26px}
 
   <!-- ENTRANCE -->
   <section class="gate step" id="gate" data-mood="rgba(237,239,236,.08)">
-    <div class="tag">Before we start</div>
+    <div class="tag">How a breach unfolds</div>
     <h1>Think of your work password.</h1>
     <p class="sub">A stranger types it, correctly, into the page you use to log into work from home.</p>
     <p class="ask">What stops them getting in?</p>
@@ -1693,7 +1646,6 @@ main{padding-top:26px}
     <div class="pay" id="g-pay">
       <span class="vt" id="g-vt">The second step</span>
       <p>Nothing is watching a correct password arrive. It is exactly what the page is waiting for, and nobody gets told. You knew that, and that is the shape of the whole thing: the questions here are not about what you know, they are about what you have switched on.</p>
-      <p class="turns">From here on, the question<span class="onlywide"> on the left</span> is yours to answer. Edda stays quiet until you have, then tells you what happened in the real case.</p>
       <div class="cue"><i>&darr;</i> Keep going</div>
     </div>
   </section>
@@ -2052,25 +2004,6 @@ main{padding-top:26px}
     });
   }
 
-  var introSlotEl=document.getElementById("introowl");
-  var introSay=document.querySelector(".introsay"), introGo=document.getElementById("introgo");
-  /* she arrives rather than being found already sitting there */
-  setTimeout(function(){ if(introSlotEl) introSlotEl.classList.add("flyin"); },350);
-  setTimeout(function(){ if(introSay) introSay.classList.add("up"); },3400);
-  setTimeout(function(){
-    var w=document.querySelector(".introwin"); if(w) w.classList.add("up");
-  },3720);
-  setTimeout(function(){
-    var m=document.querySelector(".intromap"); if(m) m.classList.add("up");
-  },4260);
-  setTimeout(function(){ if(introGo) introGo.classList.add("up"); },4560);
-  document.getElementById("introgo").addEventListener("click",function(){
-    document.getElementById("intro").style.display="none";
-    document.body.classList.add("begun");
-    window.scrollTo({top:0,behavior:"auto"});
-    if(!tales.length){ buildTales(); land(); }
-    if(window.__tourStart) setTimeout(window.__tourStart, 280);
-  });
 
   /* ---- entrance ---- */
   var gate=document.getElementById("gate"), gOpts=gate.querySelectorAll("#g-opts .opt");
@@ -2092,8 +2025,22 @@ main{padding-top:26px}
         if(!tales.length){ buildTales(); land(); }
         if(window.__eddaWake) window.__eddaWake();
         if(window.__place) window.__place(0);
-        if(window.__offerNext) window.__offerNext(null,
-          document.getElementById("gate").querySelector(".owltale") || gPay);
+        /* Her first passage is the introduction and the rules, so the way
+           on does not compete with it: it appears when she has finished.
+           A reader who leaves her unread is not trapped, and on a phone,
+           where she is behind a tap, it does not wait at all. */
+        var offered=false;
+        function openTheWay(){
+          if(offered) return; offered=true;
+          if(window.__offerNext) window.__offerNext(null,
+            document.getElementById("gate").querySelector(".owltale") || gPay);
+        }
+        if(window.matchMedia("(min-width:1240px)").matches){
+          window.__sayDone=openTheWay;
+          setTimeout(openTheWay, 26000);
+        } else {
+          openTheWay();
+        }
       }, 700);
       xp+=20; xpEl.textContent=xp+" XP";
     });
@@ -2264,6 +2211,10 @@ main{padding-top:26px}
      the end. The page itself carries that: it is not split into two sides
      unless there are two voices on it. */
   var TALE={
+   0:{w:"Edda",
+      c:["And what do I get out of it?"],
+      p:["You answered that on your own, and that is the shape of the whole thing. The question is yours, then I tell you what the same answer meant somewhere real. I come and go: when this side goes dark I have something from the case, and when the page is one column it is yours alone.",
+         "<p>By the end you will know:</p><ul class=\"outc\"><li>whether a stolen password alone could open your email, your bank or your work account</li><li>which settings change that answer, and how to switch each one on</li><li>what to do in the first ten minutes after a mistake</li></ul>"]},
    1:{w:"The same page, February 2024",
       c:["What happened to it?"],
       p:["The page you are picturing belonged to <b>Change Healthcare</b>, which moves the paperwork between a doctor, a pharmacy and whoever pays. About a third of American patient records go through it.",
@@ -2450,7 +2401,7 @@ main{padding-top:26px}
     var el=document.createElement("div");
     el.className="spk";
     el.innerHTML=(n===0 ? '<div class="who">'+sayWho+'</div>' : '')+
-      '<p>'+part+'</p><div class="dots"><i></i><i></i><i></i></div>';
+      (/^<(ul|p)\b/.test(part) ? part : '<p>'+part+'</p>')+'<div class="dots"><i></i><i></i><i></i></div>';
     sayHost().appendChild(el);
     if(!wideAside.matches){
       sayEls.push(el);
@@ -2460,7 +2411,7 @@ main{padding-top:26px}
     var pref=el.offsetWidth;
     /* she uses the far side as well whenever it can carry a readable line */
     var g=walkGeom();
-    var right=(n%2===1) && g.roomR>=190 && g.roomL>=190;
+    var right=(n%2===1) && g.roomR>=190 && g.roomL>=190 && !/<ul/.test(part);
     var w=Math.max(170,Math.min(pref, right?g.roomR:g.roomL));
     el.style.width=Math.round(w)+"px";
     el.classList.add(right?"r":"l");
@@ -2473,7 +2424,12 @@ main{padding-top:26px}
 
   function sayControl(){
     if(sayOn){ sayOn.remove(); sayOn=null; }
-    if(sayIdx>=sayParts.length) { layoutSay(); return; }
+    if(sayIdx>=sayParts.length) {
+      layoutSay();
+      /* a one-shot for whoever is waiting on her to finish a passage */
+      if(window.__sayDone){ var f=window.__sayDone; window.__sayDone=null; f(); }
+      return;
+    }
     sayOn=document.createElement("button");
     sayOn.type="button"; sayOn.className="spkon";
     /* each step says what pressing it actually asks her */
@@ -2657,18 +2613,25 @@ main{padding-top:26px}
     var tale=TALE[idx]; if(!tale) return;
     pendingTale=tale; awake=false;
     sayBox.innerHTML=""; sayEls=[]; sayOn=null; sayIdx=0; sayParts=[];
-    var hasQuestion = steps[idx] && steps[idx].querySelector(".dec") &&
-                      !steps[idx].classList.contains("told");
+    /* the first page is a question too, even though it is not a .dec */
+    var hasQuestion = steps[idx] && (steps[idx].id==="gate"
+      ? !steps[idx].classList.contains("done")
+      : !!(steps[idx].querySelector(".dec") && !steps[idx].classList.contains("told")));
     if(hasQuestion) doze(); else wake();
   }
 
   function doze(){
     awake=false;
+    /* she is not on the page yet, so the page is not divided yet */
+    document.body.classList.remove("night");
     if(shownTale) shownTale.classList.remove("on");
     aside.classList.add("waiting");
     asideBird.classList.remove("look","alarm","wink","turn");
     asideBird.classList.add("dozing");
-    if(!isPhone()){ phoneOff(); return; }
+    /* Before the first answer the reader has not met her, so there is
+       nothing of hers on the screen at all. The sleeping bird in the corner
+       only means something once you know who is asleep. */
+    if(!isPhone() || !met){ phoneOff(); return; }
     /* on a phone she is visibly asleep in the corner, and tapping her does
        nothing until the question has been answered */
     buildPhone();
@@ -2687,9 +2650,12 @@ main{padding-top:26px}
     asideBird.classList.add("peer");
     setTimeout(function(){ asideBird.classList.remove("peer","rt"); },3300);
   }
+  var met=false;
   function wake(){
     if(awake || !pendingTale) return;
-    awake=true;
+    awake=true; met=true;
+    /* the night opening from the right is her entrance */
+    document.body.classList.add("night");
     aside.classList.remove("waiting");
     asideBird.classList.remove("dozing");
     if(shownTale) shownTale.classList.add("on");
@@ -2725,7 +2691,7 @@ main{padding-top:26px}
   window.__tellStep=function(i){
     var t=tales[i];
     aside.classList.toggle("in", !!t);
-    document.body.classList.toggle("night", !!t);
+    if(!t) document.body.classList.remove("night");
     if(t){ tell(t); moveTo(t); requestAnimationFrame(function(){place(i);}); }
     else {
       /* nothing of hers is left behind on a step she is not on */
@@ -2835,13 +2801,7 @@ main{padding-top:26px}
   function nextStep(){ show(at+1); }
   /* the course's own front page. It does not throw anything away: coming
      back from it lands on the step that was left. */
-  function toIntro(){
-    var intro=document.getElementById("intro");
-    if(!intro) return;
-    intro.style.display="";
-    document.body.classList.remove("begun","started");
-    window.scrollTo({top:0,behavior:"auto"});
-  }
+  function toIntro(){ show(0); }
   /* The right answer sat second in three of the four scored questions, which
      is a pattern worth nothing to the reader and worth a lot to a guesser.
      The quiz already shuffles itself each run; the scored questions in the
@@ -3130,6 +3090,13 @@ main{padding-top:26px}
     });
     shuffle(); draw();
   })();
+
+  /* There is nothing to click through to get in. The question is the first
+     thing on the screen, the owl is built but asleep and off the page, and
+     the tour waits long enough for the question to have been read. */
+  document.body.classList.add("begun");
+  if(!tales.length){ buildTales(); land(); }
+  if(window.__tourStart) setTimeout(window.__tourStart, 1100);
 
 })();
 </script>
