@@ -203,6 +203,8 @@ body.begun .top{opacity:1;transform:none}
 /* What the reader has told us about their own door, in the one place that is
    on every page. Not a score: a score measures how well somebody is getting
    on with a course, and this measures what a stolen password opens for them. */
+/* .expo sets a display, which beats the browser's own rule for [hidden] */
+.expo[hidden]{display:none}
 .expo{display:flex;align-items:baseline;gap:7px;white-space:nowrap;
  font-family:var(--mono);font-size:10px;letter-spacing:.07em;
  border:1px solid rgba(237,239,236,.18);border-radius:30px;padding:4px 12px;
@@ -278,6 +280,13 @@ body.begun .top{opacity:1;transform:none}
 .yrow.held .yv{color:#7ED6AA}
 .yrow.unsure .yv{color:var(--gd)}
 .ycap{margin-top:11px;font-size:12px;color:var(--tm);opacity:.7}
+.exponote{position:fixed;z-index:80;max-width:252px;pointer-events:none;
+ font-family:var(--mono);font-size:10.5px;line-height:1.65;letter-spacing:.03em;
+ color:var(--tn);background:rgba(15,26,32,.93);border:1px solid rgba(237,239,236,.16);
+ border-radius:9px;padding:9px 12px;opacity:0;transform:translateY(-5px);
+ transition:opacity .5s ease,transform .5s ease}
+.exponote.in{opacity:1;transform:none}
+@media (max-width:719px){ .exponote{max-width:220px;font-size:10px} }
 .expo.beat-change{animation:expopulse .9s ease}
 @keyframes expopulse{0%{transform:none}30%{transform:scale(1.055)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){ .expo.beat-change{animation:none} }
@@ -390,6 +399,25 @@ main{max-width:640px;margin:0 auto;padding:0 22px 40px;
 .opt.pick{border-color:var(--gd);background:#F9F1E2}
 .opt.pick .mk{background:var(--gd);border-color:var(--gd)}
 .opt.dim{background:#F2F4F2;color:#98A09A;border-color:#E9ECE9;box-shadow:none}
+/* ---- answered, the question stops competing with the answer ----
+   Three paper cards, a question, a lead-in and an explanation were five
+   framings stacked on one screen. Once the answer is in, the options that
+   were not chosen stop being paper, the question and its setup step back,
+   and the explanation is the only thing at full strength. */
+.dec.done .opt.dim{background:none;border-color:transparent;color:rgba(237,239,236,.4);
+ padding-top:8px;padding-bottom:8px;box-shadow:none}
+.dec.done .opt.dim .mk{border-color:rgba(237,239,236,.22)}
+.dec.done .opt{transition:background .5s ease,border-color .5s ease,color .5s ease,
+ padding .45s ease,opacity .5s ease}
+.scene.told .lede,.scene.told .sit,.dec.done .q{opacity:.6;
+ transition:opacity .7s ease,font-size .5s ease}
+/* the opening line has said its piece, so it steps down a size as well as
+   a shade and gives the explanation the room */
+.scene.told .lede{font-size:clamp(20px,2.4vw,23px);line-height:1.3}
+.dec.done .pollnote{display:none}
+@media (prefers-reduced-motion:reduce){
+  .dec.done .opt,.scene.told .lede,.scene.told .sit,.dec.done .q{transition:none}
+}
 
 /* what the answer unlocks */
 .pay{margin-top:18px;display:none}
@@ -476,8 +504,12 @@ main{max-width:640px;margin:0 auto;padding:0 22px 40px;
 /* once the step is answered the drawing has done its work and the record
    under it is the thing to read, so the picture gives up the room */
 .art{transition:max-width .55s cubic-bezier(.3,.8,.3,1),margin .55s ease}
-.scene.told:not(.told-rec) .art{max-width:190px;margin-bottom:10px}
-.scene.told-rec .art{max-width:0;opacity:0;margin:0}
+/* Answered, the picture has nothing left to add and the explanation needs
+   the screen, so every drawing folds away rather than only the ones whose
+   payoff brings a record. */
+.scene.told .art,.scene.told .fig{max-width:0;max-height:0;opacity:0;margin:0;overflow:hidden}
+.fig{max-height:260px;transition:max-width .55s cubic-bezier(.3,.8,.3,1),
+ max-height .55s cubic-bezier(.3,.8,.3,1),opacity .4s ease,margin .55s ease}
 .scene.told .counter{margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){ .art{transition:none} }
 
@@ -673,6 +705,19 @@ main{max-width:640px;margin:0 auto;padding:0 22px 40px;
 /* the art box is capped to the drawing itself, so the owl can be placed against
    the roof in the drawing's own percentages rather than the column's */
 .art{position:relative;width:100%;max-width:400px;margin-inline:auto}
+/* a drawing earns its place by carrying the question, not the company */
+.fig{width:100%;max-width:330px;margin:4px auto 20px;
+ transition:max-width .55s cubic-bezier(.3,.8,.3,1),opacity .4s ease,margin .55s ease}
+.fig svg{width:100%;height:auto;display:block;overflow:visible}
+.fg-door rect{fill:none;stroke:rgba(237,239,236,.3);stroke-width:1.6}
+.fg-hole{fill:rgba(237,239,236,.42)}
+.fg-wire{stroke:rgba(224,87,79,.45);stroke-width:1.4;stroke-dasharray:4 4}
+.fg-key circle{fill:none;stroke:var(--rd);stroke-width:2}
+.fg-key .fg-eye{fill:var(--rd);stroke:none}
+.fg-key path{stroke:var(--rd);stroke-width:2;stroke-linecap:round;fill:none}
+.figl{display:flex;justify-content:space-between;margin-top:7px;
+ font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
+ color:var(--tm)}
 .perched{position:absolute;width:9.5%;left:47%;top:2.2%;transform:translateX(-50%);
  opacity:0;transition:opacity .7s ease .5s}
 .art.anim .perched{opacity:1}
@@ -1330,6 +1375,10 @@ body:not(.begun) .shell{display:none}
    is left of the window. */
 .greet.on{display:flex;flex-direction:column;justify-content:center;
  align-items:center;min-height:calc(100svh - 150px);padding:10px 0 30px}
+/* One question on an empty screen sat against the top of it. It sits in
+   the middle of it now, which is where the eye goes first. */
+.gate.on{display:flex;flex-direction:column;justify-content:center;
+ min-height:calc(100svh - 170px)}
 body.wide main{max-width:none;flex:1 1 auto;padding:0 clamp(20px,4vw,54px) 20px}
 body.wide .body-wrap{padding-right:0}
 .greet .go-on{width:100%;max-width:420px;margin-top:26px}
@@ -1350,7 +1399,7 @@ main{padding-top:26px}
 
 /* she arrives at the introduction, round the text and up to her perch */
 .introowl{opacity:0}
-.introowl.flyin{opacity:1;animation:flightin 3.4s cubic-bezier(.4,.1,.35,1) forwards}
+.introowl.flyin{opacity:1;animation:flightin 1.9s cubic-bezier(.35,.12,.3,1) forwards}
 @keyframes flightin{
   0%  {transform:translate(-78vw,-30vh) scale(.42) rotate(14deg);opacity:0}
   8%  {opacity:1}
@@ -1601,7 +1650,6 @@ main{padding-top:26px}
   .conf{margin-top:9px;padding:11px 14px}
   .conf-q{font-size:14px;margin-bottom:8px}
   .conf-b{font-size:13.5px;padding:7px 12px}
-  .scene.told:not(.told-rec) .art{max-width:130px}
   .scene{padding:9px 0 12px}
   .pay p{margin-top:8px;font-size:14.5px;line-height:1.54}
   .turns{font-size:13px;margin-top:9px;line-height:1.46}
@@ -1636,7 +1684,6 @@ main{padding-top:26px}
   .gate .sub{font-size:15px;margin-bottom:14px}
   .gate .ask{font-size:15.5px;margin-bottom:9px}
   .cue{margin-top:14px}
-  .scene.told:not(.told-rec) .art{max-width:100px}
   .pay p{font-size:14px;margin-top:7px;line-height:1.5}
   .sit{margin-bottom:9px}
   .vt{margin-bottom:6px}
@@ -1654,8 +1701,8 @@ main{padding-top:26px}
         <button type="button" class="tn" id="navhome"><span>Start</span></button>
       </nav>
     </div>
-    <div class="expo" id="expo" data-state="unknown">
-      <span class="ek">A stolen password</span><span class="ev" id="expov">not yet known</span>
+    <div class="expo" id="expo" data-state="unknown" hidden>
+      <span class="ek">a stolen password</span><span class="ev" id="expov">&mdash;</span>
     </div>
   </div>
   <div class="segs" id="segs"></div>
@@ -1823,7 +1870,6 @@ main{padding-top:26px}
   <section class="scene step" data-stage="Your own login" data-mood="rgba(78,124,168,.17)">
     <div class="beat"><i></i>Your own login</div>
     <p class="lede">Think about the last time you logged into work from home.</p>
-    <div class="art" data-bldg data-anim data-owl="roof"></div>
     <div class="dec" data-k="s1" data-poll="1">
       <p class="q">What did that page ask you for?</p>
       <div class="pollnote">No right answer &middot; whichever is true for you</div>
@@ -1835,14 +1881,13 @@ main{padding-top:26px}
       </div>
       <div class="pay">
         <span class="vt note">What each of those means</span>
-        <p>Straight in after the password means a correct password is the whole door, and whose computer it came from makes no difference. A code, a tap or a fingerprint is the second step: something a password thief does not have, and the thing to watch for next time if you could not say.</p>
+        <p>Straight in after the password means the password is the whole door, and whose computer it came from makes no difference. A code, a tap or a fingerprint is the second step, which is the one thing a password thief does not have.</p>
         <div class="rec">
-          <div class="rh">The login page &middot; what it asked for</div>
+          <div class="rh">The login page, as set out in testimony</div>
           <div class="rr"><span>username</span><span class="v">required</span></div>
           <div class="rr"><span>password</span><span class="v">required</span></div>
           <div class="rr off"><span>second step</span><span class="v">not switched on</span></div>
         </div>
-        <p class="dcap">What the page asked for, as set out in testimony. Not a picture of it.</p>
         <p data-say="That third row is the whole breach. There was nothing for anybody to miss, because the page asked for a password and got the right one."></p>
       </div>
     </div>
@@ -1854,7 +1899,6 @@ main{padding-top:26px}
     <div class="counter" id="daycount"><b>1</b><span>day inside</span></div>
     <p class="lede">Somebody is signed in to your own accounts right now.</p>
 
-    <div class="art" data-bldg="days" data-anim></div>
     <div class="dec" data-k="s2" data-poll="1">
       <p class="q">Be honest. How long before you noticed?</p>
       <div class="pollnote">No right answer &middot; whichever is true for you</div>
@@ -1875,7 +1919,28 @@ main{padding-top:26px}
     <div class="beat"><i></i>One password, two places</div>
     <p class="lede">The password on your personal email.</p>
     <p class="sit">Somewhere else, that same password, or a close version of it, opens something too. Most people have at least one.</p>
-    <div class="art" data-bldg="locked" data-anim></div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 320 132">
+        <g class="fg-door">
+          <rect x="16" y="18" width="74" height="100" rx="5"/>
+          <circle cx="76" cy="70" r="3.4" class="fg-hole"/>
+        </g>
+        <g class="fg-door">
+          <rect x="230" y="18" width="74" height="100" rx="5"/>
+          <circle cx="244" cy="70" r="3.4" class="fg-hole"/>
+        </g>
+        <path class="fg-wire" d="M94 70 H140"/>
+        <path class="fg-wire" d="M180 70 H226"/>
+        <g class="fg-key">
+          <circle cx="150" cy="70" r="11"/>
+          <circle cx="150" cy="70" r="4" class="fg-eye"/>
+          <path d="M161 70 H180"/>
+          <path d="M174 70 V79"/>
+          <path d="M168 70 V77"/>
+        </g>
+      </svg>
+      <div class="figl"><span>your email</span><span>a shop, once</span></div>
+    </div>
     <p data-say="alarm|Now there is something to see. Nine days too late to be useful."></p>
     <div class="dec" data-k="s3">
       <p class="q">A shop you once bought from is breached. What happens to that pair?</p>
@@ -2131,16 +2196,36 @@ main{padding-top:26px}
   var EXP={ work:"unknown", dwell:null, plan:{} };
   var EXPTXT={ unknown:"not yet known", open:"opens your work",
                unsure:"you would have to look", held:"is not enough" };
+  /* The chip is meaningless until the reader has put something in it, so it
+     is not there until they do. The first time it fills in it says once, in
+     words, what it is; after that the chip alone is enough, because they
+     watched it being made. */
   function paintExposure(){
     var box=document.getElementById("expo"), v=document.getElementById("expov");
     if(!box||!v) return;
-    var was=box.dataset.state;
+    var was=box.dataset.state, first=box.hidden;
+    box.hidden=false;
     box.dataset.state=EXP.work;
     v.textContent=EXPTXT[EXP.work];
     if(was!==EXP.work){
       box.classList.remove("beat-change"); void box.offsetWidth;
       box.classList.add("beat-change");
     }
+    if(first) setTimeout(firstWord, 900);
+  }
+  function firstWord(){
+    var box=document.getElementById("expo"); if(!box||box.__said) return;
+    box.__said=true;
+    var n=document.createElement("div");
+    n.className="exponote";
+    n.textContent="That is yours, from what you just answered. It follows you to the end.";
+    document.body.appendChild(n);
+    var r=box.getBoundingClientRect();
+    n.style.top=Math.round(r.bottom+10)+"px";
+    n.style.right=Math.max(14, Math.round(window.innerWidth-r.right))+"px";
+    requestAnimationFrame(function(){ n.classList.add("in"); });
+    setTimeout(function(){ n.classList.remove("in");
+      setTimeout(function(){ n.remove(); },700); }, 6200);
   }
   /* the poll answers carry their meaning in their own text, so the reading
      is taken from which option was picked rather than from a second list
@@ -3002,9 +3087,9 @@ main{padding-top:26px}
     if(!slot.firstChild) slot.appendChild(makeOwl("",184,true));
     if(slot.classList.contains("flyin")) return;
     var say=document.querySelector(".introsay"), map=document.querySelector(".intromap");
-    setTimeout(function(){ slot.classList.add("flyin"); },180);
-    setTimeout(function(){ if(say) say.classList.add("up"); },2600);
-    setTimeout(function(){ if(map) map.classList.add("up"); },3300);
+    setTimeout(function(){ slot.classList.add("flyin"); },120);
+    setTimeout(function(){ if(say) say.classList.add("up"); },1450);
+    setTimeout(function(){ if(map) map.classList.add("up"); },1950);
   };
   /* her passage is chosen by the step, so she has nothing to chase */
   window.__tellStep=function(i){
@@ -3087,6 +3172,7 @@ main{padding-top:26px}
     if(i<0||i>=steps.length) return;
     steps.forEach(function(el,j){ el.classList.toggle("on", j===i); });
     at=i;
+    document.body.classList.toggle("first", steps[i].id==="gate");
     var greeting=steps[i].id==="greet";
     document.body.classList.toggle("wide", greeting);
     document.body.classList.toggle("allnight", greeting);
@@ -3161,7 +3247,6 @@ main{padding-top:26px}
      to know. */
   var TOUR=[
     {sel:"#segs",   side:"down", t:"How far along you are"},
-    {sel:"#expo",   side:"down", t:"What a stolen password opens for you. It fills in as you answer"},
     {sel:"#g-opts", side:"side", t:"Pick one. The page then shows what actually happens"}
   ];
   (function(){
@@ -3302,7 +3387,7 @@ main{padding-top:26px}
     /* on her page the way on belongs under her words, inside the centred
        block, not stranded against the left edge of a full-width step */
     var anchor=sc.querySelector(".introwrap")||sc;
-    setTimeout(function(){offerNext(null,anchor);}, sc.id==="greet" ? 4100 : 700);
+    setTimeout(function(){offerNext(null,anchor);}, sc.id==="greet" ? 2600 : 700);
   };
   /* ---- ten situations ---- */
   /* Three situations, one per item on the list this module actually gives
