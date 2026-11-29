@@ -273,6 +273,28 @@ body.begun .top{opacity:1;transform:none}
 .mine[data-state="open"] b{color:#F0948D}
 .mine[data-state="held"] b{color:#7ED6AA}
 .mine[data-state="unsure"] b{color:var(--gd)}
+/* The number is the one thing on the page that moves because of what the
+   reader just did, so it is allowed to be seen moving: it counts up or
+   down, it takes the colour of the direction, and the amount floats off
+   beside it. */
+.xpwrap{position:relative;display:flex;align-items:center}
+.xp{transition:color .4s ease,border-color .4s ease,transform .32s ease}
+.xp.up{color:var(--ac);border-color:rgba(52,183,125,.65);transform:scale(1.12)}
+.xp.down{color:var(--rd);border-color:rgba(224,87,79,.7);transform:scale(1.12)}
+.xpd{position:absolute;right:2px;top:50%;white-space:nowrap;pointer-events:none;
+ font-family:var(--mono);font-size:13.5px;font-weight:500;opacity:0;
+ transform:translateY(-50%)}
+.xpd.up{color:var(--ac);animation:xpfloat 1.6s cubic-bezier(.2,.8,.3,1) forwards}
+.xpd.down{color:var(--rd);animation:xpsink 1.6s cubic-bezier(.2,.8,.3,1) forwards}
+.xpd.flat{color:var(--tm);animation:xpfloat 1.4s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes xpfloat{0%{opacity:0;transform:translateY(-50%)}
+ 20%{opacity:1;transform:translateY(-190%)}100%{opacity:0;transform:translateY(-300%)}}
+@keyframes xpsink{0%{opacity:0;transform:translateY(-50%)}
+ 20%{opacity:1;transform:translateY(70%)}100%{opacity:0;transform:translateY(190%)}}
+@media (prefers-reduced-motion:reduce){
+  .xp{transition:none}
+  .xpd.up,.xpd.down,.xpd.flat{animation:none;opacity:1}
+}
 .segs{display:flex;gap:4px}
 .seg{flex:1;height:3px;border-radius:2px;background:rgba(237,239,236,.14);transition:background .45s}
 .seg.on{background:var(--rd)}
@@ -753,30 +775,6 @@ main{max-width:700px;margin:0 auto;padding:0 22px 40px;
    column, so she goes back to the corner. */
 .shell{display:flex;align-items:flex-start;flex:1;min-height:0}
 .rail{display:none!important}
-/* Progress, on the side, in the room the day half was wasting. One row a
-   step, named, with the one you are on marked. The bar in the header says
-   the same thing in less space, so on a screen wide enough for this the
-   bar goes. */
-.side{display:none}
-@media (min-width:1240px){
-  .side{display:flex;flex-direction:column;gap:3px;
-   position:fixed;left:30px;top:50%;transform:translateY(-50%);
-   z-index:35;width:152px;pointer-events:none}
-  .top .segs{display:none}
-}
-/* her own page takes the whole window, so the list steps out of its way */
-body.wide .side{display:none}
-body.wide .body-wrap{padding-left:0}
-.side a{display:flex;align-items:baseline;gap:9px;padding:5px 0;
- font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
- color:rgba(237,239,236,.3);line-height:1.45;transition:color .5s ease}
-.side a i{flex:none;width:14px;height:1px;background:currentColor;
- margin-top:5px;transition:width .5s ease,background .5s ease}
-.side a.done{color:rgba(237,239,236,.5)}
-.side a.done i{background:var(--ac)}
-.side a.now{color:var(--tw)}
-.side a.now i{width:24px;background:var(--rd);height:2px}
-@media (prefers-reduced-motion:reduce){ .side a,.side a i{transition:none} }
 @media (min-width:1000px){
   .shell{flex:1;min-height:0}
   /* everything right of the rail is centred, so a wide screen gives even
@@ -1005,17 +1003,7 @@ html{overflow-x:clip}
   .owllayer{display:none}
   /* the reading column is centred in the daylight half, not in the window */
   main{max-width:600px;flex:0 1 600px;padding:0 0 28px}
-  /* the column starts after the progress list rather than being centred
-     in what the night leaves, so the left margin stops being a hole */
-  .body-wrap{justify-content:flex-start;align-items:flex-start;
-   padding:0 var(--nightw) 0 214px}
-  /* between 1240 and 1400 the window cannot pay for both, so the list
-     gets narrower before the reading column does */
-  @media (max-width:1399px){
-    .side{left:22px;width:122px}
-    .side a{font-size:9px;letter-spacing:.07em}
-    .body-wrap{padding-left:166px}
-  }
+  .body-wrap{justify-content:center;align-items:flex-start;padding:0 var(--nightw) 0 0}
   .art{max-width:330px}
   .rec{max-width:350px}
   .roost{width:92px}
@@ -1733,6 +1721,7 @@ main{padding-top:26px}
         <button type="button" class="tn" id="navhome"><span>Start</span></button>
       </nav>
     </div>
+    <div class="xpwrap"><div class="xp" id="xp">0 XP</div><div class="xpd" id="xpd" aria-hidden="true"></div></div>
   </div>
   <div class="segs" id="segs"></div>
   <div class="cap" id="stagecap" hidden></div>
@@ -1815,7 +1804,6 @@ main{padding-top:26px}
      been told anything, and Edda arrives afterwards to introduce herself
      and say how the rest of it works. -->
 
-<nav class="side" id="side" aria-label="Progress"></nav>
 <div class="gnight" aria-hidden="true"></div>
 <div class="nsky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -2268,6 +2256,41 @@ main{padding-top:26px}
      if(a)a.textContent=v; if(b)b.textContent=v;
    }, get textContent(){return (xp+" XP");}};
 
+  /* ---- what an answer is worth ----
+     The course tells the reader that guessing first is not a waste, so a
+     guess cannot cost them anything, or the course is lying to them. What
+     costs is being sure and being wrong, which is the only state this is
+     really trying to find. The two polls have no right answer, so they pay
+     for being answered honestly and nothing else. */
+  var WORTH={ "sure:1":25, "pretty:1":20, "guess:1":12,
+              "guess:0":0,  "pretty:0":-8, "sure:0":-15 };
+  function award(n){
+    var box=document.getElementById("xp"), d=document.getElementById("xpd");
+    var from=xp, to=Math.max(0, xp+n);
+    xp=to;
+    /* a guess that missed costs nothing, and the reader still needs to see
+       that their answer registered, so nothing is still shown as nothing */
+    var dir=n>0?"up":(n<0?"down":"flat");
+    if(d){
+      d.textContent=(n>0?"+":(n<0?"\u2212":"\u00b1"))+Math.abs(n);
+      d.className="xpd"; void d.offsetWidth; d.classList.add("xpd",dir);
+    }
+    if(box){
+      box.classList.remove("up","down","flat"); void box.offsetWidth;
+      box.classList.add(dir);
+      setTimeout(function(){ box.classList.remove(dir); }, 1400);
+    }
+    if(!n) return;
+    /* counted rather than swapped, so the eye follows the change */
+    var t0=null, span=620;
+    (function tick(ts){
+      if(t0===null) t0=ts;
+      var p=Math.min(1,(ts-t0)/span);
+      xpEl.textContent=Math.round(from+(to-from)*p)+" XP";
+      if(p<1) requestAnimationFrame(tick);
+    })(performance.now());
+  }
+
   function reveal(dec, right, poll){
     var opts=dec.querySelectorAll(".opt"), pay=dec.querySelector(".pay"), vt=pay.querySelector(".vt");
     if(poll){
@@ -2285,7 +2308,12 @@ main{padding-top:26px}
          room rather than the two of them competing for the same screen */
       if(pay.querySelector(".rec")) sc.classList.add("told-rec");
     }
-    if(!seen[dec.dataset.k||"gate"]){seen[dec.dataset.k||"gate"]=true; xp+=20; xpEl.textContent=xp+" XP";}
+    var k=dec.dataset.k||"gate";
+    if(!seen[k]){
+      seen[k]=true;
+      /* a poll is answered, not scored */
+      award(poll ? 10 : (dec.__worth===undefined ? 20 : dec.__worth));
+    }
   }
 
   function wire(dec){
@@ -2301,6 +2329,8 @@ main{padding-top:26px}
     }
     function settle(opt,c){
       var right=opt.dataset.ok==="1";
+      var w=WORTH[(c||"pretty")+":"+(right?1:0)];
+      dec.__worth = (w===undefined) ? (right?20:0) : w;
       opts.forEach(function(o){
         o.classList.remove("picked");
         if(o.dataset.ok==="1"){o.classList.add("ok");o.querySelector(".mk").textContent="\u2713";}
@@ -2376,7 +2406,7 @@ main{padding-top:26px}
         if(window.__place) window.__place(0);
         if(window.__offerNext) window.__offerNext(null, gPay);
       }, 700);
-      xp+=20; xpEl.textContent=xp+" XP";
+      award(right ? 20 : -10);
     });
   });
 
@@ -2384,22 +2414,6 @@ main{padding-top:26px}
   var scenes=[].slice.call(document.querySelectorAll(".scene"));
   var segs=document.getElementById("segs"), cap=document.getElementById("stagecap");
   var rsegs=document.getElementById("rsegs"), rxp=document.getElementById("rxp");
-  /* one row a step, named by the same data-stage the segments use, so the
-     two can never drift apart */
-  var sideEls=(function(){
-    var box=document.getElementById("side"); if(!box) return [];
-    return scenes.map(function(s){
-      var a=document.createElement("a");
-      a.innerHTML='<i></i><span>'+(s.dataset.stage||"")+'</span>';
-      box.appendChild(a); return a;
-    });
-  })();
-  window.__sideAt=function(sc){
-    sideEls.forEach(function(a,j){
-      a.classList.toggle("now", j===sc);
-      a.classList.toggle("done", j<sc);
-    });
-  };
   var segEls=scenes.map(function(s){
     var d=document.createElement("div");
     d.className="seg"+(s.classList.contains("set")?" safe":"");
@@ -3218,7 +3232,6 @@ main{padding-top:26px}
     if(gateBtn.parentNode) gateBtn.parentNode.removeChild(gateBtn);
     segEls.forEach(function(e,j){ if(j<=i-1) markSeg(e); });
     if(cap) cap.textContent = steps[i].dataset.stage || "";
-    if(window.__sideAt) window.__sideAt(scenes.indexOf(steps[i]));
     if(i>0 && window.__tourEnd) window.__tourEnd();
     /* nothing sits behind the first page but the entrance, and Intro is
        already the way there, so Back appears once there is a step to go
@@ -3540,7 +3553,7 @@ main{padding-top:26px}
         ? "Every one of those turned on something in this module, so that is the material doing its job. Your organisation's own test is the one that counts for the record."
         : "Each of these turns on something earlier in the module, so the ones you missed point at the part worth rereading.";
       res.hidden=false;
-      xp+=20+score*13; xpEl.textContent=xp+" XP";
+      award(score*15 - (3-score)*10);
       if(window.__offerNext) setTimeout(function(){window.__offerNext(null,res);},900);
       res.scrollIntoView({behavior:"smooth",block:"nearest"});
     }
