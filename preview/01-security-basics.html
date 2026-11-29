@@ -1838,6 +1838,38 @@ main{padding-top:26px}
 @keyframes qvtype{from{max-width:0}to{max-width:11em}}
 @keyframes qvblink{50%{opacity:0}}
 @keyframes qvpulse{50%{opacity:.45}}
+
+/* ---------- question on the left, picture and answer on the right ----------
+   On a wide screen the first question and the phone call are laid out in two
+   columns. The words, the question and the options stay on the left and do
+   not move when an answer is given. The picture is on the right, and the
+   reply appears under it, beside the options and not below them, so nothing
+   has to be scrolled to. Narrower screens keep one column and no picture. */
+.gate .qv,.scene.two .qv{display:none}
+.qv .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:8px;
+  animation:qvpulse 1.4s ease-in-out infinite}
+.qv .qi.msg{white-space:normal;line-height:1.45}
+.qv .qi.msg b{color:var(--gd);font-weight:500;letter-spacing:.08em;white-space:nowrap}
+@supports selector(:has(*)){
+@media (min-width:1100px){
+  body:not(.night) main:has(.gate.on),body:not(.night) main:has(.scene.two.on){max-width:1120px;flex-basis:1120px}
+  .gate.on,.scene.two.on .dec{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:68px;align-items:start}
+  .gate.on{align-content:center}
+  .gate .qv,.scene.two .qv{display:block;max-width:300px}
+  .gate .gr{padding-top:36px}
+  .scene.two .cola{padding-top:30px}
+  .gate .gr .pay,.scene.two .cola .pay{margin-top:24px}
+  .gate .gr .pay p,.scene.two .cola .pay p{font-size:18px;max-width:none}
+  .gate .gr .go-on{margin-top:20px}
+  /* the left column keeps its size once answered, so nothing jumps */
+  .scene.two.told .lede{font-size:clamp(23px,3.4vw,31px);line-height:1.14}
+  .scene.two.on.told{justify-content:center}
+}
+@media (min-width:1100px) and (max-height:780px){
+  .gate.done .qv,.scene.two.told .qv{display:none}
+  .gate.done .gr .pay,.scene.two.told .cola .pay{margin-top:0}
+}
+}
 </style>
 </head><body>
 
@@ -1951,12 +1983,18 @@ main{padding-top:26px}
 
   <!-- ENTRANCE -->
   <section class="gate step" id="gate" data-mood="rgba(237,239,236,.08)">
-    <div class="qhead">
-      <div class="qtxt">
-        <div class="tag">How a breach unfolds</div>
-        <h1>Think of your work password.</h1>
-        <p class="sub">What if somebody else has it? They type it into your work login page, correctly, on the first try.</p>
-      </div>
+    <div class="gl">
+      <div class="tag">How a breach unfolds</div>
+      <h1>Think of your work password.</h1>
+      <p class="sub">What if somebody else has it? They type it into your work login page, correctly, on the first try.</p>
+      <p class="ask">What stops them getting into your account?</p>
+    <div class="opts" id="g-opts">
+      <button class="opt" data-v="device"><span class="mk"></span>The login is blocked because it is not your device</button>
+      <button class="opt" data-v="it"><span class="mk"></span>IT sees the login and checks it is really you</button>
+      <button class="opt" data-ok="1" data-v="step"><span class="mk"></span>A second step asks for a code from your phone</button>
+    </div>
+    </div>
+    <div class="gr">
       <div class="qv" aria-hidden="true">
         <div class="qh"><i></i>Work login</div>
         <div class="qb">
@@ -1966,18 +2004,12 @@ main{padding-top:26px}
         </div>
         <div class="qn">typed by somebody else</div>
       </div>
-    </div>
-    <p class="ask">What stops them getting into your account?</p>
-    <div class="opts" id="g-opts">
-      <button class="opt" data-v="device"><span class="mk"></span>The login is blocked because it is not your device</button>
-      <button class="opt" data-v="it"><span class="mk"></span>IT sees the login and checks it is really you</button>
-      <button class="opt" data-ok="1" data-v="step"><span class="mk"></span>A second step asks for a code from your phone</button>
-    </div>
     <div class="pay" id="g-pay">
       <span class="vt" id="g-vt">That's right, it is the second step</span>
       <p>Without a second step, they get in. The page was waiting for that exact password, so it opens, and nobody is alerted, because from the inside this looks like you arriving for work.</p>
       <p>What stops them is a second step: a code or a tap on your phone that does not come with the password.</p>
       <div class="cue"><i>&darr;</i> Keep going</div>
+    </div>
     </div>
   </section>
 
@@ -2078,20 +2110,31 @@ main{padding-top:26px}
 
   <!-- One situation, and it carries this module's own point one step
        further: the second step holds until the code is handed over. -->
-  <section class="scene step" data-stage="One more call" data-mood="rgba(224,87,79,.15)">
-    <div class="beat"><i></i><span class="bk">One more call</span></div>
-    <p class="lede">Your phone rings while you are working.</p>
-    <p class="sit">The caller says they are from IT and that your account is about to be locked. They say they have sent a code to your phone to stop it, and the code arrives while they are talking.</p>
+  <section class="scene step two" data-stage="One more call" data-mood="rgba(224,87,79,.15)">
     <div class="dec" data-k="s5" data-noconf="1">
-      <p class="q">What do you do with the code?</p>
+      <div class="colq">
+        <div class="beat"><i></i><span class="bk">One more call</span></div>
+        <p class="lede">Your phone rings while you are working.</p>
+        <p class="sit">The caller says they are from IT and that your account is about to be locked. They say they have sent a code to your phone to stop it, and the code arrives while they are talking.</p>
+        <p class="q">What do you do with the code?</p>
       <div class="opts">
         <button class="opt" data-fb="If you read it out, they are in. They already had your password, and the code on your phone was the second step that was still stopping them. They knew it was coming because their own login attempt is what sent it."><span class="mk"></span>Read it out, because they knew the code was coming</button>
         <button class="opt" data-ok="1" data-fb="That's right. Nobody in IT needs a code from your phone. The code was sent because the caller had just typed your password into the login page, so reading it out would have let them in."><span class="mk"></span>Hang up and call IT on a number I know</button>
         <button class="opt" data-fb="An employee number does not prove much, because a caller can find it out in advance, and you cannot check anything else while they are on the line. It is safer to hang up and call IT on a number you already know."><span class="mk"></span>Ask them to confirm my employee number before I answer</button>
       </div>
+      </div>
+      <div class="cola">
+        <div class="qv" aria-hidden="true">
+          <div class="qh"><i></i>Your phone</div>
+          <div class="qb">
+            <div><div class="ql">Call in progress &middot; 0:14</div><div class="qi"><span class="live"></span>says they are from IT</div></div>
+            <div><div class="ql">Message &middot; now</div><div class="qi msg">Your verification code is <b>482 913</b></div></div>
+          </div>
+        </div>
       <div class="pay">
         <span class="vt">Hang up and call IT yourself</span>
         <p class="fb">That's right. Nobody in IT needs a code from your phone. The code was sent because the caller had just typed your password into the login page, so reading it out would have let them in.</p>
+      </div>
       </div>
     </div>
   </section>
