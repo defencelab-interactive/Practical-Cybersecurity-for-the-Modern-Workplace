@@ -3019,14 +3019,17 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
       get c(){ var e=window.__expo||{}; return (e.work==="held"||e.work==="open"||e.work==="unsure") ? ["And my work login?"] : []; },
       get p(){
         var e=window.__expo||{work:"unknown",plan:{}}, plan=e.plan||{};
+        /* She answers the question that was asked and does not repeat the
+           rows of the box, which already say what was chosen. */
         var act=
-          plan.c1 ? "You ticked the second step for your email and your bank. Do your email first, before you close this page: open its security settings and turn on 2-Step Verification." :
-          plan.c5 ? "You have saved your IT contact, which is who to tell first after a mistake. Now open the security settings of your personal email and turn on 2-Step Verification, because that email can reset almost everything else you own." :
+          (plan.c1 && plan.c5) ? "Start with your email: open its security settings and turn on 2-Step Verification before you close this page. Then do the same for your bank, and save your IT contact after that, which takes a minute." :
+          plan.c1 ? "Start with your email, before you close this page: open its security settings and turn on 2-Step Verification. Then do the same for your bank. Your IT contact can wait until after that." :
+          plan.c5 ? "Save the contact now, while you are here, because it takes a minute. Then open the security settings of your personal email and turn on 2-Step Verification, because that email can reset almost everything else you own." :
           "Start with your personal email, because it can reset the password of almost everything else you own. Open its security settings and turn on 2-Step Verification before you close this page.";
         var work=
-          e.work==="held" ? "Your work login already asks for a second step, so a stolen password alone does not open it. Your personal email and your bank may not have that protection yet, which is why they come first." :
-          e.work==="open" ? "Your work login asks only for a password, and that is not something you can change yourself. Tell your IT team about it, because they can switch on a second step for work accounts." :
-          e.work==="unsure" ? "You were not sure what your work login asks for after the password. The next time you log in from home, look at what comes after it, and ask IT if nothing does." : null;
+          e.work==="held" ? "There is nothing to change there, because it is already protected. Your personal email and your bank may not have a second step yet, which is why they come first." :
+          e.work==="open" ? "That is not something you can change yourself. Tell your IT team that the login asks only for a password, because they can switch on a second step for work accounts." :
+          e.work==="unsure" ? "The next time you log in from home, look at what comes after the password. If nothing does, tell your IT team, because they can switch on a second step for work accounts." : null;
         return work ? [act,work] : [act];
       }}
   };
