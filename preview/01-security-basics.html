@@ -222,6 +222,25 @@ main{max-width:640px;margin:0 auto;padding:0 22px 40px;
    says so first. The scored questions need no counterpart label, because the
    gate is scored and comes first: by the time a poll arrives the reader has
    already seen what a verdict looks like. */
+/* ---- the first page introduces itself ----
+   She is asleep while the question is still the reader's, so the page
+   explains itself rather than her: three lines that stand beside the things
+   they name, each on a hairline leader, and all of them gone the moment the
+   reader picks an answer. They sit in page coordinates, so they travel with
+   a scroll rather than sliding off their targets. */
+.tourwrap{position:absolute;top:0;left:0;width:100%;height:0;z-index:70;
+ pointer-events:none}
+.tourwrap.gone{opacity:0;transition:opacity .45s ease}
+.tc{position:absolute;font-family:var(--mono);font-size:10.5px;line-height:1.6;
+ letter-spacing:.055em;color:rgba(237,239,236,.84);
+ text-shadow:0 1px 10px rgba(5,10,14,.95),0 0 24px rgba(5,10,14,.85);
+ opacity:0;transform:translateY(5px);
+ transition:opacity .55s ease,transform .55s ease}
+.tc.on{opacity:1;transform:none}
+.tcl{position:absolute;display:block;background:rgba(52,183,125,.5);
+ opacity:0;transition:opacity .55s ease}
+.tcl.on{opacity:1}
+@media (prefers-reduced-motion:reduce){ .tc,.tcl{transition:none} }
 .pollnote{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;
  text-transform:uppercase;color:rgba(52,183,125,.75);margin:-7px 0 13px}
 .opts{display:flex;flex-direction:column;gap:8px}
@@ -1978,6 +1997,7 @@ main{padding-top:26px}
     document.body.classList.add("begun");
     window.scrollTo({top:0,behavior:"auto"});
     if(!tales.length){ buildTales(); land(); }
+    if(window.__tourStart) setTimeout(window.__tourStart, 280);
   });
 
   /* ---- entrance ---- */
@@ -2706,6 +2726,7 @@ main{padding-top:26px}
     if(gateBtn.parentNode) gateBtn.parentNode.removeChild(gateBtn);
     segEls.forEach(function(e,j){ if(j<=i-1) markSeg(e); });
     if(cap) cap.textContent = steps[i].dataset.stage || "";
+    if(i>0 && window.__tourEnd) window.__tourEnd();
     /* nothing sits behind the first page but the entrance, and Intro is
        already the way there, so Back appears once there is a step to go
        back to */
@@ -2742,6 +2763,109 @@ main{padding-top:26px}
     document.body.classList.remove("begun","started");
     window.scrollTo({top:0,behavior:"auto"});
   }
+  /* ---- the tour of the first page ---- */
+  var TOUR=[
+    {sel:"#segs",   side:"down", t:"How far along you are, and what you have earned"},
+    {sel:"#g-opts", side:"side", t:"Pick one. The page then shows what actually happens"},
+    {owl:true,      side:"side", t:"Her side. From here on she waits until you have answered"}
+  ];
+  (function(){
+    var started=false, wrap=null, timers=[];
+    function vis(el){
+      if(!el) return null;
+      var r=el.getBoundingClientRect();
+      return (r.width>2 && r.height>2) ? el : null;
+    }
+    function targetFor(spec){
+      if(!spec.owl) return vis(document.querySelector(spec.sel));
+      var aside=document.getElementById("owlaside");
+      if(aside && getComputedStyle(aside).display!=="none"){
+        var roost=vis(aside.querySelector(".roost"));
+        if(roost) return roost;
+      }
+      return vis(document.querySelector(".eperch.live"));
+    }
+    /* a target that is pinned to the viewport needs a caption pinned the
+       same way, or the two come apart the moment anything scrolls */
+    function pinned(el){
+      for(var n=el; n && n!==document.body; n=n.parentElement){
+        if(getComputedStyle(n).position==="fixed") return true;
+      }
+      return false;
+    }
+    function place(spec){
+      var tgt=targetFor(spec); if(!tgt) return null;
+      var r=tgt.getBoundingClientRect();
+      var fix=pinned(tgt);
+      var sx=fix?0:window.pageXOffset, sy=fix?0:window.pageYOffset;
+      var c=document.createElement("div"); c.className="tc";
+      c.textContent=spec.t;
+      var line=document.createElement("i"); line.className="tcl";
+      wrap.appendChild(c); wrap.appendChild(line);
+      var W=Math.min(230, window.innerWidth-28);
+      c.style.width=W+"px";
+      var h=c.offsetHeight, gap=16, pad=12, mode=spec.side;
+      if(fix){ c.style.position="fixed"; line.style.position="fixed"; }
+      if(mode==="side"){
+        /* her side of the page is occupied, so it is not room */
+        var lim=window.innerWidth, aside=document.getElementById("owlaside");
+        if(aside && getComputedStyle(aside).display!=="none"){
+          var ar=aside.getBoundingClientRect();
+          if(ar.width>2 && ar.left>r.right) lim=ar.left;
+        }
+        var roomR=lim-r.right, roomL=r.left;
+        mode = roomR>=W+gap+pad ? "right"
+             : (roomL>=W+gap+pad ? "left"
+             : (r.bottom+gap+h+pad<=window.innerHeight ? "down" : "up"));
+      }
+      var x,y;
+      if(mode==="right" || mode==="left"){
+        y=Math.max(pad, Math.min(r.top+r.height/2-h/2, window.innerHeight-h-pad));
+        x = mode==="right" ? r.right+gap : r.left-gap-W;
+        line.style.left=Math.round(sx+(mode==="right"?r.right+2:r.left-gap+2))+"px";
+        line.style.top=Math.round(sy+y+h/2)+"px";
+        line.style.width=(gap-4)+"px"; line.style.height="1px";
+      }else{
+        var up = mode==="up";
+        y = up ? r.top-gap-h : r.bottom+gap;
+        x=Math.max(pad, Math.min(r.right-W, window.innerWidth-W-pad));
+        line.style.left=Math.round(sx+Math.min(r.right-14, x+W-14))+"px";
+        line.style.top=Math.round(sy+(up ? r.top-gap+2 : r.bottom+2))+"px";
+        line.style.width="1px"; line.style.height=(gap-4)+"px";
+      }
+      c.style.left=Math.round(sx+x)+"px";
+      c.style.top=Math.round(sy+y)+"px";
+      return {c:c, line:line};
+    }
+    function start(){
+      if(started) return; started=true;
+      wrap=document.createElement("div");
+      wrap.className="tourwrap";
+      document.body.appendChild(wrap);
+      TOUR.forEach(function(spec,i){
+        timers.push(setTimeout(function(){
+          if(!wrap) return;
+          var o=place(spec); if(!o) return;
+          requestAnimationFrame(function(){
+            o.c.classList.add("on"); o.line.classList.add("on");
+          });
+        }, 950+i*1300));
+      });
+    }
+    function end(){
+      timers.forEach(clearTimeout); timers=[];
+      if(!wrap) return;
+      var w=wrap; wrap=null;
+      w.classList.add("gone");
+      setTimeout(function(){ if(w.parentNode) w.parentNode.removeChild(w); },480);
+    }
+    window.__tourStart=start; window.__tourEnd=end;
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape") end(); });
+    window.addEventListener("resize", end);
+    var go=document.getElementById("g-opts");
+    if(go) go.addEventListener("click", end, true);
+  })();
+
   var navBack=document.getElementById("navback");
   if(navBack) navBack.addEventListener("click",function(){ if(at>0) show(at-1); });
   var navHome=document.getElementById("navhome");
