@@ -112,6 +112,22 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   rgba(4,8,13,0) 0%, rgba(4,8,13,0) 47%,
   rgba(4,8,13,.44) 57%, rgba(3,6,10,.74) 68%, rgba(2,5,9,.86) 100%)}
 @media (max-width:1239px){ body::after{background:none} }
+/* The night is not scenery, it is the half of the screen she is in. On the
+   steps she is not on there is nothing to put there, so the page is not
+   divided at all: one column in the middle of the daylight, no seam, no
+   empty night. When she arrives the night opens from the right and the
+   column steps aside to let it in. That movement is her entrance. */
+@media (min-width:1240px){
+  body::after,.nsky{transition:opacity .9s ease}
+  body:not(.night)::after,body:not(.night) .nsky{opacity:0}
+  .body-wrap{transition:padding .9s cubic-bezier(.3,.8,.3,1)}
+  body:not(.night) .body-wrap{padding-right:0}
+  .owlaside{transition:opacity .7s ease,transform .85s cubic-bezier(.3,.8,.3,1)}
+  body:not(.night) .owlaside{opacity:0;transform:translateX(38px);pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){
+  body::after,.nsky,.body-wrap,.owlaside{transition:none}
+}
 @media (prefers-reduced-motion:reduce){ body::before{transition:none} }
 
 /* the night sky carries over from the entrance, faintly */
@@ -2240,11 +2256,14 @@ main{padding-top:26px}
   /* The whole story is hers now. The column asks the reader about their own
      accounts; she supplies the case the question came from, which keeps one
      context on each side instead of half a story on both. */
+  /* Her own rules say she is not on every block, and a mascot that appears
+     everywhere stops being noticed. She was on all eight. She is on three
+     now, in one run, plus the closing: the page, the nine days, the lock.
+     The reader meets the first question alone, meets her for the case, does
+     the settings and the situations alone again, and hears from her once at
+     the end. The page itself carries that: it is not split into two sides
+     unless there are two voices on it. */
   var TALE={
-   0:{w:"Why I am here",
-      c:["So what will you do?"],
-      p:["Answer this one without me. It is about your own login, and I have nothing useful to say about yours.",
-         "Then I will take you to the night the same question went the other way."]},
    1:{w:"The same page, February 2024",
       c:["What happened to it?"],
       p:["The page you are picturing belonged to <b>Change Healthcare</b>, which moves the paperwork between a doctor, a pharmacy and whoever pays. About a third of American patient records go through it.",
@@ -2253,25 +2272,17 @@ main{padding-top:26px}
       c:["And nobody noticed?"],
       p:["Hold your answer against this one. <b>Nine days.</b> He read files, copied whole databases, learned where the valuable things were.",
          "For everyone else it was an ordinary week. Emails answered, meetings joined, home at six."]},
-   3:{w:"What the payment bought",
+   3:{w:"What it cost in the end",
       c:["Did they pay?","What did the year cost?"],
-      p:["They faced your question for real. <b>It all locked at once</b>, and a payment was demanded. Pharmacies could not check what a patient's insurance covered, and people went home without their prescription.",
+      p:["On the ninth day <b>it all locked at once</b>, and a payment was demanded. Pharmacies could not check what a patient's insurance covered, and people went home without their prescription.",
          "Paying the $22 million was the chief executive's own decision, he told the Senate. It bought the systems back. The copied files had gone days earlier.",
-         "<b>The year cost $2.3 to $2.45 billion</b> by the company's own accounting, before penalties and lawsuits. All of it from a password that worked and a page that asked for nothing else."]},
-   4:{w:"Why they picked this one",
-      c:["Who ended up in it?","Was somebody careless?"],
-      p:["They did not go after a hospital. They went after the company every hospital depends on.",
-         "The people whose records those were never agreed to anything, and never saw that login page.",
-         "And nobody there was careless. Usually it is one of three ordinary things: nobody told you what to look for, an update got postponed once too often, or a convincing message arrived on a bad day."]},
-   5:{w:"The same settings, your side",
-      p:["<b>Everything in our story</b> ran through settings that were not switched on. These are the same ones."]},
-   6:{w:"Three of these",
-      p:["Any of them could be your week. I will keep quiet now."]},
+         "<b>The year cost $2.3 to $2.45 billion</b> by the company's own accounting, before penalties and lawsuits. And nobody there was careless: it was a password that worked and a page that asked for nothing else."]},
    7:{w:"The last thing from me",
       c:["And that is it?"],
       p:["Eight ordinary days, then one morning. Nobody in that building did anything stupid, and the list you went through a moment ago would have taken them a few minutes.",
          "That is the whole of it from my side. Go and switch one of them on."]}
   };
+
 
 
   /* she is on screen from the first moment, in her own introduction */
@@ -2714,7 +2725,14 @@ main{padding-top:26px}
   window.__tellStep=function(i){
     var t=tales[i];
     aside.classList.toggle("in", !!t);
+    document.body.classList.toggle("night", !!t);
     if(t){ tell(t); moveTo(t); requestAnimationFrame(function(){place(i);}); }
+    else {
+      /* nothing of hers is left behind on a step she is not on */
+      shownTale=null; awake=false; pendingTale=null;
+      sayBox.innerHTML=""; sayEls=[]; sayOn=null; sayIdx=0; sayParts=[];
+      if(typeof phoneOff==="function") phoneOff();
+    }
     sway();
   };
   function tellStep(i){ if(window.__tellStep) window.__tellStep(i); }
