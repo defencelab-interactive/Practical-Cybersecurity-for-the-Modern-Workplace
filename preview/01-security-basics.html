@@ -197,6 +197,13 @@ main{max-width:640px;margin:0 auto;padding:0 22px 40px;
  line-height:1.08;letter-spacing:-.015em;margin-bottom:18px;text-wrap:balance}
 .gate .sub{font-size:16.5px;color:var(--tm);max-width:46ch;margin-bottom:30px}
 .gate .ask{font-size:16.5px;font-weight:500;color:var(--tw);margin-bottom:16px}
+/* The reader's first thought on a security course is that they know this
+   already, and the module's own source says so: the gap is not between
+   knowing and not knowing, it is between knowing and having done it. Saying
+   that out loud on the first screen costs one line and answers the objection
+   before it is raised. */
+.gate .hook{font-size:15px;color:rgba(52,183,125,.82);margin:-16px 0 26px;
+ max-width:46ch;border-left:2px solid rgba(52,183,125,.35);padding-left:14px}
 .cue{margin-top:30px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
  text-transform:uppercase;color:var(--tf);display:flex;align-items:center;gap:9px}
 .cue i{display:inline-block;animation:nudge 1.8s ease-in-out infinite;font-style:normal;color:var(--ac)}
@@ -1666,7 +1673,8 @@ main{padding-top:26px}
   <section class="gate step" id="gate" data-mood="rgba(237,239,236,.08)">
     <div class="tag"><b>DefenceLab</b> &middot; before we start</div>
     <h1>Think of your work password.</h1>
-    <p class="sub">A stranger types it, correctly, into the page you use to log into work from home.</p>
+    <p class="sub">A stranger types it, correctly, into the page you use to log into work from home. Not a guess. The password itself.</p>
+    <p class="hook">Most of what follows will sound obvious. That is exactly why it goes undone.</p>
     <p class="ask">What stops them getting in?</p>
     <div class="opts" id="g-opts">
       <button class="opt"><span class="mk"></span>The login is refused because it is not your device</button>
@@ -1733,41 +1741,41 @@ main{padding-top:26px}
   </section>
 
   <!-- 3 -->
-  <section class="scene step" data-stage="If it all locked" data-mood="rgba(224,87,79,.16)">
-    <div class="beat"><i></i>If it all locked</div>
-    <p class="lede">The files are locked, and a message asks for money.</p>
-    <p class="sit">This is the part people picture when they hear about an attack.</p>
+  <section class="scene step" data-stage="One password, two places" data-mood="rgba(224,87,79,.16)">
+    <div class="beat"><i></i>One password, two places</div>
+    <p class="lede">The password on your personal email.</p>
+    <p class="sit">Somewhere else, that same password, or a close version of it, opens something too. Most people have at least one.</p>
     <div class="art" data-bldg="locked" data-anim></div>
     <p data-say="alarm|Now there is something to see. Nine days too late to be useful."></p>
     <div class="dec" data-k="s3">
-      <p class="q">The company pays. What comes back?</p>
+      <p class="q">A shop you once bought from is breached. What happens to that pair?</p>
       <div class="opts">
-        <button class="opt"><span class="mk"></span>The files, and the copies they took are gone</button>
-        <button class="opt" data-ok="1"><span class="mk"></span>The files open again. The copies stay copied.</button>
-        <button class="opt"><span class="mk"></span>Nothing that a spare copy would not have covered</button>
+        <button class="opt"><span class="mk"></span>Nothing much, unless the shop also kept a card number of yours</button>
+        <button class="opt" data-ok="1"><span class="mk"></span>It gets tried on other sites, by machine, within days</button>
+        <button class="opt"><span class="mk"></span>It is sold on, but only to somebody who is after you</button>
       </div>
       <div class="pay">
-        <span class="vt">Two different problems</span>
-        <p>Locking the files and copying them are two different problems, and the money addresses only the first. The files were read and copied during the nine days before anything locked, and no payment makes a copy stop existing. Spare copies of everything behave the same way: they get the company running again and do nothing about what has already gone.</p>
+        <span class="vt">One key, every door</span>
+        <p>It has a name, credential stuffing, and it is automated. Leaked pairs are fed to bots that try them against thousands of sites at machine speed, so a shop's bad day becomes a problem for every account that shares that password. Nobody is choosing you; you are in a list. The fix is that the password on your email and the password on your bank exist in exactly one place each.</p>
       </div>
     </div>
   </section>
 
   <!-- 6 -->
-  <section class="scene step" data-stage="Why this company" data-mood="rgba(78,124,168,.13)">
-    <div class="beat"><i></i>Why this company</div>
-    <p class="lede">Wherever you work, somebody is relying on it.</p>
-    <p class="sit">Patients, customers, students, or another company that has your employer as its supplier.</p>
+  <section class="scene step" data-stage="Before you type" data-mood="rgba(78,124,168,.13)">
+    <div class="beat"><i></i>Before you type</div>
+    <p class="lede">The last time you typed a password into a browser.</p>
+    <p class="sit">Everything on a page can be copied perfectly: the logo, the layout, the wording, the padlock. One thing cannot.</p>
     <div class="dec" data-k="s6">
-      <p class="q">If somebody signed in as you tomorrow morning, how far would it reach?</p>
+      <p class="q">What is worth two seconds before you type?</p>
       <div class="opts">
-        <button class="opt"><span class="mk"></span>My employer, and that is where it stops</button>
-        <button class="opt" data-ok="1"><span class="mk"></span>My employer, and everybody who relies on them</button>
-        <button class="opt"><span class="mk"></span>Not far, because suppliers are audited for this</button>
+        <button class="opt"><span class="mk"></span>The padlock, which means this page is the real one</button>
+        <button class="opt" data-ok="1"><span class="mk"></span>The name in the address, before the first single slash</button>
+        <button class="opt"><span class="mk"></span>Whether anything on the page looks wrong, off or unfinished</button>
       </div>
       <div class="pay">
-        <span class="vt">One door, thousands of buildings</span>
-        <p>Going after one company gets you one company. Going after the one everybody depends on gets you all of them. And nothing exotic opens that door: across ten years of Verizon's breach reports, <b>31 percent</b> of breaches involved a stolen login.</p>
+        <span class="vt">The name before the first slash</span>
+        <p>A padlock says the connection is encrypted, which a copy of a site has as easily as the original. The design can be copied pixel for pixel. The one thing that cannot be copied is the name itself, so that is the thing to read: the word immediately before the first single slash, and whether it is the one you meant. Across ten years of Verizon's breach reports, <b>31 percent</b> of breaches involved a stolen login, and this is where most of them are handed over.</p>
       </div>
     </div>
   </section>
@@ -1827,11 +1835,46 @@ main{padding-top:26px}
       </div>
     </div>
 
-    <!-- Two items stood here and are gone. Reading an address before typing a
-         password is its own subject and is taught where it belongs, with no
-         line here pointing at it. The updates item went because nobody
-         exploited a hole in this story; they signed in with a password that
-         worked. -->
+    <!-- The module's own objectives name three essentials: a password that
+         exists nowhere else, updates that install themselves, and reading an
+         address before typing a password into it. Two of the three were cut
+         on 28 November because the Change Healthcare story does not turn on
+         them. That was optimising for the story rather than for what the
+         module is for, and they are back. -->
+    <div class="ck">
+      <div class="ckh">
+        <input type="checkbox" class="cb" id="c3">
+        <label class="ckt" for="c3">Let your phone and laptop update themselves</label>
+        <button class="tg" aria-expanded="false" data-d="h3"><span class="cv">&rsaquo;</span> How</button>
+      </div>
+      <div class="how" id="h3" hidden>
+        <p>Updates are mostly repairs to holes that are already public knowledge. Postponing one leaves a hole open that somebody has already published directions to.</p>
+        <ol>
+          <li>Find the software update screen in your settings and switch on whatever installs updates automatically</li>
+          <li>Do the same on your phone, where it is usually under system or general settings</li>
+          <li>If a device is old enough that it stopped receiving updates at all, it will not get safer from here</li>
+        </ol>
+        <div class="inf">The exact path moves with every version, so if the wording on your screen does not match, search your settings for the word update rather than hunting through menus.</div>
+      </div>
+    </div>
+
+    <div class="ck">
+      <div class="ckh">
+        <input type="checkbox" class="cb" id="c4">
+        <label class="ckt" for="c4">Read the address before you type a password into anything</label>
+        <button class="tg" aria-expanded="false" data-d="h4"><span class="cv">&rsaquo;</span> How</button>
+      </div>
+      <div class="how" id="h4" hidden>
+        <p>A page that wants your password is worth two seconds of looking at. The part that matters is the name immediately before the first single slash, and everything else on the page can be copied perfectly.</p>
+        <ol>
+          <li>Before typing a password, read the address and check that name is the one you meant</li>
+          <li>If a link arrived in a message, go to the site the way you normally would instead of following it</li>
+          <li>If the address is shortened, treat it as unreadable, because that is what it is</li>
+        </ol>
+        <div class="inf">A shortened address is unreadable by design, so there is nothing to check and nothing to trust.</div>
+      </div>
+    </div>
+
     <div class="ck">
       <div class="ckh">
         <input type="checkbox" class="cb" id="c5">
@@ -2736,8 +2779,8 @@ main{padding-top:26px}
   var PROMPTS=[
    "The night it started",
    "How long before anybody noticed",
-   "The day it stopped being nothing",
-   "Why they picked this company",
+   "One password, in two places",
+   "The one thing a copy cannot copy",
    "What to do on your own accounts",
    "Three situations, to see what stuck",
    "Three things to take away"
@@ -2954,24 +2997,29 @@ main{padding-top:26px}
      you. The parcel link and the unexpected download went to the phishing
      module, and the update notice went with the updates item: a situation
      that turns on something this module never taught is a trap, not a test. */
+  /* Three situations, one each for the three the module says are its own:
+     updates that install themselves, reading an address before typing, and
+     telling somebody the moment you get it wrong. The second step is already
+     answered twice in the column, and so is the reused password, so neither
+     needs a fourth asking here. */
   var QUIZ=[
-   {q:"You have the second step turned on. A login code arrives by text, and you are not logging in to anything.",
-    o:[["A glitch somewhere, and nothing worth acting on",0,"Codes are not sent at random. One arriving unasked means somebody just entered your password correctly."],
-       ["Somebody has your password and was just stopped",1,"Exactly what the second step is for, and also a warning you should act on. Change that password now, and anywhere else you used it."],
-       ["The message itself has done something to your phone",0,"A code arriving does nothing to your phone. It is a notification that your password is already in somebody else's hands."],
-       ["Your bank is testing whether the number works",0,"Banks do not send surprise codes as a test. Every code is a real attempt at a login."]]},
+   {q:"A notice says a system update is available. You have something due in an hour.",
+    o:[["Dismiss it for good so the machine stays fast",0,"Updates are mostly repairs to holes that are already public. Dismissing them for good leaves those open indefinitely."],
+       ["Restart and install it right now, whatever the deadline",0,"Installing matters and you do not have to wreck the hour for it. There is a middle option that costs you nothing."],
+       ["Postpone it an hour and install it when you finish",1,"The realistic answer rather than the pious one. You keep the deadline and you close the hole the same day, which is what actually gets done."],
+       ["Find the fix on some other website to save time",0,"Files offered elsewhere as shortcuts to an official update are one of the oldest ways of getting something installed on a machine deliberately."]]},
 
-   {q:"A service your team wants to use asks you to sign in with your work email address and your work password. It is not run by your employer.",
-    o:[["Use the work password, since the service is for work",0,"The password belongs to your employer's systems, not to the task. Handing it to an outside service means its security is now your work account's security."],
-       ["Use the work address with a password used nowhere else",1,"The address is fine to give out, the password is not. A password used in one place can only ever lose one account, and a password manager makes a fresh one in seconds."],
-       ["Use the work password and change it straight afterwards",0,"Changing it afterwards helps only if nothing happened in between, and you will not know. The point is that your employer's password never reaches anybody else's system."],
-       ["Check whether the site looks professional enough first",0,"How a site looks says nothing about how it stores what you type. The question is not whether to trust it, but whether this is the password to risk."]]},
+   {q:"A text says a parcel is being held and gives a shortened link. You are not sure you ordered anything.",
+    o:[["Open it, and if the site looks right then it probably is",0,"Looking right is the cheapest part of the whole thing to get right, and it is copied pixel for pixel."],
+       ["Press and hold to read the address, or go to the site",1,"A shortened link is unreadable by design, so either read it or skip it. Typing the courier's address yourself answers the question with no link involved at all."],
+       ["Reply STOP to be taken off the list for good",0,"Replying anything at all confirms the number is live and read by a person, which gets you more of these, not fewer."],
+       ["Ring the number back and ask what the parcel is",0,"The number is either theirs or somebody else's that they borrowed, and either way the call is a second go at you."]]},
 
    {q:"You typed your work password into a page you now think was not your employer's. Nothing has obviously happened since.",
     o:[["Wait and see whether anything goes wrong",0,"Nothing visible happens for a while in most of these, which is the whole lesson of this module. Nine days passed in the story before anybody saw anything."],
        ["Change the password and say nothing, nothing happened",0,"Changing it is right and it is half the job. Nobody but you knows which account to watch, and watching is the part you cannot do yourself."],
        ["Change the password now and tell IT straight away",1,"Both halves, in the first ten minutes. This is the checklist item about having their number saved already, and a report now is a different event from the same report on Friday."],
-       ["Tell IT at the end of the week, once you know more",0,"The hours spent deciding whether it counts are the hours that cost the most. You are not expected to know more; working out what happened is their job, not yours."]]}
+       ["Tell IT at the end of the week, once you know more",0,"The hours spent deciding whether it counts are the hours that cost the most. Working out what happened is their job, not yours."]]}
   ];
 
   (function(){
