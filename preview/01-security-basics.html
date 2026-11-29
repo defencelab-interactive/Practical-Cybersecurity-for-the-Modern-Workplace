@@ -1016,8 +1016,10 @@ body.started .intro{display:none}
   .intromap .im p{font-size:16.5px}
   .introgo{font-size:18.5px}
 }
-/* a tall window, and only then, gets the spacing, the bird and the moon */
-@media (min-width:1240px) and (min-height:820px){
+/* a tall window, and only then, gets the spacing, the bird and the moon.
+   The threshold moved from 820 to 900 when the entrance gained a third
+   paragraph: between the two it no longer fitted. */
+@media (min-width:1240px) and (min-height:900px){
   .introsay{padding:26px 30px;border-radius:18px}
   .introsay .who{margin-bottom:12px}
   .introsay p+p{margin-top:14px}
@@ -1030,7 +1032,7 @@ body.started .intro{display:none}
 /* a window this short has never had room for the entrance as drawn. Spend
    all the width there is, shrink the bird and close the gaps, so what is
    lost off the bottom is as little as possible. */
-@media (min-width:1240px) and (max-height:600px){
+@media (min-width:720px) and (max-height:665px){
   .introwrap{max-width:920px}
   .introsay{padding:15px 20px}
   .introsay .who{margin-bottom:8px}
@@ -1039,8 +1041,8 @@ body.started .intro{display:none}
   .intromap{margin-top:12px;gap:18px}
   .intromap .im p{font-size:14px;line-height:1.46}
   .introgo{font-size:16px;margin-top:13px;padding:11px 20px}
-  .introowl .owl{width:108px}
-  .moon{width:196px;height:196px;top:-64px}
+  .introowl .owl{width:130px}
+  .moon{width:234px;height:234px;top:-76px}
   .introsky{margin-bottom:9px}
 }
 @media (min-width:1500px) and (min-height:960px){
@@ -1052,7 +1054,65 @@ body.started .intro{display:none}
   .intromap .im p{font-size:17.5px}
   .introgo{font-size:19.5px;padding:17px 32px}
 }
+/* The entrance says three things now, and on a short window the words are
+   what has to survive. So the air around them gives way first: the gap under
+   the bird, the padding above and below, the space between the two columns.
+   The bird keeps its size on a laptop and loses a little on a phone, where
+   there was no other 170px to find. */
+@media (min-width:720px) and (max-height:899px){
+  .intro{padding:34px 0}
+  .introsky{margin-bottom:16px}
+  .introsay{padding:18px 24px}
+  .introsay .who{margin-bottom:9px}
+  .introsay p+p{margin-top:10px}
+  .intromap{margin-top:16px;gap:22px}
+  .introgo{margin-top:18px}
+}
+@media (min-width:720px) and (max-height:790px){
+  .intro{padding:18px 0}
+  .introsky{margin-bottom:8px}
+  .introsay{padding:14px 20px}
+  .introsay .who{margin-bottom:8px}
+  .introsay p+p{margin-top:8px}
+  .intromap{margin-top:12px;gap:20px}
+  .introgo{margin-top:14px}
+}
+@media (min-width:720px) and (max-height:680px){
+  .intro{padding:14px 0}
+  .introsky{margin-bottom:6px}
+  .introsay{padding:13px 19px}
+  .intromap{margin-top:10px}
+  .introgo{margin-top:12px}
+}
+/* under 580 even that bird is too much bird */
+@media (min-width:720px) and (max-height:580px){
+  .introowl .owl{width:100px}
+  .moon{width:180px;height:180px;top:-58px}
+  .intro{padding:8px 0}
+  .introsky{margin-bottom:4px}
+}
+@media (max-width:719px){
+  body:not(.begun){overflow-y:auto}
+  .intro{padding:26px 0}
+  .introowl .owl{width:150px}
+  .introsky{margin-bottom:12px}
+  .introsay{padding:14px 17px}
+  .introsay .who{margin-bottom:8px}
+  .introsay p+p{margin-top:9px}
+  .intromap{margin-top:14px;gap:13px}
+  .introgo{margin-top:16px}
+}
+html.bigtouch .intro{padding:26px 0}
+html.bigtouch .introowl .owl{width:150px}
+html.bigtouch .introsky{margin-bottom:12px}
+html.bigtouch .introsay{padding:14px 17px}
+html.bigtouch .intromap{margin-top:14px;gap:13px}
+html.bigtouch .introgo{margin-top:16px}
 body:not(.begun){overflow:hidden}
+/* A window this short cannot hold the entrance however the air is squeezed,
+   and losing its bottom edge is worse than scrolling it. Clip never, scroll
+   where there is no alternative. */
+@media (max-height:540px){ body:not(.begun){overflow-y:auto} }
 body:not(.begun) .nsky{display:none}
 body:not(.begun) .shell{display:none}
 
@@ -1480,6 +1540,8 @@ main{padding-top:26px}
     <div class="introsay">
       <div class="who">Edda</div>
       <p>My name is Edda, and I watch at night. Most nights nothing happens, which is the part people skip and the part I find interesting.</p>
+      <p>What follows is a set of questions about your own accounts, and then three situations that could turn up in your week. Nothing here is kept and nothing is reported, so the useful answer is the true one rather than the one that sounds right.</p>
+      <p>And alongside them, one night I watched. Nothing was broken into. Somebody signed in with a password that worked.</p>
     </div>
     <div class="intromap">
       <div class="im">
