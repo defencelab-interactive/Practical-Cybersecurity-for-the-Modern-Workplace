@@ -1833,7 +1833,7 @@ main{padding-top:26px}
     </div>
     <div class="pay" id="g-pay">
       <span class="vt" id="g-vt">The second step</span>
-      <p>Nothing is watching a correct password arrive. It is exactly what the page is waiting for, and nobody gets told. You knew that, and that is the shape of the whole thing: the questions here are not about what you know, they are about what you have switched on.</p>
+      <p>Nothing is watching a correct password arrive. It is exactly what the page is waiting for, and nobody gets told. So the questions here are not about what you know. They are about what you have switched on.</p>
       <div class="cue"><i>&darr;</i> Keep going</div>
     </div>
   </section>
@@ -1864,22 +1864,7 @@ main{padding-top:26px}
       <div class="introsay">
         <div class="who">Edda</div>
         <p>I am Edda. You answered that one with nobody helping, which is how the rest of it goes: the question is yours, then I tell you what the same answer meant somewhere real.</p>
-        <p>By the end you will know:</p>
-        <ul class="outc">
-          <li>whether a stolen password alone could open your email, your bank or your work account</li>
-          <li>which settings change that answer, and how to switch each one on</li>
-          <li>what to do in the first ten minutes after a mistake</li>
-        </ul>
-      </div>
-      <div class="intromap">
-        <div class="im">
-          <div class="imk"><span class="onlywide">Your side: </span>the questions</div>
-          <p>Your own password, your own accounts, your own working week. None of them are about a company you have never heard of.</p>
-        </div>
-        <div class="im">
-          <div class="imk"><span class="onlywide">My side: </span>the case</div>
-          <p>A real company, real dates, and what it cost. I am not on every page: when this side goes dark I have something to add, and when the page is a single column it is yours alone.</p>
-        </div>
+        <p>A real company, real dates, and what it cost. I am not on every page.</p>
       </div>
     </div>
   </section>
@@ -1933,93 +1918,10 @@ main{padding-top:26px}
   </section>
 
   <!-- 3 -->
-  <section class="scene step" data-stage="One password, two places" data-mood="rgba(224,87,79,.16)">
-    <div class="beat"><i></i><span class="bk">One password, two places</span></div>
-    <p class="lede">The password on your personal email.</p>
-    <p class="sit">Somewhere else, that same password, or a close version of it, opens something too. Most people have at least one.</p>
-    <div class="fig" aria-hidden="true">
-      <svg viewBox="0 0 320 132">
-        <g class="fg-door">
-          <rect x="16" y="18" width="74" height="100" rx="5"/>
-          <circle cx="76" cy="70" r="3.4" class="fg-hole"/>
-        </g>
-        <g class="fg-door">
-          <rect x="230" y="18" width="74" height="100" rx="5"/>
-          <circle cx="244" cy="70" r="3.4" class="fg-hole"/>
-        </g>
-        <path class="fg-wire" d="M94 70 H140"/>
-        <path class="fg-wire" d="M180 70 H226"/>
-        <g class="fg-key">
-          <circle cx="150" cy="70" r="11"/>
-          <circle cx="150" cy="70" r="4" class="fg-eye"/>
-          <path d="M161 70 H180"/>
-          <path d="M174 70 V79"/>
-          <path d="M168 70 V77"/>
-        </g>
-      </svg>
-      <div class="figl"><span>your email</span><span>a shop, once</span></div>
-    </div>
-    <p data-say="alarm|Now there is something to see. Nine days too late to be useful."></p>
-    <div class="dec" data-k="s3">
-      <p class="q">A shop you once bought from is breached. What happens to that pair?</p>
-      <div class="opts">
-        <button class="opt"><span class="mk"></span>Nothing much, unless the shop also kept a card number of yours</button>
-        <button class="opt" data-ok="1"><span class="mk"></span>It gets tried on other sites, by machine, within days</button>
-        <button class="opt"><span class="mk"></span>It is sold on, but only to somebody who is after you</button>
-      </div>
-      <div class="pay">
-        <span class="vt">One key, every door</span>
-        <p>It has a name, credential stuffing, and it is automated. Leaked pairs are fed to bots that try them against thousands of sites at machine speed, so a shop's bad day becomes a problem for every account that shares that password. Nobody is choosing you; you are in a list. The fix is that the password on your email and the password on your bank exist in exactly one place each.</p>
-      </div>
-    </div>
-  </section>
+  <!-- Credential stuffing went to Passwords and MFA, and the address
+       drill went to Phishing. Both were good; neither is what this module
+       is about, and the case turns on neither of them. -->
 
-  <!-- 6 -->
-  <!-- The module's third essential was being asked about rather than done.
-       Reading an address is a two second habit under pressure, and a
-       question about it is answered with no pressure at all, so this one
-       applies the pressure instead and explains it afterwards. The company,
-       the page and the address are invented; nothing here is typed, sent or
-       kept, and whatever the reader does the next thing they see is the
-       explanation. -->
-  <section class="scene step" data-stage="Before you type" data-mood="rgba(224,87,79,.15)">
-    <div class="beat"><i></i><span class="bk">Before you type</span></div>
-    <p class="lede">This one arrives while you are working.</p>
-    <div class="dec drill" data-k="s6" data-fixed="1" data-noconf="1">
-      <div class="fake" id="fake">
-        <div class="fakebar">
-          <span class="fb-lock">&#128274;</span>
-          <span class="fb-url">https://northgate.com.sso-verify.net/login</span>
-        </div>
-        <div class="fakebody">
-          <div class="fakebrand">Northgate <span>Workspace</span></div>
-          <p class="fakehead">Your session has expired</p>
-          <p class="fakesub">IT Security has signed you out of all devices after unusual activity. Sign in again to keep the documents you have open.</p>
-          <div class="fakeclock"><b id="fakecount">0:30</b> until unsaved work is closed</div>
-          <div class="opts">
-            <button class="opt o-go"><span class="mk"></span>Sign in and keep working</button>
-            <button class="opt o-read" data-ok="1"><span class="mk"></span>Read the address first</button>
-            <button class="opt o-wait" data-ok="1" hidden><span class="mk"></span>Waited</button>
-          </div>
-        </div>
-      </div>
-      <div class="pay">
-        <span class="vt">What that was</span>
-        <p class="dr" data-p="go" hidden>You clicked inside the time, which is what the time was for. The clock was counting down to nothing. It was a number on a page, and the page was drawing it.</p>
-        <p class="dr" data-p="read" hidden>You read it first. That is the only move on that page that costs two seconds and settles the question.</p>
-        <p class="dr" data-p="wait" hidden>You let it run out and nothing happened, because nothing was ever going to. That clock was the whole of the pressure.</p>
-        <p>Three things were working at once. <b>A deadline</b>, so there was no time to think. <b>Authority</b>, because IT Security had supposedly already acted. <b>Something to lose</b>, in the documents you had open. None of the three is about computers.</p>
-        <div class="urlsplit">
-          <div class="uh">The logo, the wording and the padlock copy perfectly. This does not.</div>
-          <div class="ub"><span class="up">https://</span><span class="up">northgate.com.</span><span class="ur">sso-verify.net</span><span class="up">/login</span></div>
-          <div class="ul">&uarr; the name is whatever sits before the first single slash. Everything in front of it is a word inside somebody else's address.</div>
-        </div>
-        <p>Across ten years of Verizon's breach reports, <b>31 percent</b> of breaches involved a stolen login, and a page like that one is where most of them are handed over. Northgate and the address are invented for this drill.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- settings -->
   <section class="scene step set" data-stage="Your settings" data-mood="rgba(52,183,125,.17)">
     <div class="beat"><i></i><span class="bk">Your settings</span></div>
     <p class="lede">Before the list, one question.</p>
@@ -2038,7 +1940,7 @@ main{padding-top:26px}
     </div>
 
     <div class="cklist">
-    <p class="sit">So the list starts there. Each of these takes a few minutes.</p>
+    <p class="sit">So the list starts there. Two things, a few minutes each.</p>
 
     <div class="ck">
       <div class="ckh">
@@ -2057,63 +1959,9 @@ main{padding-top:26px}
       </div>
     </div>
 
-    <div class="ck">
-      <div class="ckh">
-        <input type="checkbox" class="cb" id="c2">
-        <label class="ckt" for="c2">Give your work password to nothing but work</label>
-        <button class="tg" aria-expanded="false" data-d="h2"><span class="cv">&rsaquo;</span> How</button>
-      </div>
-      <div class="how" id="h2" hidden>
-        <p>Nobody ever said how the password in this story was obtained, so reusing one is not the known cause here. It is still worth doing, because reusing a password is what turns one website's bad day into a problem for every other account that shares it.</p>
-        <ol>
-          <li>Give work email and banking passwords that exist nowhere else</li>
-          <li>Let a password manager generate and remember them, so you only have to know one</li>
-          <li>Change any password you have used in more than one place</li>
-        </ol>
-        <div class="inf">Many companies already provide a password manager, which is worth asking about before paying for one yourself.</div>
-      </div>
-    </div>
-
-    <!-- The module's own objectives name three essentials: a password that
-         exists nowhere else, updates that install themselves, and reading an
-         address before typing a password into it. Two of the three were cut
-         on 28 November because the Change Healthcare story does not turn on
-         them. That was optimising for the story rather than for what the
-         module is for, and they are back. -->
-    <div class="ck">
-      <div class="ckh">
-        <input type="checkbox" class="cb" id="c3">
-        <label class="ckt" for="c3">Let your phone and laptop update themselves</label>
-        <button class="tg" aria-expanded="false" data-d="h3"><span class="cv">&rsaquo;</span> How</button>
-      </div>
-      <div class="how" id="h3" hidden>
-        <p>Updates are mostly repairs to holes that are already public knowledge. Postponing one leaves a hole open that somebody has already published directions to.</p>
-        <ol>
-          <li>Find the software update screen in your settings and switch on whatever installs updates automatically</li>
-          <li>Do the same on your phone, where it is usually under system or general settings</li>
-          <li>If a device is old enough that it stopped receiving updates at all, it will not get safer from here</li>
-        </ol>
-        <div class="inf">The exact path moves with every version, so if the wording on your screen does not match, search your settings for the word update rather than hunting through menus.</div>
-      </div>
-    </div>
-
-    <div class="ck">
-      <div class="ckh">
-        <input type="checkbox" class="cb" id="c4">
-        <label class="ckt" for="c4">Read the address before you type a password into anything</label>
-        <button class="tg" aria-expanded="false" data-d="h4"><span class="cv">&rsaquo;</span> How</button>
-      </div>
-      <div class="how" id="h4" hidden>
-        <p>A page that wants your password is worth two seconds of looking at. The part that matters is the name immediately before the first single slash, and everything else on the page can be copied perfectly.</p>
-        <ol>
-          <li>Before typing a password, read the address and check that name is the one you meant</li>
-          <li>If a link arrived in a message, go to the site the way you normally would instead of following it</li>
-          <li>If the address is shortened, treat it as unreadable, because that is what it is</li>
-        </ol>
-        <div class="inf">A shortened address is unreadable by design, so there is nothing to check and nothing to trust.</div>
-      </div>
-    </div>
-
+    <!-- Reusing a password, updates and reading an address are all worth
+         doing and none of them is what this module teaches, so they went
+         with their own modules. Two things left, both of them this one. -->
     <div class="ck">
       <div class="ckh">
         <input type="checkbox" class="cb" id="c5">
@@ -2126,7 +1974,7 @@ main{padding-top:26px}
           <li>Find the email address or number your IT or security team uses</li>
           <li>Save it now, and note how to reach them outside working hours</li>
         </ol>
-        <div class="inf">Nobody has ever been disciplined for reporting something that turned out to be nothing. The other way round happens all the time.</div>
+        <div class="inf">Reporting something that turns out to be nothing costs you two minutes.</div>
       </div>
     </div>
 
@@ -2136,15 +1984,24 @@ main{padding-top:26px}
   </section>
 
   <!-- quiz -->
-  <section class="scene step quiz" id="quiz" data-stage="Three situations" data-mood="rgba(237,239,236,.07)">
-    <div class="beat"><i></i><span class="bk">Three situations</span></div>
-    <p class="lede">Three things that could happen to you this week.</p>
-    <p class="sit">One for each item on the list you have just been through. Pick the safest move in each.</p>
-    <div id="qbox"></div>
-    <div class="result" id="qresult" hidden>
-      <div class="rscore"><b id="rnum">0</b><span>out of 3</span></div>
-      <p id="rtext"></p>
-      <button class="again" id="qagain">Start the three again</button>
+  <!-- One situation, and it carries this module's own point one step
+       further: the second step holds until the code is handed over. -->
+  <section class="scene step" data-stage="One more call" data-mood="rgba(224,87,79,.15)">
+    <div class="beat"><i></i><span class="bk">One more call</span></div>
+    <p class="lede">Your phone rings while you are working.</p>
+    <p class="sit">The caller says they are from IT, that your account is being locked out, and that they have just sent a verification code to stop it. The code arrives while they are speaking.</p>
+    <div class="dec" data-k="s5" data-noconf="1">
+      <p class="q">What do you do with the code?</p>
+      <div class="opts">
+        <button class="opt"><span class="mk"></span>Read it out, since IT already knew it was coming</button>
+        <button class="opt" data-ok="1"><span class="mk"></span>Say you will ring IT back on the number you already have</button>
+        <button class="opt"><span class="mk"></span>Ask them to confirm your employee number first</button>
+      </div>
+      <div class="pay">
+        <span class="vt">Ring back on a number you already had</span>
+        <p>The code is the second step. Somebody who already has your password cannot get past it, which is why the call exists: the only way through is for you to read it out. Knowing it was coming proves nothing, because they are the reason it arrived.</p>
+        <p>Nobody who works in IT needs a code from your phone. Hanging up and ringing a number you already had costs a minute and ends it.</p>
+      </div>
     </div>
   </section>
 
@@ -2157,11 +2014,7 @@ main{padding-top:26px}
       <div class="yrow" id="y-plan"><span class="yl">Once you have done the list</span><span class="yv">&mdash;</span></div>
       <p class="ycap">Built from what you answered, not from how well you answered.</p>
     </div>
-    <h2>Three things worth keeping</h2>
-    <p data-say="wink|Everything above comes down to these three. If you only keep one, keep the second."></p>
-    <div class="rc"><i></i><p><b>A password is a single lock.</b> Once somebody else has a working one it opens the door and raises nothing, because from the inside a correct login looks exactly like the person it belongs to.</p></div>
-    <div class="rc"><i></i><p><b>A second step is what breaks that.</b> It asks for something the password thief does not have, it takes a minute to switch on, and it was the setting missing here.</p></div>
-    <div class="rc"><i></i><p><b>Intruders are not in a hurry.</b> The damage came nine days after the way in was found, which is why what is already switched on matters more than how quickly anybody spots something.</p></div>
+    <p data-say="wink|That is you, out of your own answers."></p>
 
     <div class="redo">
       <button type="button" class="again" id="restart">Start again from the top</button>
@@ -2406,7 +2259,7 @@ main{padding-top:26px}
         if(window.__place) window.__place(0);
         if(window.__offerNext) window.__offerNext(null, gPay);
       }, 700);
-      award(right ? 20 : -10);
+      award(right ? 20 : 0);
     });
   });
 
@@ -2516,8 +2369,8 @@ main{padding-top:26px}
       p.className="yrow held";
       p.querySelector(".yv").textContent="a stolen password stops being enough for your email and your bank";
     } else {
-      p.className="yrow held";
-      p.querySelector(".yv").textContent=ticked.length+" of the five, and the second step is not among them";
+      p.className="yrow";
+      p.querySelector(".yv").textContent="you have the IT number, and the second step is still off";
     }
   };
 
@@ -2668,11 +2521,11 @@ main{padding-top:26px}
       c:["Did they pay?","What did the year cost?"],
       p:["On the ninth day <b>it all locked at once</b>, and a payment was demanded. Pharmacies could not check what a patient's insurance covered, and people went home without their prescription.",
          "Paying the $22 million was the chief executive's own decision, he told the Senate. It bought the systems back. The copied files had gone days earlier.",
-         "<b>The year cost $2.3 to $2.45 billion</b> by the company's own accounting, before penalties and lawsuits. And nobody there was careless: it was a password that worked and a page that asked for nothing else."]},
-   8:{w:"The last thing from me",
+         "<b>The year cost $3.1 billion</b>, by the company's own annual accounts, before penalties and lawsuits. And nobody there was careless: it was a password that worked and a page that asked for nothing else."]},
+   6:{w:"The last thing from me",
       c:["And that is it?"],
-      p:["Eight ordinary days, then one morning. Nobody in that building did anything stupid, and the list you went through a moment ago would have taken them a few minutes.",
-         "That is the whole of it from my side. Go and switch one of them on."]}
+      p:["Eight ordinary days, then one morning. Nobody in that building did anything stupid, and the two things on your list would have taken them a few minutes.",
+         "That is the whole of it from my side. Go and switch the first one on."]}
   };
 
 
@@ -3137,10 +2990,9 @@ main{padding-top:26px}
     met=true;
     if(!slot.firstChild) slot.appendChild(makeOwl("",184,true));
     if(slot.classList.contains("flyin")) return;
-    var say=document.querySelector(".introsay"), map=document.querySelector(".intromap");
+    var say=document.querySelector(".introsay");
     setTimeout(function(){ slot.classList.add("flyin"); },120);
     setTimeout(function(){ if(say) say.classList.add("up"); },1450);
-    setTimeout(function(){ if(map) map.classList.add("up"); },1950);
   };
   /* her passage is chosen by the step, so she has nothing to chase */
   window.__tellStep=function(i){
@@ -3212,11 +3064,9 @@ main{padding-top:26px}
    "Who is telling you this",
    "The night it started",
    "How long before anybody noticed",
-   "One password, in two places",
-   "The one thing a copy cannot copy",
    "What to do on your own accounts",
-   "Three situations, to see what stuck",
-   "Three things to take away"
+   "One more call",
+   "Where this leaves you"
   ];
 
   function show(i){
@@ -3256,8 +3106,6 @@ main{padding-top:26px}
     else if(steps[i].id==="gate" && steps[i].classList.contains("done"))
       offerNext(null, steps[i].querySelector(".owltale") ||
                       document.getElementById("g-pay") || steps[i]);
-    var qres=steps[i].querySelector("#qresult");
-    if(qres && !qres.hidden) offerNext(null,qres);
   }
   function nextStep(){ show(at+1); }
   (function(){
@@ -3434,137 +3282,15 @@ main{padding-top:26px}
   /* a step with nothing to answer offers the way on straight away */
   window.__maybeOffer=function(){
     var sc=steps[at];
-    if(!sc || sc.querySelector(".dec") || sc.classList.contains("quiz")) return;
+    if(!sc || sc.querySelector(".dec")) return;
     /* on her page the way on belongs under her words, inside the centred
        block, not stranded against the left edge of a full-width step */
     var anchor=sc.querySelector(".introwrap")||sc;
-    setTimeout(function(){offerNext(null,anchor);}, sc.id==="greet" ? 2600 : 700);
+    setTimeout(function(){offerNext(null,anchor);}, sc.id==="greet" ? 2300 : 700);
   };
-  /* ---- ten situations ---- */
-  /* Three situations, one per item on the list this module actually gives
-     you. The parcel link and the unexpected download went to the phishing
-     module, and the update notice went with the updates item: a situation
-     that turns on something this module never taught is a trap, not a test. */
-  /* Three situations, one each for the three the module says are its own:
-     updates that install themselves, reading an address before typing, and
-     telling somebody the moment you get it wrong. The second step is already
-     answered twice in the column, and so is the reused password, so neither
-     needs a fourth asking here. */
-  var QUIZ=[
-   {q:"A notice says a system update is available. You have something due in an hour.",
-    o:[["Dismiss it for good so the machine stays fast",0,"Updates are mostly repairs to holes that are already public. Dismissing them for good leaves those open indefinitely."],
-       ["Restart and install it right now, whatever the deadline",0,"Installing matters and you do not have to wreck the hour for it. There is a middle option that costs you nothing."],
-       ["Postpone it an hour and install it when you finish",1,"The realistic answer rather than the pious one. You keep the deadline and you close the hole the same day, which is what actually gets done."],
-       ["Find the fix on some other website to save time",0,"Files offered elsewhere as shortcuts to an official update are one of the oldest ways of getting something installed on a machine deliberately."]]},
-
-   {q:"A text says a parcel is being held and gives a shortened link. You are not sure you ordered anything.",
-    o:[["Open it, and if the site looks right then it probably is",0,"Looking right is the cheapest part of the whole thing to get right, and it is copied pixel for pixel."],
-       ["Press and hold to read the address, or go to the site",1,"A shortened link is unreadable by design, so either read it or skip it. Typing the courier's address yourself answers the question with no link involved at all."],
-       ["Reply STOP to be taken off the list for good",0,"Replying anything at all confirms the number is live and read by a person, which gets you more of these, not fewer."],
-       ["Ring the number back and ask what the parcel is",0,"The number is either theirs or somebody else's that they borrowed, and either way the call is a second go at you."]]},
-
-   {q:"You typed your work password into a page you now think was not your employer's. Nothing has obviously happened since.",
-    o:[["Wait and see whether anything goes wrong",0,"Nothing visible happens for a while in most of these, which is the whole lesson of this module. Nine days passed in the story before anybody saw anything."],
-       ["Change the password and say nothing, nothing happened",0,"Changing it is right and it is half the job. Nobody but you knows which account to watch, and watching is the part you cannot do yourself."],
-       ["Change the password now and tell IT straight away",1,"Both halves, in the first ten minutes. This is the checklist item about having their number saved already, and a report now is a different event from the same report on Friday."],
-       ["Tell IT at the end of the week, once you know more",0,"The hours spent deciding whether it counts are the hours that cost the most. Working out what happened is their job, not yours."]]}
-  ];
-
-  (function(){
-    var box=document.getElementById("qbox");
-    if(!box) return;
-    var res=document.getElementById("qresult"), rnum=document.getElementById("rnum");
-    var rtext=document.getElementById("rtext"), again=document.getElementById("qagain");
-    var score=0, at=0, order=[];
-
-    /* the correct answer sat in the same few positions every time, which is a
-       pattern worth nothing to the learner, so the options get shuffled per run */
-    function shuffle(){
-      order=QUIZ.map(function(item){
-        var ix=item.o.map(function(_,i){return i;});
-        for(var i=ix.length-1;i>0;i--){
-          var j=Math.floor(Math.random()*(i+1)); var t=ix[i]; ix[i]=ix[j]; ix[j]=t;
-        }
-        return ix;
-      });
-    }
-
-    /* one situation on screen at a time, so the end of the course does not turn
-       into forty answer options stacked on top of each other */
-    function draw(){
-      box.innerHTML="";
-      var item=QUIZ[at];
-      var sec=document.createElement("div"); sec.className="qitem";
-      var n=document.createElement("div"); n.className="qn";
-      n.textContent="Situation "+(at+1)+" of "+QUIZ.length+"  \u00b7  "+score+" right so far";
-      sec.appendChild(n);
-      var q=document.createElement("p"); q.className="q"; q.innerHTML=item.q; sec.appendChild(q);
-      var opts=document.createElement("div"); opts.className="opts";
-      var fb=document.createElement("div"); fb.className="qfb";
-      var settleQ=null;
-      var qconf=confBlock(function(c){ if(settleQ) settleQ(c); });
-      var nxt=document.createElement("button");
-      nxt.className="again next"; nxt.type="button";
-      nxt.textContent = (at===QUIZ.length-1) ? "See how you did" : "Next situation";
-      nxt.hidden=true;
-      nxt.addEventListener("click",function(){
-        at++;
-        if(at<QUIZ.length){ draw(); box.scrollIntoView({behavior:"smooth",block:"start"}); }
-        else finish();
-      });
-      order[at].forEach(function(oi){
-        var o=item.o[oi];
-        var btn=document.createElement("button"); btn.className="opt"; btn.type="button";
-        btn.innerHTML='<span class="mk"></span>'+o[0];
-        btn.addEventListener("click",function(){
-          if(sec.classList.contains("done")) return;
-          sec.classList.add("done");
-          btn.classList.add("picked"); btn.querySelector(".mk").textContent="\u2713";
-          qconf.classList.add("show");
-          qconf.scrollIntoView({behavior:"smooth",block:"nearest"});
-          settleQ=function(c){
-            opts.querySelectorAll(".opt").forEach(function(x,xi){
-              x.classList.remove("picked");
-              if(item.o[order[at][xi]][1]){x.classList.add("ok");x.querySelector(".mk").textContent="\u2713";}
-              else if(x===btn){x.classList.add("no");x.querySelector(".mk").textContent="\u2715";}
-              else{x.classList.add("dim");}
-            });
-            fb.className="qfb show"+(o[1]?"":" miss");
-            fb.innerHTML='<span class="vt">'+(o[1]?"Yes":"Not that one")+'</span>'
-              +((c&&CONF_LINE[c])?CONF_LINE[c][o[1]?"ok":"no"]:"")+o[2];
-            if(window.__owlReact) window.__owlReact(o[1]);
-            if(o[1]) score++;
-            nxt.hidden=false;
-          };
-        });
-        opts.appendChild(btn);
-      });
-      sec.appendChild(opts); sec.appendChild(qconf); sec.appendChild(fb); sec.appendChild(nxt);
-      box.appendChild(sec);
-    }
-
-    function finish(){
-      box.innerHTML="";
-      var clear=score>=2;
-      rnum.textContent=score;
-      res.classList.remove("pass","fail");
-      res.classList.add(clear?"pass":"fail");
-      rtext.textContent = clear
-        ? "Every one of those turned on something in this module, so that is the material doing its job. Your organisation's own test is the one that counts for the record."
-        : "Each of these turns on something earlier in the module, so the ones you missed point at the part worth rereading.";
-      res.hidden=false;
-      award(score*15 - (3-score)*10);
-      if(window.__offerNext) setTimeout(function(){window.__offerNext(null,res);},900);
-      res.scrollIntoView({behavior:"smooth",block:"nearest"});
-    }
-
-    again.addEventListener("click",function(){
-      score=0; at=0; res.hidden=true; res.classList.remove("pass","fail");
-      shuffle(); draw();
-      document.getElementById("quiz").scrollIntoView({behavior:"smooth",block:"start"});
-    });
-    shuffle(); draw();
-  })();
+  /* The three situations went with the three items they tested. What is
+     left is one, written into the course as an ordinary step, because a
+     single question does not need a scoreboard around it. */
 
   /* There is nothing to click through to get in. The question is the first
      thing on the screen, the owl is built but asleep and off the page, and
