@@ -1989,9 +1989,9 @@ main{padding-top:26px}
       <p class="sub">What if somebody else has it? They type it into your work login page, correctly, on the first try.</p>
       <p class="ask">What stops them getting into your account?</p>
     <div class="opts" id="g-opts">
-      <button class="opt" data-v="device"><span class="mk"></span>The login is blocked because it is not your device</button>
-      <button class="opt" data-v="it"><span class="mk"></span>IT sees the login and checks it is really you</button>
-      <button class="opt" data-ok="1" data-v="step"><span class="mk"></span>A second step asks for a code from your phone</button>
+      <button class="opt" data-v="device" data-fb="On most work login pages nothing checks which device you are using, so the login is not blocked. The page was waiting for that exact password, and it opens. What stops them is a second step: a code or a tap on your phone that does not come with the password."><span class="mk"></span>The login is blocked because it is not your device</button>
+      <button class="opt" data-v="it" data-fb="Nobody in IT is alerted, because from the inside this looks like you arriving for work. The page was waiting for that exact password, and it opens. What stops them is a second step: a code or a tap on your phone that does not come with the password."><span class="mk"></span>IT sees the login and checks it is really you</button>
+      <button class="opt" data-ok="1" data-v="step" data-fb="A code or a tap on your phone does not come with the password, so somebody who has only the password stops there. Without that second step the page would open, and nobody would be alerted, because from the inside it looks like you arriving for work."><span class="mk"></span>A second step asks for a code from your phone</button>
     </div>
     </div>
     <div class="gr">
@@ -2006,8 +2006,7 @@ main{padding-top:26px}
       </div>
     <div class="pay" id="g-pay">
       <span class="vt" id="g-vt">That's right, it is the second step</span>
-      <p>Without a second step, they get in. The page was waiting for that exact password, so it opens, and nobody is alerted, because from the inside this looks like you arriving for work.</p>
-      <p>What stops them is a second step: a code or a tap on your phone that does not come with the password.</p>
+      <p class="fb">A code or a tap on your phone does not come with the password, so somebody who has only the password stops there. Without that second step the page would open, and nobody would be alerted, because from the inside it looks like you arriving for work.</p>
       <div class="cue"><i>&darr;</i> Keep going</div>
     </div>
     </div>
@@ -2145,14 +2144,14 @@ main{padding-top:26px}
     <div class="dec" data-k="s4">
       <p class="q">Which one would do the most damage if somebody else got into it?</p>
       <div class="opts">
-        <button class="opt"><span class="mk"></span>My work account</button>
-        <button class="opt" data-ok="1"><span class="mk"></span>My personal email</button>
-        <button class="opt"><span class="mk"></span>My bank account</button>
-        <button class="opt"><span class="mk"></span>My main social account</button>
+        <button class="opt" data-fb="It is your personal email. Losing your work account is serious, but your employer can lock it and reset it for you. Nobody does that for your personal email, and the password resets for your bank, your social accounts and your shops are all sent there."><span class="mk"></span>My work account</button>
+        <button class="opt" data-ok="1" data-fb="Password resets for your bank, your social accounts, your shopping accounts and often your work account are sent to your email. Whoever can read your email can ask each of those sites for a reset link and then open it."><span class="mk"></span>My personal email</button>
+        <button class="opt" data-fb="It is your personal email. The bank feels like the worst one to lose, but your bank password can be reset through your email, and so can your social and shopping accounts. Whoever can read your email can ask each of those sites for a reset link and then open it."><span class="mk"></span>My bank account</button>
+        <button class="opt" data-fb="It is your personal email. A stolen social account is visible and embarrassing, but its password can be reset through your email, and so can the passwords for your bank and your shops. Whoever can read your email can ask each of those sites for a reset link and then open it."><span class="mk"></span>My main social account</button>
       </div>
       <div class="pay">
         <span class="vt">Your personal email</span>
-        <p>It is your personal email. The bank feels like the worst one to lose, but your bank password can be reset through your email. So can your social accounts, your shopping accounts and often your work account. Whoever can read your email can ask each of those sites for a reset link and then open it.</p>
+        <p class="fb">Password resets for your bank, your social accounts, your shopping accounts and often your work account are sent to your email. Whoever can read your email can ask each of those sites for a reset link and then open it.</p>
       </div>
     </div>
 
@@ -2393,6 +2392,7 @@ main{padding-top:26px}
         else{o.classList.add("dim");}
       });
       var pay=dec.querySelector(".pay"), vt=pay.querySelector(".vt");
+      var sfb=pay.querySelector(".fb"); if(sfb && opt.dataset.fb) sfb.textContent=opt.dataset.fb;
       if(c && CONF_LINE[c]){
         var lead=document.createElement("p");
         lead.innerHTML=CONF_LINE[c][right?"ok":"no"];
@@ -2457,6 +2457,8 @@ main{padding-top:26px}
         else{o.classList.add("dim");}
       });
       if(!right){ gVt.textContent="Not quite, it is the second step"; gVt.classList.add("miss"); }
+      /* the reply is the one written for the option that was picked */
+      var gfb=gPay.querySelector(".fb"); if(gfb && opt.dataset.fb) gfb.textContent=opt.dataset.fb;
       gPay.classList.add("show");
       document.body.classList.add("started");
       setTimeout(function(){
@@ -2652,7 +2654,7 @@ main{padding-top:26px}
   /* ---- how sure were you ---- */
   var CONF_LINE={
     sure:   {ok:'<b>You were sure, and you were right.</b> ',
-             no:'<b>You were sure, and it is a different account.</b> The bank is the natural choice, and the next paragraph explains why it is not the answer. '},
+             no:'<b>You were sure, and it is a different account.</b> '},
     pretty: {ok:'<b>You were fairly sure, and you were right.</b> ',
              no:'<b>You were fairly sure, and it is a different account.</b> '},
     guess:  {ok:'<b>It was a guess, and it was right.</b> Read why, so that next time it is not a guess. ',
