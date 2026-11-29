@@ -2465,7 +2465,7 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
       <div class="yh">Your answers</div>
       <div class="yrow" id="y-work"><span class="yl">Your work login</span><span class="yv">&mdash;</span></div>
       <div class="yrow" id="y-dwell"><span class="yl">A stranger in your account</span><span class="yv">&mdash;</span></div>
-      <div class="yrow" id="y-plan"><span class="yl">Your two settings</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-plan"><span class="yl">Your to-do list</span><span class="yv">&mdash;</span></div>
     </div>
     <button type="button" class="askedda" id="askedda"><span>What should I start with today?</span><i>&rarr;</i></button>
 
@@ -2834,15 +2834,15 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
 
     var ticked=Object.keys(EXP.plan).filter(function(k){return EXP.plan[k];});
     var p=document.getElementById("y-plan");
-    if(!ticked.length){
-      p.className="yrow"; p.querySelector(".yv").textContent="Neither is ticked yet, so nothing has changed.";
-    } else if(EXP.plan.c1){
-      p.className="yrow held";
-      p.querySelector(".yv").textContent="With the second step on, a stolen password no longer opens your email or your bank.";
-    } else {
-      p.className="yrow";
-      p.querySelector(".yv").textContent="The IT contact is saved, and the second step is still off.";
-    }
+    /* what the reader chose to do, said as a plain sentence about the two
+       things on the list */
+    var c1=!!EXP.plan.c1, c5=!!EXP.plan.c5;
+    p.className="yrow"+(c1?" held":"");
+    p.querySelector(".yv").textContent =
+      (c1 && c5) ? "You chose both: the second step for your email and bank, and saving your IT contact." :
+      c1 ? "You chose to turn on the second step for your email and bank. Saving your IT contact is still to do." :
+      c5 ? "You chose to save your IT contact. The second step for your email and bank is still to do." :
+      "Both are still to do: the second step for your email and bank, and saving your IT contact.";
     /* Her two remarks go under the rows they are about. Each one adds to
        the row and does not repeat it. */
     var n1=document.getElementById("yn-work"), n2=document.getElementById("yn-plan");
