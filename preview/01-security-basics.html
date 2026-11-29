@@ -2054,6 +2054,39 @@ html.staged .gate .gr{padding-top:8px}
 html.staged .scene.two .cola{padding-top:8px}
 html.staged .vb-body{padding:12px 14px 14px;gap:8px}
 html.staged .qv.vbrowser{max-width:280px}
+
+/* ---------- the last page: she sits on the reader's answers ----------
+   The box is lower so there is room for her on its top edge, and her two
+   remarks are written under the rows they are about. */
+.recap{padding-top:96px}
+.yours{position:relative}
+.yowl{position:absolute;right:30px;bottom:100%;width:68px;margin-bottom:-10px;pointer-events:none}
+.yowl .owl{width:100%;display:block}
+.ynote{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:0 0 10px;opacity:1}
+.ynote[hidden]{display:none}
+.ynote .yn-w{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);
+  text-align:right;padding-top:4px}
+.ynote .yn-t{font-size:15.5px;line-height:1.5;color:#CFEBDD;border-left:2px solid var(--ac);padding-left:12px}
+.yours.said .ynote{animation:ynin .5s ease both}
+.yours.said #yn-work{animation-delay:.7s}
+.yours.said #yn-plan{animation-delay:1.5s}
+@keyframes ynin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (min-width:1000px){ .ynote .yn-t{font-size:16.5px} }
+@media (max-width:719px){
+  .recap{padding-top:84px}
+  .ynote{grid-template-columns:1fr;gap:2px}
+  .ynote .yn-w{text-align:left}
+  .yowl{width:56px;right:18px}
+}
+html.staged .recap{padding-top:64px}
+html.staged .redo{margin-top:14px;padding-top:14px}
+html.staged .redot{display:none}
+html.staged .yrow{padding:5px 0}
+html.staged .ynote{padding-bottom:6px}
+@supports selector(:has(*)){ html.staged main:has(.recap.on){max-width:980px;flex-basis:980px} }
+/* on a phone the header has no room for it, and the screen is already full */
+@media (max-width:699px){ .tn.fsb{display:none} }
+html.staged .ynote .yn-t{font-size:16.5px}
 </style>
 </head><body>
 
@@ -2415,12 +2448,14 @@ html.staged .qv.vbrowser{max-width:280px}
   <!-- recap -->
   <section class="recap step" data-mood="rgba(52,183,125,.14)">
     <div class="yours" id="yours" hidden>
+      <div class="yowl" id="yowl" aria-hidden="true"></div>
       <div class="yh">Your answers</div>
       <div class="yrow" id="y-work"><span class="yl">Your work login</span><span class="yv">&mdash;</span></div>
+      <div class="ynote" id="yn-work"><span class="yn-w">Edda</span><span class="yn-t"></span></div>
       <div class="yrow" id="y-dwell"><span class="yl">A stranger in your account</span><span class="yv">&mdash;</span></div>
       <div class="yrow" id="y-plan"><span class="yl">Your two settings</span><span class="yv">&mdash;</span></div>
+      <div class="ynote" id="yn-plan"><span class="yn-w">Edda</span><span class="yn-t"></span></div>
     </div>
-    <p data-say="wink|This is your own situation, taken from the answers you gave."></p>
 
     <div class="redo">
       <button type="button" class="again" id="restart">Start again from the top</button>
@@ -2796,6 +2831,26 @@ html.staged .qv.vbrowser{max-width:280px}
       p.className="yrow";
       p.querySelector(".yv").textContent="The IT contact is saved, and the second step is still off.";
     }
+    /* Her two remarks go under the rows they are about. Each one adds to
+       the row and does not repeat it. */
+    var n1=document.getElementById("yn-work"), n2=document.getElementById("yn-plan");
+    if(n1){
+      n1.hidden = !(EXP.work==="held"||EXP.work==="open"||EXP.work==="unsure");
+      n1.querySelector(".yn-t").textContent =
+        EXP.work==="held" ? "Your personal email and your bank may not have that protection yet." :
+        EXP.work==="open" ? "That is not something you can change yourself. Tell your IT team, because they can switch on a second step for work accounts." :
+        "The next time you log in from home, look at what comes after the password, and ask IT if nothing does.";
+    }
+    if(n2){
+      n2.querySelector(".yn-t").textContent =
+        EXP.plan.c1 ? "Do your email first, before you close this page: open its security settings and turn on 2-Step Verification." :
+        EXP.plan.c5 ? "Now open the security settings of your personal email and turn on 2-Step Verification, because that email can reset almost everything else you own." :
+        "Start with your personal email, because it can reset the password of almost everything else you own. Open its security settings and turn on 2-Step Verification before you close this page.";
+    }
+    /* she is already sitting on the box when the page opens */
+    var perchBox=document.getElementById("yowl");
+    if(perchBox && !perchBox.firstChild && typeof makeOwl==="function") perchBox.appendChild(makeOwl("",0,true));
+    box.classList.remove("said"); void box.offsetWidth; box.classList.add("said");
   };
 
   /* ---- the building, drawn once and placed three times ---- */
@@ -2941,26 +2996,9 @@ html.staged .qv.vbrowser{max-width:280px}
       c:["What happened after nine days?","What did it cost?"],
       p:["Compare your answer with theirs. For <b>nine days</b>, from 12 to 21 February, the attacker read files and copied whole databases, while the staff had an ordinary working week.",
          "On 21 February the attackers <b>locked the company's systems</b> and demanded payment. Pharmacies across the United States could not check what a patient's insurance covered, so people went home without medicine their doctor had prescribed.",
-         "The company paid a ransom of $22 million, and its chief executive told the US Senate that the decision was his. <b>The attack cost the company $3.1 billion in 2024.</b> It did not take a careless click that day: the page asked only for a password, and the attacker had one."]},
-   6:{w:"Before you go",
-      c:["What should I do first?"],
-      /* Her last words are about the reader, not the company: the page is
-         summing up their answers, so she reads them too. The first part
-         follows what they said about their work login and the second what
-         they ticked on the list. */
-      get p(){
-        var e=window.__expo||{work:"unknown",plan:{}}, plan=e.plan||{};
-        var first=
-          e.work==="held" ? "Your work login already asks for a second step, so a stolen password alone does not open it. Your personal email and your bank may not have that protection yet." :
-          e.work==="open" ? "Your work login asks only for a password, and that is not something you can change yourself. Tell your IT team about it, because they can switch on a second step for work accounts." :
-          e.work==="unsure" ? "You were not sure what your work login asks for after the password. The next time you log in from home, look at what comes after it, and ask IT if nothing does." :
-          "A second step is what stops somebody who has your password, so it is worth knowing which of your accounts have one.";
-        var second=
-          plan.c1 ? "You ticked the second step for your email and your bank. Do your email first, before you close this page: open its security settings and turn on 2-Step Verification." :
-          plan.c5 ? "You have saved your IT contact, which is who to tell first after a mistake. Now open the security settings of your personal email and turn on 2-Step Verification, because that email can reset almost everything else you own." :
-          "Start with your personal email, because it can reset the password of almost everything else you own. Open its security settings and turn on 2-Step Verification before you close this page.";
-        return [first,second];
-      }}
+         "The company paid a ransom of $22 million, and its chief executive told the US Senate that the decision was his. <b>The attack cost the company $3.1 billion in 2024.</b> It did not take a careless click that day: the page asked only for a password, and the attacker had one."]}
+   /* The last page has no passage of hers in the night. She sits on the
+      reader's own answers there and her words are written into them. */
   };
 
 
