@@ -2078,15 +2078,28 @@ html.staged .qv.vbrowser{max-width:280px}
   .ynote .yn-w{text-align:left}
   .yowl{width:56px;right:18px}
 }
-html.staged .recap{padding-top:64px}
+html.staged .recap{padding-top:52px}
 html.staged .redo{margin-top:14px;padding-top:14px}
 html.staged .redot{display:none}
 html.staged .yrow{padding:5px 0}
 html.staged .ynote{padding-bottom:6px}
-@supports selector(:has(*)){ html.staged main:has(.recap.on){max-width:980px;flex-basis:980px} }
 /* on a phone the header has no room for it, and the screen is already full */
 @media (max-width:699px){ .tn.fsb{display:none} }
 html.staged .ynote .yn-t{font-size:16.5px}
+
+/* ---------- the last page, in two halves again ----------
+   Her branch is empty while she sits on the answers. The question under the
+   box sends her across, and what to do appears beside her there. */
+body.eddaaway #roost{opacity:0}
+#roost{transition:opacity .25s ease}
+.askedda{appearance:none;cursor:pointer;font:inherit;font-size:16.5px;width:100%;max-width:600px;margin-top:6px;
+  background:rgba(52,183,125,.16);color:var(--tw);border:1px solid rgba(52,183,125,.6);border-radius:10px;
+  padding:13px 16px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.askedda:hover{background:rgba(52,183,125,.26)}
+.askedda:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.askedda i{font-style:normal;color:var(--ac)}
+.askedda.gone{visibility:hidden}
+html.staged .askedda{font-size:17px;padding:12px 16px}
 </style>
 </head><body>
 
@@ -2451,11 +2464,10 @@ html.staged .ynote .yn-t{font-size:16.5px}
       <div class="yowl" id="yowl" aria-hidden="true"></div>
       <div class="yh">Your answers</div>
       <div class="yrow" id="y-work"><span class="yl">Your work login</span><span class="yv">&mdash;</span></div>
-      <div class="ynote" id="yn-work"><span class="yn-w">Edda</span><span class="yn-t"></span></div>
       <div class="yrow" id="y-dwell"><span class="yl">A stranger in your account</span><span class="yv">&mdash;</span></div>
       <div class="yrow" id="y-plan"><span class="yl">Your two settings</span><span class="yv">&mdash;</span></div>
-      <div class="ynote" id="yn-plan"><span class="yn-w">Edda</span><span class="yn-t"></span></div>
     </div>
+    <button type="button" class="askedda" id="askedda"><span>What should I start with today?</span><i>&rarr;</i></button>
 
     <div class="redo">
       <button type="button" class="again" id="restart">Start again from the top</button>
@@ -2850,6 +2862,7 @@ html.staged .ynote .yn-t{font-size:16.5px}
     /* she is already sitting on the box when the page opens */
     var perchBox=document.getElementById("yowl");
     if(perchBox && !perchBox.firstChild && typeof makeOwl==="function") perchBox.appendChild(makeOwl("",0,true));
+    var ask=document.getElementById("askedda"); if(ask) ask.classList.toggle("gone",!!window.__eddaAsked);
     box.classList.remove("said"); void box.offsetWidth; box.classList.add("said");
   };
 
@@ -2996,9 +3009,26 @@ html.staged .ynote .yn-t{font-size:16.5px}
       c:["What happened after nine days?","What did it cost?"],
       p:["Compare your answer with theirs. For <b>nine days</b>, from 12 to 21 February, the attacker read files and copied whole databases, while the staff had an ordinary working week.",
          "On 21 February the attackers <b>locked the company's systems</b> and demanded payment. Pharmacies across the United States could not check what a patient's insurance covered, so people went home without medicine their doctor had prescribed.",
-         "The company paid a ransom of $22 million, and its chief executive told the US Senate that the decision was his. <b>The attack cost the company $3.1 billion in 2024.</b> It did not take a careless click that day: the page asked only for a password, and the attacker had one."]}
-   /* The last page has no passage of hers in the night. She sits on the
-      reader's own answers there and her words are written into them. */
+         "The company paid a ransom of $22 million, and its chief executive told the US Senate that the decision was his. <b>The attack cost the company $3.1 billion in 2024.</b> It did not take a careless click that day: the page asked only for a password, and the attacker had one."]},
+   /* The last page is about the reader, not the company. She waits on the
+      reader's answers until she is asked where to start, then flies to her
+      branch and says it from there: first what to do today, which follows
+      what was ticked on the list, then a word on the work login, which
+      follows what the reader said about it. */
+   6:{w:"Where to start today",
+      get c(){ var e=window.__expo||{}; return (e.work==="held"||e.work==="open"||e.work==="unsure") ? ["And my work login?"] : []; },
+      get p(){
+        var e=window.__expo||{work:"unknown",plan:{}}, plan=e.plan||{};
+        var act=
+          plan.c1 ? "You ticked the second step for your email and your bank. Do your email first, before you close this page: open its security settings and turn on 2-Step Verification." :
+          plan.c5 ? "You have saved your IT contact, which is who to tell first after a mistake. Now open the security settings of your personal email and turn on 2-Step Verification, because that email can reset almost everything else you own." :
+          "Start with your personal email, because it can reset the password of almost everything else you own. Open its security settings and turn on 2-Step Verification before you close this page.";
+        var work=
+          e.work==="held" ? "Your work login already asks for a second step, so a stolen password alone does not open it. Your personal email and your bank may not have that protection yet, which is why they come first." :
+          e.work==="open" ? "Your work login asks only for a password, and that is not something you can change yourself. Tell your IT team about it, because they can switch on a second step for work accounts." :
+          e.work==="unsure" ? "You were not sure what your work login asks for after the password. The next time you log in from home, look at what comes after it, and ask IT if nothing does." : null;
+        return work ? [act,work] : [act];
+      }}
   };
 
 
@@ -3412,8 +3442,49 @@ html.staged .ynote .yn-t{font-size:16.5px}
     var hasQuestion = steps[idx] && (steps[idx].id==="gate"
       ? !steps[idx].classList.contains("done")
       : !!(steps[idx].querySelector(".dec") && !steps[idx].classList.contains("told")));
-    if(hasQuestion) doze(); else wake();
+    var isRecap = steps[idx] && steps[idx].classList.contains("recap");
+    if(isRecap && !window.__eddaAsked) waitOnBox();
+    else if(hasQuestion) doze(); else wake();
   }
+
+  /* The last page is already divided in two, but her branch is empty: she
+     is on the reader's answers, on the other side, until she is asked. */
+  function waitOnBox(){
+    awake=false;
+    document.body.classList.add("night","eddaaway");
+    aside.classList.remove("waiting");
+    if(shownTale) shownTale.classList.remove("on");
+    if(typeof phoneOff==="function") phoneOff();
+  }
+  window.__eddaGo=function(){
+    if(window.__eddaAsked) return;
+    window.__eddaAsked=true;
+    /* the question keeps its place once asked, so the box does not move */
+    var btn=document.getElementById("askedda"); if(btn) btn.classList.add("gone");
+    var from=document.querySelector("#yowl .owl");
+    function land2(){
+      document.body.classList.remove("eddaaway"); wake();
+      /* on a phone her words open straight away: the reader has just asked */
+      if(typeof isPhone==="function" && isPhone() && typeof openSheet==="function") setTimeout(openSheet,350);
+    }
+    var still=window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if(!from || !wideAside.matches || still){ if(from) from.style.visibility="hidden"; land2(); return; }
+    var a=from.getBoundingClientRect(), b=asideBird.getBoundingClientRect();
+    var fl=from.cloneNode(true);
+    fl.classList.add("flying");
+    fl.style.cssText="position:fixed;left:"+a.left+"px;top:"+a.top+"px;width:"+a.width+"px;margin:0;z-index:60;"+
+      "pointer-events:none;transform-origin:0 0;transition:transform 1.15s cubic-bezier(.45,.05,.3,1)";
+    document.body.appendChild(fl);
+    from.style.visibility="hidden";
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      fl.style.transform="translate("+(b.left-a.left)+"px,"+(b.top-a.top)+"px) scale("+(b.width/a.width)+")";
+    }); });
+    setTimeout(function(){ if(fl.parentNode) fl.parentNode.removeChild(fl); land2(); },1220);
+  };
+  (function(){
+    var btn=document.getElementById("askedda");
+    if(btn) btn.addEventListener("click",function(){ window.__eddaGo(); });
+  })();
 
   function doze(){
     awake=false;
@@ -3498,6 +3569,8 @@ html.staged .ynote .yn-t{font-size:16.5px}
   /* her passage is chosen by the step, so she has nothing to chase */
   window.__tellStep=function(i){
     var t=tales[i];
+    /* her branch is only ever empty on the last page */
+    document.body.classList.remove("eddaaway");
     aside.classList.toggle("in", !!t);
     if(!t) document.body.classList.remove("night");
     if(t){ tell(t); moveTo(t); requestAnimationFrame(function(){place(i);}); }
