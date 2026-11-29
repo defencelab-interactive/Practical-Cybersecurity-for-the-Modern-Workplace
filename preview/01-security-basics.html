@@ -216,6 +216,54 @@ body.begun .top{opacity:1;transform:none}
 .expo[data-state="held"] .ev{color:#7ED6AA}
 .expo[data-state="unsure"]{border-color:rgba(217,169,75,.45);background:rgba(217,169,75,.08)}
 .expo[data-state="unsure"] .ev{color:var(--gd)}
+/* ---- the drill ----
+   A page doing to the reader what the module describes. It sits inside the
+   course, it collects nothing, and the explanation is the next thing on the
+   screen whatever they do. */
+.drill .fake{border:1px solid rgba(237,239,236,.14);border-radius:12px;overflow:hidden;
+ background:#101820;box-shadow:0 18px 44px rgba(0,0,0,.42);max-width:480px}
+.fakebar{display:flex;align-items:center;gap:8px;padding:8px 12px;
+ background:rgba(237,239,236,.07);border-bottom:1px solid rgba(237,239,236,.1)}
+.fb-lock{font-size:10px;opacity:.6;filter:grayscale(1)}
+.fb-url{font-family:var(--mono);font-size:11px;color:var(--tm);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fakebody{padding:20px 22px 20px}
+.fakebrand{font-family:var(--disp);font-size:17px;color:var(--tw);margin-bottom:16px}
+.fakebrand span{color:var(--ac)}
+.fakehead{font-size:17px;color:var(--tw);margin-bottom:7px}
+.fakesub{font-size:14px;line-height:1.55;color:var(--tm)}
+.fakeclock{margin-top:14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+ color:#F0948D;display:flex;align-items:baseline;gap:7px}
+.fakeclock b{font-size:15px;font-variant-numeric:tabular-nums;font-weight:500}
+.drill .opts{margin-top:18px;gap:9px}
+.drill .opt .mk{display:none}
+/* .opt sets a display, which beats the browser's own rule for [hidden] */
+.drill .opt[hidden]{display:none}
+.drill .opt{justify-content:center;text-align:center;font-size:15px;padding:11px 16px;
+ border-radius:9px}
+.drill .o-go{background:var(--ac);border-color:var(--ac);color:#0B1A12;font-weight:500}
+.drill .o-go:hover{background:var(--acd);border-color:var(--acd)}
+.drill .o-read{background:none;border:1px solid rgba(237,239,236,.2);color:var(--tm);
+ font-size:14px;padding:9px 16px}
+.drill .o-read:hover{border-color:rgba(237,239,236,.4);color:var(--tn)}
+.drill .opt.ok,.drill .opt.no,.drill .opt.dim{opacity:.4}
+.drill .opt.no{background:rgba(224,87,79,.18);border-color:rgba(224,87,79,.4);color:var(--tn)}
+/* answered, the panel has said everything it had to say except the one line
+   the explanation is about, so it folds down to that line */
+.drill .fakebody{overflow:hidden;transition:max-height .6s ease,opacity .45s ease,padding .6s ease;
+ max-height:420px}
+.dec.done .fake{filter:saturate(.55)}
+.dec.done .fakebody{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
+.urlsplit{margin:16px 0;padding:13px 15px;border-radius:10px;
+ background:rgba(237,239,236,.045);border:1px solid rgba(237,239,236,.1)}
+.urlsplit .uh{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;
+ text-transform:uppercase;color:var(--tm);margin-bottom:9px}
+.urlsplit .ub{font-family:var(--mono);font-size:14px;line-height:1.7;word-break:break-all}
+.urlsplit .up{color:var(--tm);opacity:.65}
+.urlsplit .ur{color:#F0948D;background:rgba(224,87,79,.16);padding:1px 3px;border-radius:3px}
+.urlsplit .ul{margin-top:5px;font-family:var(--mono);font-size:10.5px;color:var(--tm)}
+@media (max-width:560px){ .drill .fake{max-width:none} }
+
 /* the same reading, in full, where there is room to say it properly */
 .yours{border:1px solid rgba(237,239,236,.16);border-radius:14px;
  padding:16px 18px 13px;margin-bottom:26px;background:rgba(237,239,236,.028)}
@@ -1844,20 +1892,46 @@ main{padding-top:26px}
   </section>
 
   <!-- 6 -->
-  <section class="scene step" data-stage="Before you type" data-mood="rgba(78,124,168,.13)">
+  <!-- The module's third essential was being asked about rather than done.
+       Reading an address is a two second habit under pressure, and a
+       question about it is answered with no pressure at all, so this one
+       applies the pressure instead and explains it afterwards. The company,
+       the page and the address are invented; nothing here is typed, sent or
+       kept, and whatever the reader does the next thing they see is the
+       explanation. -->
+  <section class="scene step" data-stage="Before you type" data-mood="rgba(224,87,79,.15)">
     <div class="beat"><i></i>Before you type</div>
-    <p class="lede">The last time you typed a password into a browser.</p>
-    <p class="sit">Everything on a page can be copied perfectly: the logo, the layout, the wording, the padlock. One thing cannot.</p>
-    <div class="dec" data-k="s6">
-      <p class="q">What is worth two seconds before you type?</p>
-      <div class="opts">
-        <button class="opt"><span class="mk"></span>The padlock, which means this page is the real one</button>
-        <button class="opt" data-ok="1"><span class="mk"></span>The name in the address, before the first single slash</button>
-        <button class="opt"><span class="mk"></span>Whether anything on the page looks wrong, off or unfinished</button>
+    <p class="lede">This one arrives while you are working.</p>
+    <div class="dec drill" data-k="s6" data-fixed="1" data-noconf="1">
+      <div class="fake" id="fake">
+        <div class="fakebar">
+          <span class="fb-lock">&#128274;</span>
+          <span class="fb-url">https://northgate.com.sso-verify.net/login</span>
+        </div>
+        <div class="fakebody">
+          <div class="fakebrand">Northgate <span>Workspace</span></div>
+          <p class="fakehead">Your session has expired</p>
+          <p class="fakesub">IT Security has signed you out of all devices after unusual activity. Sign in again to keep the documents you have open.</p>
+          <div class="fakeclock"><b id="fakecount">0:30</b> until unsaved work is closed</div>
+          <div class="opts">
+            <button class="opt o-go"><span class="mk"></span>Sign in and keep working</button>
+            <button class="opt o-read" data-ok="1"><span class="mk"></span>Read the address first</button>
+            <button class="opt o-wait" data-ok="1" hidden><span class="mk"></span>Waited</button>
+          </div>
+        </div>
       </div>
       <div class="pay">
-        <span class="vt">The name before the first slash</span>
-        <p>A padlock says the connection is encrypted, which a copy of a site has as easily as the original. The design can be copied pixel for pixel. The one thing that cannot be copied is the name itself, so that is the thing to read: the word immediately before the first single slash, and whether it is the one you meant. Across ten years of Verizon's breach reports, <b>31 percent</b> of breaches involved a stolen login, and this is where most of them are handed over.</p>
+        <span class="vt">What that was</span>
+        <p class="dr" data-p="go" hidden>You clicked inside the time, which is what the time was for. The clock was counting down to nothing. It was a number on a page, and the page was drawing it.</p>
+        <p class="dr" data-p="read" hidden>You read it first. That is the only move on that page that costs two seconds and settles the question.</p>
+        <p class="dr" data-p="wait" hidden>You let it run out and nothing happened, because nothing was ever going to. That clock was the whole of the pressure.</p>
+        <p>Three things were working at once. <b>A deadline</b>, so there was no time to think. <b>Authority</b>, because IT Security had supposedly already acted. <b>Something to lose</b>, in the documents you had open. None of the three is about computers.</p>
+        <div class="urlsplit">
+          <div class="uh">The logo, the wording and the padlock copy perfectly. This does not.</div>
+          <div class="ub"><span class="up">https://</span><span class="up">northgate.com.</span><span class="ur">sso-verify.net</span><span class="up">/login</span></div>
+          <div class="ul">&uarr; the name is whatever sits before the first single slash. Everything in front of it is a word inside somebody else's address.</div>
+        </div>
+        <p>Across ten years of Verizon's breach reports, <b>31 percent</b> of breaches involved a stolen login, and a page like that one is where most of them are handed over. Northgate and the address are invented for this drill.</p>
       </div>
     </div>
   </section>
@@ -2112,7 +2186,10 @@ main{padding-top:26px}
     var poll=dec.dataset.poll==="1";
     var opts=dec.querySelectorAll(".opt");
     var conf=null;
-    if(!poll){
+    /* The drill asks nobody how sure they were. The whole point of it is
+       that it happened to them in under a second, and a confidence rating
+       between the click and the explanation would turn it back into a quiz. */
+    if(!poll && dec.dataset.noconf!=="1"){
       conf=confBlock(function(c){ settle(dec.__pick, c); });
       dec.insertBefore(conf, dec.querySelector(".pay"));
     }
@@ -2235,6 +2312,44 @@ main{padding-top:26px}
   });
 
   /* ---- the reading, written out where there is room for it ---- */
+  /* ---- the drill's clock ----
+     It runs, it reaches zero, and at zero nothing happens, which is the
+     lesson. Leaving the step stops it; it never restarts a drill that has
+     already been answered. */
+  (function(){
+    var drill=document.querySelector(".drill");
+    if(!drill) return;
+    var out=document.getElementById("fakecount"), tick=null, left=30;
+    var dr=drill.querySelectorAll(".dr"), vt=drill.querySelector(".vt");
+    var VT={go:"The clock was not counting to anything",
+            read:"Two seconds, and it was settled",
+            wait:"It ran out, and nothing happened"};
+    function stop(){ if(tick){clearInterval(tick); tick=null;} }
+    function say(path){
+      stop();
+      dr.forEach(function(p){ p.hidden = p.dataset.p!==path; });
+      if(vt) vt.textContent=VT[path]||vt.textContent;
+    }
+    drill.querySelector(".o-go").addEventListener("click",function(){ say("go"); });
+    drill.querySelector(".o-read").addEventListener("click",function(){ say("read"); });
+    window.__drillStart=function(){
+      if(drill.classList.contains("done") || tick) return;
+      left=30;
+      tick=setInterval(function(){
+        left--;
+        if(out) out.textContent="0:"+(left<10?"0":"")+Math.max(left,0);
+        if(left<=0){
+          stop();
+          if(drill.classList.contains("done")) return;
+          say("wait");
+          var w=drill.querySelector(".o-wait");
+          if(w){ w.hidden=false; w.click(); w.hidden=true; }
+        }
+      },1000);
+    };
+    window.__drillStop=stop;
+  })();
+
   window.__showYours=function(){
     var box=document.getElementById("yours"); if(!box) return;
     if(EXP.work==="unknown" && !EXP.dwell) return;
@@ -3012,6 +3127,9 @@ main{padding-top:26px}
     var inner=show;
     show=function(i){
       inner(i);
+      if(window.__drillStop) window.__drillStop();
+      if(steps[i] && steps[i].querySelector(".drill") && window.__drillStart)
+        setTimeout(window.__drillStart, 900);
       if(steps[i] && steps[i].classList.contains("recap") && window.__showYours) window.__showYours();
     };
   })();
@@ -3034,7 +3152,7 @@ main{padding-top:26px}
       kids.forEach(function(k){ box.appendChild(k); });
     }
     mix(document.getElementById("g-opts"));
-    document.querySelectorAll('.dec:not([data-poll="1"]) .opts').forEach(mix);
+    document.querySelectorAll('.dec:not([data-poll="1"]):not([data-fixed="1"]) .opts').forEach(mix);
   })();
 
   /* ---- the tour of the first page ---- */
