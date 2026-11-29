@@ -211,12 +211,20 @@ main{max-width:640px;margin:0 auto;padding:0 22px 40px;
 .beat{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
  color:var(--rd);margin-bottom:13px;display:flex;align-items:center;gap:8px}
 .beat i{width:6px;height:6px;border-radius:50%;background:var(--rd);flex:none}
-.sit{font-size:16.5px;color:var(--tw);max-width:52ch;margin-bottom:22px}
+/* Every scene opens the way the first screen does: a line big enough to be
+   the thing being asked about, then the detail under it, then the question
+   at the weight the first screen gives its own. Before this the first screen
+   was set as a page and the five after it as a form, which is the whole
+   reason only the first one read as obvious. */
+.lede{font-family:var(--disp);font-weight:600;
+ font-size:clamp(23px,3.4vw,31px);line-height:1.14;letter-spacing:-.012em;
+ color:var(--tw);max-width:30ch;margin-bottom:12px;text-wrap:balance}
+.sit{font-size:16.5px;color:var(--tm);max-width:48ch;margin-bottom:22px}
 .sit b{font-weight:500}
 .sit .n{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
 
 /* decision */
-.q{font-size:15.5px;font-weight:500;color:var(--tw);margin-bottom:14px;max-width:52ch}
+.q{font-size:16.5px;font-weight:500;color:var(--tw);margin-bottom:15px;max-width:52ch}
 /* Two of the questions are polls: no right answer, and the page gives no
    verdict on them. That was only discoverable by answering one, so each now
    says so first. The scored questions need no counterpart label, because the
@@ -875,6 +883,9 @@ html{overflow-x:clip}
    is done. What she says opens over the step and closes again, so answering a
    question never makes the step taller than the screen it is on. */
 @media (max-width:719px){
+  /* the hierarchy has to survive the phone: at the base size the headline
+     and the question were four points apart and read as one block */
+  .lede{font-size:clamp(25px,6.6vw,30px);max-width:none}
   .owltale,.owltale.on{display:none}
   .bleft{gap:10px}
   .tnav{gap:9px;padding-left:10px}
@@ -882,6 +893,7 @@ html{overflow-x:clip}
   #navhome span{font-size:9.5px}
 }
 html.bigtouch #navback span{display:none}
+html.bigtouch .lede{font-size:clamp(25px,6.6vw,30px);max-width:none}
 html.bigtouch .owltale,html.bigtouch .owltale.on{display:none}
 /* nothing a finger needs ends underneath her: room at the foot of the page,
    and the button that carries the reader on stops short of her corner when it
@@ -929,6 +941,9 @@ html.bigtouch .opt.dim .mk{width:0;height:0;margin:0;border:0;opacity:0}
 .ecue{position:absolute;right:108px;bottom:70px;font-family:var(--mono);
  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
  color:rgba(237,239,236,.38);white-space:nowrap;transition:color .5s}
+/* asleep she is scenery, and scenery must not swallow a tap meant for the
+   card underneath her */
+.eperch[disabled]{pointer-events:none}
 .eperch.awake{opacity:1}
 .eperch.awake .ecue{color:var(--ac)}
 .eperch.awake .ebird{animation:stirs 2.6s ease 2}
@@ -1669,8 +1684,8 @@ main{padding-top:26px}
   <!-- 1 -->
   <section class="scene step" data-stage="Your own login" data-mood="rgba(78,124,168,.17)">
     <div class="beat"><i></i>Your own login</div>
+    <p class="lede">Think about the last time you logged into work from home.</p>
     <div class="art" data-bldg data-anim data-owl="roof"></div>
-    <p class="sit">Think about the last time you logged into work from home.</p>
     <div class="dec" data-k="s1" data-poll="1">
       <p class="q">What did that page ask you for?</p>
       <div class="pollnote">No right answer &middot; whichever is true for you</div>
@@ -1699,10 +1714,11 @@ main{padding-top:26px}
   <section class="scene step" data-stage="Before you noticed" data-mood="rgba(237,239,236,.045)">
     <div class="beat"><i></i>Before you noticed</div>
     <div class="counter" id="daycount"><b>1</b><span>day inside</span></div>
-    <div class="art" data-bldg="days" data-anim></div>
+    <p class="lede">Somebody is signed in to your own accounts right now.</p>
 
+    <div class="art" data-bldg="days" data-anim></div>
     <div class="dec" data-k="s2" data-poll="1">
-      <p class="q">Be honest. If somebody were signed in to your own accounts right now, how long before you noticed?</p>
+      <p class="q">Be honest. How long before you noticed?</p>
       <div class="pollnote">No right answer &middot; whichever is true for you</div>
       <div class="opts">
         <button class="opt"><span class="mk"></span>Within a day, probably the same day</button>
@@ -1719,9 +1735,10 @@ main{padding-top:26px}
   <!-- 3 -->
   <section class="scene step" data-stage="If it all locked" data-mood="rgba(224,87,79,.16)">
     <div class="beat"><i></i>If it all locked</div>
+    <p class="lede">The files are locked, and a message asks for money.</p>
+    <p class="sit">This is the part people picture when they hear about an attack.</p>
     <div class="art" data-bldg="locked" data-anim></div>
     <p data-say="alarm|Now there is something to see. Nine days too late to be useful."></p>
-    <p class="sit">This is the part people picture when they hear about an attack: the files are locked, and a message asks for money to unlock them.</p>
     <div class="dec" data-k="s3">
       <p class="q">The company pays. What comes back?</p>
       <div class="opts">
@@ -1739,7 +1756,8 @@ main{padding-top:26px}
   <!-- 6 -->
   <section class="scene step" data-stage="Why this company" data-mood="rgba(78,124,168,.13)">
     <div class="beat"><i></i>Why this company</div>
-    <p class="sit">Wherever you work, somebody is relying on it. Patients, customers, students, or another company that has your employer as its supplier.</p>
+    <p class="lede">Wherever you work, somebody is relying on it.</p>
+    <p class="sit">Patients, customers, students, or another company that has your employer as its supplier.</p>
     <div class="dec" data-k="s6">
       <p class="q">If somebody signed in as you tomorrow morning, how far would it reach?</p>
       <div class="opts">
@@ -1757,8 +1775,9 @@ main{padding-top:26px}
   <!-- settings -->
   <section class="scene step set" data-stage="Your settings" data-mood="rgba(52,183,125,.17)">
     <div class="beat"><i></i>Your settings</div>
+    <p class="lede">Before the list, one question.</p>
     <div class="dec" data-k="s4">
-      <p class="q">Before the list, one question. Of the accounts you own, which one does the most damage in somebody else's hands?</p>
+      <p class="q">Of the accounts you own, which one does the most damage in somebody else's hands?</p>
       <div class="opts">
         <button class="opt"><span class="mk"></span>My work account</button>
         <button class="opt" data-ok="1"><span class="mk"></span>My personal email</button>
@@ -1837,7 +1856,8 @@ main{padding-top:26px}
   <!-- quiz -->
   <section class="scene step quiz" id="quiz" data-stage="Three situations" data-mood="rgba(237,239,236,.07)">
     <div class="beat"><i></i>Three situations</div>
-    <p class="sit">Three things that could happen to you this week, one for each item on the list you have just been through. Pick the safest move in each.</p>
+    <p class="lede">Three things that could happen to you this week.</p>
+    <p class="sit">One for each item on the list you have just been through. Pick the safest move in each.</p>
     <div id="qbox"></div>
     <div class="result" id="qresult" hidden>
       <div class="rscore"><b id="rnum">0</b><span>out of 3</span></div>
