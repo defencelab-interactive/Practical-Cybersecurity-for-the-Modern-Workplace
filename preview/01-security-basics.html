@@ -200,6 +200,44 @@ body.begun .top{opacity:1;transform:none}
 .xp{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--gd);
  border:1px solid rgba(217,169,75,.4);border-radius:30px;padding:3px 10px;
  font-variant-numeric:tabular-nums;white-space:nowrap}
+/* What the reader has told us about their own door, in the one place that is
+   on every page. Not a score: a score measures how well somebody is getting
+   on with a course, and this measures what a stolen password opens for them. */
+.expo{display:flex;align-items:baseline;gap:7px;white-space:nowrap;
+ font-family:var(--mono);font-size:10px;letter-spacing:.07em;
+ border:1px solid rgba(237,239,236,.18);border-radius:30px;padding:4px 12px;
+ transition:border-color .7s ease,background .7s ease}
+.expo .ek{text-transform:uppercase;letter-spacing:.14em;font-size:8.5px;
+ color:var(--tm);opacity:.75}
+.expo .ev{color:var(--tn);transition:color .7s ease}
+.expo[data-state="open"]{border-color:rgba(224,87,79,.5);background:rgba(224,87,79,.1)}
+.expo[data-state="open"] .ev{color:#F0948D}
+.expo[data-state="held"]{border-color:rgba(52,183,125,.45);background:rgba(52,183,125,.09)}
+.expo[data-state="held"] .ev{color:#7ED6AA}
+.expo[data-state="unsure"]{border-color:rgba(217,169,75,.45);background:rgba(217,169,75,.08)}
+.expo[data-state="unsure"] .ev{color:var(--gd)}
+/* the same reading, in full, where there is room to say it properly */
+.yours{border:1px solid rgba(237,239,236,.16);border-radius:14px;
+ padding:16px 18px 13px;margin-bottom:26px;background:rgba(237,239,236,.028)}
+.yours .yh{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--tm);margin-bottom:11px}
+.yrow{display:flex;gap:14px;justify-content:space-between;align-items:baseline;
+ padding:7px 0;border-top:1px solid rgba(237,239,236,.09)}
+.yrow:first-of-type{border-top:0;padding-top:0}
+.yrow .yl{font-size:14.5px;color:var(--tm);flex:0 0 auto}
+.yrow .yv{font-size:14.5px;color:var(--tw);text-align:right}
+.yrow.open .yv{color:#F0948D}
+.yrow.held .yv{color:#7ED6AA}
+.yrow.unsure .yv{color:var(--gd)}
+.ycap{margin-top:11px;font-size:12px;color:var(--tm);opacity:.7}
+.expo.beat-change{animation:expopulse .9s ease}
+@keyframes expopulse{0%{transform:none}30%{transform:scale(1.055)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){ .expo.beat-change{animation:none} }
+@media (max-width:719px){
+  .expo{padding:3px 9px;gap:5px}
+  .expo .ek{display:none}
+  .expo .ev:before{content:"password "}
+}
 .segs{display:flex;gap:4px}
 .seg{flex:1;height:3px;border-radius:2px;background:rgba(237,239,236,.14);transition:background .45s}
 .seg.on{background:var(--rd)}
@@ -1568,7 +1606,9 @@ main{padding-top:26px}
         <button type="button" class="tn" id="navhome"><span>Start</span></button>
       </nav>
     </div>
-    <div class="xp" id="xp">0 XP</div>
+    <div class="expo" id="expo" data-state="unknown">
+      <span class="ek">A stolen password</span><span class="ev" id="expov">not yet known</span>
+    </div>
   </div>
   <div class="segs" id="segs"></div>
   <div class="cap" id="stagecap" hidden></div>
@@ -1953,6 +1993,13 @@ main{padding-top:26px}
 
   <!-- recap -->
   <section class="recap step" data-mood="rgba(52,183,125,.14)">
+    <div class="yours" id="yours" hidden>
+      <div class="yh">Where this leaves you</div>
+      <div class="yrow" id="y-work"><span class="yl">A stolen password</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-dwell"><span class="yl">Before you would notice</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-plan"><span class="yl">Once you have done the list</span><span class="yv">&mdash;</span></div>
+      <p class="ycap">Built from what you answered, not from how well you answered.</p>
+    </div>
     <h2>Three things worth keeping</h2>
     <p data-say="wink|Everything above comes down to these three. If you only keep one, keep the second."></p>
     <div class="rc"><i></i><p><b>A password is a single lock.</b> Once somebody else has a working one it opens the door and raises nothing, because from the inside a correct login looks exactly like the person it belongs to.</p></div>
@@ -1961,7 +2008,7 @@ main{padding-top:26px}
 
     <div class="redo">
       <button type="button" class="again" id="restart">Start again from the top</button>
-      <p class="redot">Your XP goes back to zero and every question opens again.</p>
+      <p class="redot">Every question opens again, and the reading above is built from scratch.</p>
     </div>
   </section>
 </main>
@@ -1999,6 +2046,43 @@ main{padding-top:26px}
 <script>
 (function(){
   var xp=0, seen={};
+
+  /* ---- what a stolen password opens, for this reader ----
+     Built only out of what they have told us about themselves, never out of
+     how well they are answering. Two of the questions here are polls with no
+     right answer, and those two are the only inputs: what their work login
+     asked for, and how long it would run before anybody noticed. The list at
+     the end is the lever: ticking an item does not change today, it changes
+     what today would look like once it is done. */
+  var EXP={ work:"unknown", dwell:null, plan:{} };
+  var EXPTXT={ unknown:"not yet known", open:"opens your work",
+               unsure:"you would have to look", held:"is not enough" };
+  function paintExposure(){
+    var box=document.getElementById("expo"), v=document.getElementById("expov");
+    if(!box||!v) return;
+    var was=box.dataset.state;
+    box.dataset.state=EXP.work;
+    v.textContent=EXPTXT[EXP.work];
+    if(was!==EXP.work){
+      box.classList.remove("beat-change"); void box.offsetWidth;
+      box.classList.add("beat-change");
+    }
+  }
+  /* the poll answers carry their meaning in their own text, so the reading
+     is taken from which option was picked rather than from a second list
+     that could drift away from it */
+  function readPoll(k,label){
+    if(k==="s1"){
+      /* saying you do not know is not the same as saying the door is open,
+         and reporting it as open would be putting words in their mouth */
+      if(/code or a tap|fingerprint or my face/i.test(label)) EXP.work="held";
+      else if(/could not tell/i.test(label)) EXP.work="unsure";
+      else EXP.work="open";
+      paintExposure();
+    }
+    if(k==="s2"){ EXP.dwell=label; }
+  }
+  window.__expo=EXP;
   var xpEl={set textContent(v){
      var a=document.getElementById("xp"), b=document.getElementById("rxp");
      if(a)a.textContent=v; if(b)b.textContent=v;
@@ -2068,6 +2152,7 @@ main{padding-top:26px}
         }
         if(poll){
           opt.classList.add("pick","sel"); opt.querySelector(".mk").textContent="✓";
+          readPoll(dec.dataset.k, (opt.textContent||"").replace(/[\u2713\u2715]/g,"").trim());
         }else{
           opts.forEach(function(o){
             if(o.dataset.ok==="1"){o.classList.add("ok");o.querySelector(".mk").textContent="✓";}
@@ -2139,8 +2224,51 @@ main{padding-top:26px}
   });
 
   document.querySelectorAll(".cb").forEach(function(cb){
-    cb.addEventListener("change",function(){cb.closest(".ck").classList.toggle("on",cb.checked);});
+    cb.addEventListener("change",function(){
+      cb.closest(".ck").classList.toggle("on",cb.checked);
+      /* ticking is an intention, not a fact, so it never moves today's
+         reading. It moves the line that says what today would look like
+         once the thing is actually done. */
+      EXP.plan[cb.id]=cb.checked;
+      if(cb.id==="c1" && window.__peekPlan) window.__peekPlan();
+    });
   });
+
+  /* ---- the reading, written out where there is room for it ---- */
+  window.__showYours=function(){
+    var box=document.getElementById("yours"); if(!box) return;
+    if(EXP.work==="unknown" && !EXP.dwell) return;
+    box.hidden=false;
+    function row(id,state,text){
+      var r=document.getElementById(id); if(!r) return;
+      r.className="yrow"+(state?" "+state:"");
+      r.querySelector(".yv").textContent=text;
+      r.hidden=false;
+    }
+    if(EXP.work==="held")
+      row("y-work","held","is not enough on its own, because your work asks for a second thing");
+    else if(EXP.work==="unsure")
+      row("y-work","unsure","may be the whole door. You said you would have to go and look");
+    else if(EXP.work==="open")
+      row("y-work","open","is the whole door, because your work asked for nothing after it");
+    else document.getElementById("y-work").hidden=true;
+
+    var d=document.getElementById("y-dwell");
+    if(EXP.dwell){ d.hidden=false; d.querySelector(".yv").textContent=EXP.dwell.replace(/^My /,"").replace(/\.$/,""); }
+    else d.hidden=true;
+
+    var ticked=Object.keys(EXP.plan).filter(function(k){return EXP.plan[k];});
+    var p=document.getElementById("y-plan");
+    if(!ticked.length){
+      p.className="yrow"; p.querySelector(".yv").textContent="nothing ticked, so this stays exactly as it is";
+    } else if(EXP.plan.c1){
+      p.className="yrow held";
+      p.querySelector(".yv").textContent="a stolen password stops being enough for your email and your bank";
+    } else {
+      p.className="yrow held";
+      p.querySelector(".yv").textContent=ticked.length+" of the five, and the second step is not among them";
+    }
+  };
 
   /* ---- the building, drawn once and placed three times ---- */
   var tpl=document.getElementById("bldg-tpl");
@@ -2880,6 +3008,13 @@ main{padding-top:26px}
     if(qres && !qres.hidden) offerNext(null,qres);
   }
   function nextStep(){ show(at+1); }
+  (function(){
+    var inner=show;
+    show=function(i){
+      inner(i);
+      if(steps[i] && steps[i].classList.contains("recap") && window.__showYours) window.__showYours();
+    };
+  })();
   /* the course's own front page. It does not throw anything away: coming
      back from it lands on the step that was left. */
   function toIntro(){ show(0); }
@@ -2907,7 +3042,8 @@ main{padding-top:26px}
      side pointed at nothing. The first page is one column and two things
      to know. */
   var TOUR=[
-    {sel:"#segs",   side:"down", t:"How far along you are, and what you have earned"},
+    {sel:"#segs",   side:"down", t:"How far along you are"},
+    {sel:"#expo",   side:"down", t:"What a stolen password opens for you. It fills in as you answer"},
     {sel:"#g-opts", side:"side", t:"Pick one. The page then shows what actually happens"}
   ];
   (function(){
