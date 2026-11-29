@@ -130,6 +130,15 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 }
 @media (prefers-reduced-motion:reduce){ body::before{transition:none} }
 
+/* Her own page is the one place the night is not a half of the screen but
+   the whole of it: the reader's page, then hers, then the two together. */
+.gnight{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
+ transition:opacity .85s ease;
+ background:linear-gradient(168deg,rgba(6,11,16,.82) 0%,rgba(3,6,10,.93) 58%,
+  rgba(2,5,9,.96) 100%)}
+body.allnight .gnight{opacity:1}
+body.allnight .nsky{display:block;opacity:1}
+body.allnight .nsky:before{opacity:0}
 /* the three outcomes, said by her rather than printed above the course */
 .spk .outc{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:9px}
 .spk .outc li{position:relative;padding-left:16px;font-size:15px;line-height:1.5;
@@ -1033,6 +1042,17 @@ html.bigtouch .opt.dim .mk{width:0;height:0;margin:0;border:0;opacity:0}
 /* What the reader walks out with, as outcomes they can check themselves
    against, inside her own frame rather than running on as one sentence.
    They arrive one after another, so the eye counts them. */
+.outc{list-style:none;margin-top:12px}
+.outc li{position:relative;padding-left:19px;margin-top:9px;
+ font-size:15.5px;line-height:1.5;color:var(--tm);
+ opacity:0;transform:translateY(6px);
+ transition:opacity .6s ease,transform .6s ease}
+.outc li:before{content:"";position:absolute;left:0;top:.52em;
+ width:7px;height:7px;border-radius:2px;background:var(--ac)}
+.introsay.up .outc li{opacity:1;transform:none}
+.introsay.up .outc li:nth-child(2){transition-delay:.3s}
+.introsay.up .outc li:nth-child(3){transition-delay:.6s}
+@media (prefers-reduced-motion:reduce){ .outc li{transition:none} }
 .intromap{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;margin-top:18px;
  text-align:left}
 .intromap .im{padding-left:14px;border-left:2px solid rgba(52,183,125,.35)}
@@ -1219,6 +1239,20 @@ body:not(.begun) .shell{display:none}
    window still scrolls inside itself; nothing else does. */
 .step{display:none}
 .step.on{display:block;animation:stepin .46s cubic-bezier(.25,.8,.3,1)}
+/* Her page is not a column of reading, it is a page. While it is open the
+   reading column gives up its width and the step centres itself in what
+   is left of the window. */
+.greet.on{display:flex;flex-direction:column;justify-content:center;
+ align-items:center;min-height:calc(100svh - 150px);padding:10px 0 30px}
+body.wide main{max-width:none;flex:1 1 auto;padding:0 clamp(20px,4vw,54px) 20px}
+body.wide .body-wrap{padding-right:0}
+.greet .go-on{width:100%;max-width:420px;margin-top:26px}
+/* The moon was offset for a centred entrance where her column was the width
+   of the page. On her own page she stands in a narrow column beside her
+   words, so the moon goes behind her rather than out to one side. */
+@media (min-width:900px){
+  .greet .moon{width:326px;height:326px;top:-104px;transform:translateX(-50%)}
+}
 @keyframes stepin{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}
 main{padding-top:26px}
 
@@ -1617,6 +1651,7 @@ main{padding-top:26px}
      been told anything, and Edda arrives afterwards to introduce herself
      and say how the rest of it works. -->
 
+<div class="gnight" aria-hidden="true"></div>
 <div class="nsky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <div class="shell">
@@ -1636,7 +1671,7 @@ main{padding-top:26px}
   <section class="gate step" id="gate" data-mood="rgba(237,239,236,.08)">
     <div class="tag">How a breach unfolds</div>
     <h1>Think of your work password.</h1>
-    <p class="sub">A stranger types it, correctly, into the page you use to log into work from home.</p>
+    <p class="sub">Nothing has been explained yet, and that is deliberate: this one is to see where you are starting from. A stranger types that password, correctly, into the page you use to log into work from home.</p>
     <p class="ask">What stops them getting in?</p>
     <div class="opts" id="g-opts">
       <button class="opt"><span class="mk"></span>The login is refused because it is not your device</button>
@@ -1647,6 +1682,52 @@ main{padding-top:26px}
       <span class="vt" id="g-vt">The second step</span>
       <p>Nothing is watching a correct password arrive. It is exactly what the page is waiting for, and nobody gets told. You knew that, and that is the shape of the whole thing: the questions here are not about what you know, they are about what you have switched on.</p>
       <div class="cue"><i>&darr;</i> Keep going</div>
+    </div>
+  </section>
+
+  <!-- 2: hers, and the only page in the course that is entirely hers -->
+  <section class="greet step" id="greet">
+    <div class="introwrap">
+      <div class="introsky">
+        <svg class="moon" viewBox="0 0 220 220" aria-hidden="true">
+          <defs>
+            <radialGradient id="moonglow" cx="50%" cy="50%" r="50%">
+              <stop offset="34%" stop-color="rgba(232,237,230,.30)"/>
+              <stop offset="66%" stop-color="rgba(232,237,230,.09)"/>
+              <stop offset="100%" stop-color="rgba(232,237,230,0)"/>
+            </radialGradient>
+          </defs>
+          <circle cx="110" cy="110" r="108" fill="url(#moonglow)"/>
+          <circle cx="110" cy="110" r="52" fill="#E8EDE6" opacity=".92"/>
+          <circle cx="124" cy="95" r="8" fill="#D2DACF" opacity=".55"/>
+          <circle cx="95" cy="124" r="11" fill="#D2DACF" opacity=".42"/>
+          <circle cx="118" cy="130" r="5.5" fill="#D2DACF" opacity=".5"/>
+          <circle cx="99" cy="97" r="4" fill="#D2DACF" opacity=".35"/>
+        </svg>
+        <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i>
+        <i class="star s4"></i><i class="star s5"></i>
+        <div class="introowl" id="introowl"></div>
+      </div>
+      <div class="introsay">
+        <div class="who">Edda</div>
+        <p>I am Edda. You answered that one with nobody helping, which is how the rest of it goes: the question is yours, then I tell you what the same answer meant somewhere real.</p>
+        <p>By the end you will know:</p>
+        <ul class="outc">
+          <li>whether a stolen password alone could open your email, your bank or your work account</li>
+          <li>which settings change that answer, and how to switch each one on</li>
+          <li>what to do in the first ten minutes after a mistake</li>
+        </ul>
+      </div>
+      <div class="intromap">
+        <div class="im">
+          <div class="imk"><span class="onlywide">Your side: </span>the questions</div>
+          <p>Your own password, your own accounts, your own working week. None of them are about a company you have never heard of.</p>
+        </div>
+        <div class="im">
+          <div class="imk"><span class="onlywide">My side: </span>the case</div>
+          <p>A real company, real dates, and what it cost. I am not on every page: when this side goes dark I have something to add, and when the page is a single column it is yours alone.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2025,22 +2106,7 @@ main{padding-top:26px}
         if(!tales.length){ buildTales(); land(); }
         if(window.__eddaWake) window.__eddaWake();
         if(window.__place) window.__place(0);
-        /* Her first passage is the introduction and the rules, so the way
-           on does not compete with it: it appears when she has finished.
-           A reader who leaves her unread is not trapped, and on a phone,
-           where she is behind a tap, it does not wait at all. */
-        var offered=false;
-        function openTheWay(){
-          if(offered) return; offered=true;
-          if(window.__offerNext) window.__offerNext(null,
-            document.getElementById("gate").querySelector(".owltale") || gPay);
-        }
-        if(window.matchMedia("(min-width:1240px)").matches){
-          window.__sayDone=openTheWay;
-          setTimeout(openTheWay, 26000);
-        } else {
-          openTheWay();
-        }
+        if(window.__offerNext) window.__offerNext(null, gPay);
       }, 700);
       xp+=20; xpEl.textContent=xp+" XP";
     });
@@ -2211,24 +2277,20 @@ main{padding-top:26px}
      the end. The page itself carries that: it is not split into two sides
      unless there are two voices on it. */
   var TALE={
-   0:{w:"Edda",
-      c:["And what do I get out of it?"],
-      p:["You answered that on your own, and that is the shape of the whole thing. The question is yours, then I tell you what the same answer meant somewhere real. I come and go: when this side goes dark I have something from the case, and when the page is one column it is yours alone.",
-         "<p>By the end you will know:</p><ul class=\"outc\"><li>whether a stolen password alone could open your email, your bank or your work account</li><li>which settings change that answer, and how to switch each one on</li><li>what to do in the first ten minutes after a mistake</li></ul>"]},
-   1:{w:"The same page, February 2024",
+   2:{w:"The same page, February 2024",
       c:["What happened to it?"],
       p:["The page you are picturing belonged to <b>Change Healthcare</b>, which moves the paperwork between a doctor, a pharmacy and whoever pays. About a third of American patient records go through it.",
          "Somebody outside had a working employee password, and the page accepted it. To every system inside he was a trusted employee getting on with the job."]},
-   2:{w:"How long it took here",
+   3:{w:"How long it took here",
       c:["And nobody noticed?"],
       p:["Hold your answer against this one. <b>Nine days.</b> He read files, copied whole databases, learned where the valuable things were.",
          "For everyone else it was an ordinary week. Emails answered, meetings joined, home at six."]},
-   3:{w:"What it cost in the end",
+   4:{w:"What it cost in the end",
       c:["Did they pay?","What did the year cost?"],
       p:["On the ninth day <b>it all locked at once</b>, and a payment was demanded. Pharmacies could not check what a patient's insurance covered, and people went home without their prescription.",
          "Paying the $22 million was the chief executive's own decision, he told the Senate. It bought the systems back. The copied files had gone days earlier.",
          "<b>The year cost $2.3 to $2.45 billion</b> by the company's own accounting, before penalties and lawsuits. And nobody there was careless: it was a password that worked and a page that asked for nothing else."]},
-   7:{w:"The last thing from me",
+   8:{w:"The last thing from me",
       c:["And that is it?"],
       p:["Eight ordinary days, then one morning. Nobody in that building did anything stupid, and the list you went through a moment ago would have taken them a few minutes.",
          "That is the whole of it from my side. Go and switch one of them on."]}
@@ -2687,6 +2749,20 @@ main{padding-top:26px}
     },420);
   }
   window.__eddaWake=function(){ wake(); };
+  /* Her own page. She flies in once, says her piece, and from then on the
+     reader has met her, so the sleeping bird in the corner of a phone means
+     something. */
+  window.__greet=function(){
+    var slot=document.getElementById("introowl");
+    if(!slot) return;
+    met=true;
+    if(!slot.firstChild) slot.appendChild(makeOwl("",184,true));
+    if(slot.classList.contains("flyin")) return;
+    var say=document.querySelector(".introsay"), map=document.querySelector(".intromap");
+    setTimeout(function(){ slot.classList.add("flyin"); },180);
+    setTimeout(function(){ if(say) say.classList.add("up"); },2600);
+    setTimeout(function(){ if(map) map.classList.add("up"); },3300);
+  };
   /* her passage is chosen by the step, so she has nothing to chase */
   window.__tellStep=function(i){
     var t=tales[i];
@@ -2754,6 +2830,7 @@ main{padding-top:26px}
   steps.forEach(function(el,j){ el.classList.toggle("on", j===0); });
 
   var PROMPTS=[
+   "Who is telling you this",
    "The night it started",
    "How long before anybody noticed",
    "One password, in two places",
@@ -2767,6 +2844,10 @@ main{padding-top:26px}
     if(i<0||i>=steps.length) return;
     steps.forEach(function(el,j){ el.classList.toggle("on", j===i); });
     at=i;
+    var greeting=steps[i].id==="greet";
+    document.body.classList.toggle("wide", greeting);
+    document.body.classList.toggle("allnight", greeting);
+    if(greeting && window.__greet) window.__greet();
     window.scrollTo({top:0,behavior:"auto"});
     if(gateBtn.parentNode) gateBtn.parentNode.removeChild(gateBtn);
     segEls.forEach(function(e,j){ if(j<=i-1) markSeg(e); });
@@ -2963,7 +3044,11 @@ main{padding-top:26px}
   /* a step with nothing to answer offers the way on straight away */
   window.__maybeOffer=function(){
     var sc=steps[at];
-    if(sc && !sc.querySelector(".dec") && !sc.classList.contains("quiz")) setTimeout(function(){offerNext(null,sc);},700);
+    if(!sc || sc.querySelector(".dec") || sc.classList.contains("quiz")) return;
+    /* on her page the way on belongs under her words, inside the centred
+       block, not stranded against the left edge of a full-width step */
+    var anchor=sc.querySelector(".introwrap")||sc;
+    setTimeout(function(){offerNext(null,anchor);}, sc.id==="greet" ? 4100 : 700);
   };
   /* ---- ten situations ---- */
   /* Three situations, one per item on the list this module actually gives
