@@ -200,9 +200,71 @@ body.begun .top{opacity:1;transform:none}
 .xp{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--gd);
  border:1px solid rgba(217,169,75,.4);border-radius:30px;padding:3px 10px;
  font-variant-numeric:tabular-nums;white-space:nowrap}
+/* ---- the drill ----
+   A page doing to the reader what the module describes. It sits inside the
+   course, it collects nothing, and the explanation is the next thing on the
+   screen whatever they do. */
+.drill .fake{border:1px solid rgba(237,239,236,.14);border-radius:12px;overflow:hidden;
+ background:#101820;box-shadow:0 18px 44px rgba(0,0,0,.42);max-width:480px}
+.fakebar{display:flex;align-items:center;gap:8px;padding:8px 12px;
+ background:rgba(237,239,236,.07);border-bottom:1px solid rgba(237,239,236,.1)}
+.fb-lock{font-size:10px;opacity:.6;filter:grayscale(1)}
+.fb-url{font-family:var(--mono);font-size:11px;color:var(--tm);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fakebody{padding:20px 22px 20px}
+.fakebrand{font-family:var(--disp);font-size:17px;color:var(--tw);margin-bottom:16px}
+.fakebrand span{color:var(--ac)}
+.fakehead{font-size:17px;color:var(--tw);margin-bottom:7px}
+.fakesub{font-size:14px;line-height:1.55;color:var(--tm)}
+.fakeclock{margin-top:14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+ color:#F0948D;display:flex;align-items:baseline;gap:7px}
+.fakeclock b{font-size:15px;font-variant-numeric:tabular-nums;font-weight:500}
+.drill .opts{margin-top:18px;gap:9px}
+.drill .opt .mk{display:none}
+/* .opt sets a display, which beats the browser's own rule for [hidden] */
+.drill .opt[hidden]{display:none}
+.drill .opt{justify-content:center;text-align:center;font-size:15px;padding:11px 16px;
+ border-radius:9px}
+.drill .o-go{background:var(--ac);border-color:var(--ac);color:#0B1A12;font-weight:500}
+.drill .o-go:hover{background:var(--acd);border-color:var(--acd)}
+.drill .o-read{background:none;border:1px solid rgba(237,239,236,.2);color:var(--tm);
+ font-size:14px;padding:9px 16px}
+.drill .o-read:hover{border-color:rgba(237,239,236,.4);color:var(--tn)}
+.drill .opt.ok,.drill .opt.no,.drill .opt.dim{opacity:.4}
+.drill .opt.no{background:rgba(224,87,79,.18);border-color:rgba(224,87,79,.4);color:var(--tn)}
+/* answered, the panel has said everything it had to say except the one line
+   the explanation is about, so it folds down to that line */
+.drill .fakebody{overflow:hidden;transition:max-height .6s ease,opacity .45s ease,padding .6s ease;
+ max-height:420px}
+.dec.done .fake{filter:saturate(.55)}
+.dec.done .fakebody{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
+.urlsplit{margin:16px 0;padding:13px 15px;border-radius:10px;
+ background:rgba(237,239,236,.045);border:1px solid rgba(237,239,236,.1)}
+.urlsplit .uh{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;
+ text-transform:uppercase;color:var(--tm);margin-bottom:9px}
+.urlsplit .ub{font-family:var(--mono);font-size:14px;line-height:1.7;word-break:break-all}
+.urlsplit .up{color:var(--tm);opacity:.65}
+.urlsplit .ur{color:#F0948D;background:rgba(224,87,79,.16);padding:1px 3px;border-radius:3px}
+.urlsplit .ul{margin-top:5px;font-family:var(--mono);font-size:10.5px;color:var(--tm)}
+@media (max-width:560px){ .drill .fake{max-width:none} }
+
+/* the same reading, in full, where there is room to say it properly */
+.yours{border:1px solid rgba(237,239,236,.16);border-radius:14px;
+ padding:13px 17px 11px;margin-bottom:20px;background:rgba(237,239,236,.028)}
+.yours .yh{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--tm);margin-bottom:11px}
+.yrow{display:flex;gap:14px;justify-content:space-between;align-items:baseline;
+ padding:6px 0;border-top:1px solid rgba(237,239,236,.09)}
+.yrow:first-of-type{border-top:0;padding-top:0}
+.yrow .yl{font-size:14px;color:var(--tm);flex:0 0 auto}
+.yrow .yv{font-size:14px;line-height:1.45;color:var(--tw);text-align:right}
+.yrow.open .yv{color:#F0948D}
+.yrow.held .yv{color:#7ED6AA}
+.yrow.unsure .yv{color:var(--gd)}
+.ycap{margin-top:9px;font-size:11.5px;color:var(--tm);opacity:.7}
 /* The reading of what a stolen password opens used to be a chip in the
    header. A header is where chrome lives and where readers do not look,
-   so it moved into the step's own opening line: see .beat .bexp. */
+   so the reading is given where it is made and again on the recap. */
 /* The step's opening line is a compression of this sentence, so the
    coloured words here and the coloured words up there are the same words
    in the same colour, a few centimetres apart in the same column. */
@@ -218,7 +280,7 @@ body.begun .top{opacity:1;transform:none}
 .cap{margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
  text-transform:uppercase;color:var(--tf);min-height:1em}
 
-main{max-width:640px;margin:0 auto;padding:0 22px 40px;
+main{max-width:700px;margin:0 auto;padding:0 22px 40px;
  padding-left:calc(22px + env(safe-area-inset-left));
  padding-right:calc(22px + env(safe-area-inset-right));
  padding-bottom:calc(40px + env(safe-area-inset-bottom))}
@@ -255,24 +317,11 @@ main{max-width:640px;margin:0 auto;padding:0 22px 40px;
  color:var(--rd);margin-bottom:13px;display:flex;align-items:center;gap:8px}
 .beat i{width:6px;height:6px;border-radius:50%;background:var(--rd);flex:none}
 .beat .bk{flex:0 0 auto}
-/* The reading used to live in the header, which is where chrome lives and
-   where readers do not look. It sits at the end of the line the step opens
-   with instead, in the same column and a few centimetres above the sentence
-   that creates it, in the same words and the same colour. */
-.beat .bexp{margin-left:auto;text-align:right;letter-spacing:.09em;
- text-transform:none;font-size:10.5px;color:var(--tm);
- transition:opacity .6s ease}
-.beat .bexp[hidden]{display:none}
-.beat .bexp[data-state="open"]{color:#F0948D}
-.beat .bexp[data-state="held"]{color:#7ED6AA}
-.beat .bexp[data-state="unsure"]{color:var(--gd)}
-.beat .bexp.arrive{animation:bexpin .9s ease}
-@keyframes bexpin{0%{opacity:0;transform:translateY(-4px)}100%{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){ .beat .bexp.arrive{animation:none} }
-@media (max-width:719px){
-  .beat{flex-wrap:wrap}
-  .beat .bexp{margin-left:0;flex:1 0 100%;text-align:left;margin-top:5px}
-}
+/* A standing line reading "a stolen password is not enough" says nothing
+   to somebody who has not already connected a second step to their own
+   login, which is most people on their way through this. The reading is
+   made once, in the sentence that explains it, and given again in full on
+   the recap. Nothing carries it in between. */
 /* Every scene opens the way the first screen does: a line big enough to be
    the thing being asked about, then the detail under it, then the question
    at the weight the first screen gives its own. Before this the first screen
@@ -281,12 +330,17 @@ main{max-width:640px;margin:0 auto;padding:0 22px 40px;
 .lede{font-family:var(--disp);font-weight:600;
  font-size:clamp(23px,3.4vw,31px);line-height:1.14;letter-spacing:-.012em;
  color:var(--tw);max-width:30ch;margin-bottom:12px;text-wrap:balance}
-.sit{font-size:16.5px;color:var(--tm);max-width:48ch;margin-bottom:22px}
+.sit{font-size:17.5px;line-height:1.56;color:var(--tm);max-width:48ch;margin-bottom:10px}
 .sit b{font-weight:500}
 .sit .n{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
 
 /* decision */
-.q{font-size:16.5px;font-weight:500;color:var(--tw);margin-bottom:15px;max-width:52ch}
+/* The question was the same size as the line above it and a different
+   colour, which reads as two arbitrary treatments rather than one
+   hierarchy. It is larger than its setup now, and it starts its own block
+   instead of sitting straight on top of it. */
+.q{font-size:18.5px;font-weight:500;color:var(--tw);margin-bottom:17px;max-width:52ch}
+.dec{margin-top:34px}
 /* Two of the questions are polls: no right answer, and the page gives no
    verdict on them. That was only discoverable by answering one, so each now
    says so first. The scored questions need no counterpart label, because the
@@ -699,6 +753,30 @@ main{max-width:640px;margin:0 auto;padding:0 22px 40px;
    column, so she goes back to the corner. */
 .shell{display:flex;align-items:flex-start;flex:1;min-height:0}
 .rail{display:none!important}
+/* Progress, on the side, in the room the day half was wasting. One row a
+   step, named, with the one you are on marked. The bar in the header says
+   the same thing in less space, so on a screen wide enough for this the
+   bar goes. */
+.side{display:none}
+@media (min-width:1240px){
+  .side{display:flex;flex-direction:column;gap:3px;
+   position:fixed;left:30px;top:50%;transform:translateY(-50%);
+   z-index:35;width:152px;pointer-events:none}
+  .top .segs{display:none}
+}
+/* her own page takes the whole window, so the list steps out of its way */
+body.wide .side{display:none}
+body.wide .body-wrap{padding-left:0}
+.side a{display:flex;align-items:baseline;gap:9px;padding:5px 0;
+ font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+ color:rgba(237,239,236,.3);line-height:1.45;transition:color .5s ease}
+.side a i{flex:none;width:14px;height:1px;background:currentColor;
+ margin-top:5px;transition:width .5s ease,background .5s ease}
+.side a.done{color:rgba(237,239,236,.5)}
+.side a.done i{background:var(--ac)}
+.side a.now{color:var(--tw)}
+.side a.now i{width:24px;background:var(--rd);height:2px}
+@media (prefers-reduced-motion:reduce){ .side a,.side a i{transition:none} }
 @media (min-width:1000px){
   .shell{flex:1;min-height:0}
   /* everything right of the rail is centred, so a wide screen gives even
@@ -711,8 +789,8 @@ main{max-width:640px;margin:0 auto;padding:0 22px 40px;
   .days{width:330px}
   .big{font-size:clamp(44px,4vw,60px)}
   /* a screen that size can carry more type than a phone */
-  .sit{font-size:18px}
-  .q{font-size:17px}
+  .sit{font-size:17.5px}
+  .q{font-size:19px}
   .opt{font-size:16px}
   .pay p{font-size:16px}
   .dcap{font-size:14.5px}
@@ -926,8 +1004,18 @@ html{overflow-x:clip}
   .owltale,.owltale.on{display:none}
   .owllayer{display:none}
   /* the reading column is centred in the daylight half, not in the window */
-  main{max-width:520px;flex:0 1 520px;padding:0 0 28px}
-  .body-wrap{justify-content:center;align-items:flex-start;padding:0 var(--nightw) 0 0}
+  main{max-width:600px;flex:0 1 600px;padding:0 0 28px}
+  /* the column starts after the progress list rather than being centred
+     in what the night leaves, so the left margin stops being a hole */
+  .body-wrap{justify-content:flex-start;align-items:flex-start;
+   padding:0 var(--nightw) 0 214px}
+  /* between 1240 and 1400 the window cannot pay for both, so the list
+     gets narrower before the reading column does */
+  @media (max-width:1399px){
+    .side{left:22px;width:122px}
+    .side a{font-size:9px;letter-spacing:.07em}
+    .body-wrap{padding-left:166px}
+  }
   .art{max-width:330px}
   .rec{max-width:350px}
   .roost{width:92px}
@@ -1522,10 +1610,10 @@ main{padding-top:26px}
   .art{max-width:330px}
   .rec{max-width:360px}
   .days{width:260px}
-  .sit{font-size:17px;margin-bottom:16px}
+  .sit{font-size:17px;margin-bottom:9px}
+  .dec{margin-top:24px}
   .opt{padding:10px 14px;font-size:15px}
   .opts{gap:6px}
-  .sit{margin-bottom:14px}
   .pay p{margin-top:9px}
   .rr{padding:9px 15px}
   .q{font-size:16px;margin-bottom:11px}
@@ -1540,6 +1628,10 @@ main{padding-top:26px}
   .rc{padding:12px 15px;margin-bottom:7px}
   .rc p{font-size:14.5px}
   .recap h2{font-size:20px;margin-bottom:14px}
+  .yours{padding:11px 15px 9px;margin-bottom:15px}
+  .yrow{padding:5px 0}
+  .yrow .yl,.yrow .yv{font-size:13.5px}
+  .ycap{display:none}
   .go-on{padding:10px 14px}
 }
 
@@ -1547,7 +1639,9 @@ main{padding-top:26px}
   main{padding-bottom:14px}
   .scene{padding:10px 0 14px}
   .beat{margin-bottom:8px}
-  .sit{font-size:16px;margin-bottom:12px}
+  .sit{font-size:16px;margin-bottom:7px}
+  .dec{margin-top:16px}
+  .q{font-size:17.5px;margin-bottom:13px}
   .set .sit{font-size:15px;margin-bottom:10px;max-width:60ch}
   .ck{margin:5px 0}
   .ckh{padding:9px 13px}
@@ -1558,6 +1652,9 @@ main{padding-top:26px}
   .bigsub{margin-bottom:10px}
   .opt{padding:8px 13px;font-size:14.5px;line-height:1.4}
   .opts{gap:5px}
+  .yours{padding:9px 13px 8px;margin-bottom:11px}
+  .yrow{padding:4px 0}
+  .yrow .yl,.yrow .yv{font-size:13px}
   .ck{margin:4px 0}
   .ckh{padding:8px 12px}
   .ckt{font-size:13.5px}
@@ -1718,6 +1815,7 @@ main{padding-top:26px}
      been told anything, and Edda arrives afterwards to introduce herself
      and say how the rest of it works. -->
 
+<nav class="side" id="side" aria-label="Progress"></nav>
 <div class="gnight" aria-hidden="true"></div>
 <div class="nsky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -1800,7 +1898,7 @@ main{padding-top:26px}
 
   <!-- 1 -->
   <section class="scene step" data-stage="Your own login" data-mood="rgba(78,124,168,.17)">
-    <div class="beat"><i></i><span class="bk">Your own login</span><span class="bexp" hidden></span></div>
+    <div class="beat"><i></i><span class="bk">Your own login</span></div>
     <p class="lede">Think about the last time you logged into work from home.</p>
     <div class="dec" data-k="s1" data-poll="1">
       <p class="q">What did that page ask you for?</p>
@@ -1827,7 +1925,7 @@ main{padding-top:26px}
 
   <!-- 2 -->
   <section class="scene step" data-stage="Before you noticed" data-mood="rgba(237,239,236,.045)">
-    <div class="beat"><i></i><span class="bk">Before you noticed</span><span class="bexp" hidden></span></div>
+    <div class="beat"><i></i><span class="bk">Before you noticed</span></div>
     <div class="counter" id="daycount"><b>1</b><span>day inside</span></div>
     <p class="lede">Somebody is signed in to your own accounts right now.</p>
 
@@ -1848,7 +1946,7 @@ main{padding-top:26px}
 
   <!-- 3 -->
   <section class="scene step" data-stage="One password, two places" data-mood="rgba(224,87,79,.16)">
-    <div class="beat"><i></i><span class="bk">One password, two places</span><span class="bexp" hidden></span></div>
+    <div class="beat"><i></i><span class="bk">One password, two places</span></div>
     <p class="lede">The password on your personal email.</p>
     <p class="sit">Somewhere else, that same password, or a close version of it, opens something too. Most people have at least one.</p>
     <div class="fig" aria-hidden="true">
@@ -1897,7 +1995,7 @@ main{padding-top:26px}
        kept, and whatever the reader does the next thing they see is the
        explanation. -->
   <section class="scene step" data-stage="Before you type" data-mood="rgba(224,87,79,.15)">
-    <div class="beat"><i></i><span class="bk">Before you type</span><span class="bexp" hidden></span></div>
+    <div class="beat"><i></i><span class="bk">Before you type</span></div>
     <p class="lede">This one arrives while you are working.</p>
     <div class="dec drill" data-k="s6" data-fixed="1" data-noconf="1">
       <div class="fake" id="fake">
@@ -1935,7 +2033,7 @@ main{padding-top:26px}
 
   <!-- settings -->
   <section class="scene step set" data-stage="Your settings" data-mood="rgba(52,183,125,.17)">
-    <div class="beat"><i></i><span class="bk">Your settings</span><span class="bexp" hidden></span></div>
+    <div class="beat"><i></i><span class="bk">Your settings</span></div>
     <p class="lede">Before the list, one question.</p>
     <div class="dec" data-k="s4">
       <p class="q">Of the accounts you own, which one does the most damage in somebody else's hands?</p>
@@ -2051,7 +2149,7 @@ main{padding-top:26px}
 
   <!-- quiz -->
   <section class="scene step quiz" id="quiz" data-stage="Three situations" data-mood="rgba(237,239,236,.07)">
-    <div class="beat"><i></i><span class="bk">Three situations</span><span class="bexp" hidden></span></div>
+    <div class="beat"><i></i><span class="bk">Three situations</span></div>
     <p class="lede">Three things that could happen to you this week.</p>
     <p class="sit">One for each item on the list you have just been through. Pick the safest move in each.</p>
     <div id="qbox"></div>
@@ -2134,19 +2232,7 @@ main{padding-top:26px}
      is not there until they do. The first time it fills in it says once, in
      words, what it is; after that the chip alone is enough, because they
      watched it being made. */
-  function paintExposure(){
-    if(EXP.work==="unknown") return;
-    var txt="a stolen password "+EXPTXT[EXP.work];
-    document.querySelectorAll(".beat .bexp").forEach(function(e){
-      var fresh=e.hidden;
-      e.hidden=false;
-      e.dataset.state=EXP.work;
-      e.textContent=txt;
-      if(fresh && e.closest(".step").classList.contains("on")){
-        e.classList.remove("arrive"); void e.offsetWidth; e.classList.add("arrive");
-      }
-    });
-  }
+  function paintExposure(){ /* the reading is given in place and on the recap */ }
   /* the poll answers carry their meaning in their own text, so the reading
      is taken from which option was picked rather than from a second list
      that could drift away from it */
@@ -2298,6 +2384,22 @@ main{padding-top:26px}
   var scenes=[].slice.call(document.querySelectorAll(".scene"));
   var segs=document.getElementById("segs"), cap=document.getElementById("stagecap");
   var rsegs=document.getElementById("rsegs"), rxp=document.getElementById("rxp");
+  /* one row a step, named by the same data-stage the segments use, so the
+     two can never drift apart */
+  var sideEls=(function(){
+    var box=document.getElementById("side"); if(!box) return [];
+    return scenes.map(function(s){
+      var a=document.createElement("a");
+      a.innerHTML='<i></i><span>'+(s.dataset.stage||"")+'</span>';
+      box.appendChild(a); return a;
+    });
+  })();
+  window.__sideAt=function(sc){
+    sideEls.forEach(function(a,j){
+      a.classList.toggle("now", j===sc);
+      a.classList.toggle("done", j<sc);
+    });
+  };
   var segEls=scenes.map(function(s){
     var d=document.createElement("div");
     d.className="seg"+(s.classList.contains("set")?" safe":"");
@@ -3116,6 +3218,7 @@ main{padding-top:26px}
     if(gateBtn.parentNode) gateBtn.parentNode.removeChild(gateBtn);
     segEls.forEach(function(e,j){ if(j<=i-1) markSeg(e); });
     if(cap) cap.textContent = steps[i].dataset.stage || "";
+    if(window.__sideAt) window.__sideAt(scenes.indexOf(steps[i]));
     if(i>0 && window.__tourEnd) window.__tourEnd();
     /* nothing sits behind the first page but the entrance, and Intro is
        already the way there, so Back appears once there is a step to go
