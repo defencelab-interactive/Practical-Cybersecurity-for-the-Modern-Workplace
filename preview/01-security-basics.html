@@ -10,6 +10,45 @@
 <link rel="apple-touch-icon" href="icons/edda-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/edda-192.png">
 <script>
+/* ---- the stage ----
+   An LMS gives an embedded course a small frame, here about 880 by 495, and
+   it changes that frame by a few pixels as its own scrollbars come and go.
+   A page that lays itself out from the size of its window is rebuilt every
+   time, which is the jumping. So in a frame, or in any window narrower than
+   a desktop, the course does not lay itself out from the window at all. It
+   loads itself once more inside a stage of a fixed width and scales that
+   stage to fit, the way a slide is scaled. The layout is then the same in
+   the frame and in full screen and only its size differs. A phone keeps the
+   ordinary narrow layout, because a desktop page scaled to a phone cannot
+   be read. */
+(function(){
+  var de=document.documentElement;
+  if(window.name==="dlstage"){ de.classList.add("staged"); return; }
+  var vw=window.innerWidth||0, framed=false;
+  try{ framed = window.top!==window.self; }catch(e){ framed=true; }
+  if(vw<700 || !(framed || vw<1280)) return;
+  window.__SHELL=true; de.classList.add("shell");
+  var DW=1100, MAXK=1.3, fr=null;
+  function fit(){
+    if(!fr) return;
+    var w=window.innerWidth, h=window.innerHeight;
+    var dw=Math.max(DW, w/MAXK), k=w/dw;
+    fr.style.width=dw+"px"; fr.style.height=Math.ceil(h/k)+"px";
+    fr.style.transform="scale("+k+")";
+  }
+  function mount(){
+    fr=document.createElement("iframe");
+    fr.name="dlstage"; fr.id="dlstage"; fr.title=document.title||"Course";
+    fr.setAttribute("allowfullscreen",""); fr.setAttribute("allow","fullscreen");
+    fr.src=location.href;
+    document.body.appendChild(fr); fit();
+    window.addEventListener("resize",fit);
+    document.addEventListener("fullscreenchange",fit);
+  }
+  if(document.body) mount(); else document.addEventListener("DOMContentLoaded",mount);
+})();
+</script>
+<script>
 /* Some in-app browsers lay the page out at desktop width on a phone and
    ignore width=device-width, including when the page rewrites it. Ask once,
    and if the answer is no, fall back to sizing everything as a share of the
@@ -111,13 +150,13 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
  background:linear-gradient(97deg,
   rgba(4,8,13,0) 0%, rgba(4,8,13,0) 47%,
   rgba(4,8,13,.44) 57%, rgba(3,6,10,.74) 68%, rgba(2,5,9,.86) 100%)}
-@media (max-width:1239px){ body::after{background:none} }
+@media (max-width:1099px){ body::after{background:none} }
 /* The night is not scenery, it is the half of the screen she is in. On the
    steps she is not on there is nothing to put there, so the page is not
    divided at all: one column in the middle of the daylight, no seam, no
    empty night. When she arrives the night opens from the right and the
    column steps aside to let it in. That movement is her entrance. */
-@media (min-width:1240px){
+@media (min-width:1100px){
   body::after,.nsky{transition:opacity .9s ease}
   body:not(.night)::after,body:not(.night) .nsky{opacity:0}
   .body-wrap{transition:padding .9s cubic-bezier(.3,.8,.3,1)}
@@ -153,7 +192,7 @@ body.allnight .nsky:before{opacity:0}
  border-radius:1px;background:var(--ac)}
 /* the night sky carries over from the entrance, faintly */
 .nsky{position:fixed;inset:0;z-index:0;pointer-events:none;display:none}
-@media (min-width:1240px){ .nsky{display:block} }
+@media (min-width:1100px){ .nsky{display:block} }
 /* where the day ends. A hairline in the gutter, so the two sides read as two
    sides rather than as one gradient that happens to get darker. */
 .nsky:before{content:"";position:absolute;left:calc(100% - var(--nightw));top:0;bottom:0;width:1px;
@@ -315,7 +354,7 @@ main{max-width:700px;margin:0 auto;padding:0 22px 40px;
 /* the shell is a flex row, so the wrapper has to be told to fill it before
    the column's auto margins have anything to centre within */
 .body-wrap{flex:1 1 auto;min-width:0}
-@media (min-width:700px) and (max-width:1239px){ main{max-width:720px} }
+@media (min-width:700px) and (max-width:1099px){ main{max-width:720px} }
 
 /* ---------- the entrance ---------- */
 .gate{display:flex;flex-direction:column;justify-content:flex-start;padding:4px 0 10px}
@@ -507,7 +546,7 @@ main{max-width:700px;margin:0 auto;padding:0 22px 40px;
 
 .dcap{font-size:13.5px;color:var(--tf);max-width:50ch;margin-top:2px}
 .onlywide{display:none}
-@media (min-width:1240px){ .onlywide{display:inline} }
+@media (min-width:1100px){ .onlywide{display:inline} }
 .turns{font-size:14.5px;color:var(--tf);max-width:56ch;margin-top:13px;
  padding-left:13px;border-left:2px solid rgba(52,183,125,.4)}
 
@@ -898,7 +937,7 @@ main{max-width:700px;margin:0 auto;padding:0 22px 40px;
 html{overflow-x:clip}
 .shell{overflow-x:clip}
 .owlaside{display:none}
-@media (min-width:1240px){
+@media (min-width:1100px){
   .owlaside{display:block;position:fixed;top:0;bottom:0;right:0;
    left:calc(100% - var(--nightw));z-index:40;pointer-events:none;
    opacity:0;transition:opacity .7s}
@@ -1006,7 +1045,7 @@ html{overflow-x:clip}
 .askmore i{font-style:normal}
 @keyframes asidein{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 
-@media (min-width:1240px){
+@media (min-width:1100px){
   /* on a wide screen her words go to the night, never into the column */
   .owltale,.owltale.on{display:none}
   .owllayer{display:none}
@@ -1035,7 +1074,7 @@ html{overflow-x:clip}
 }
 /* a tall window: the pair sits in the middle of it rather than against the
    top with a third of the screen empty underneath */
-@media (min-width:1240px) and (min-height:900px){
+@media (min-width:1100px) and (min-height:900px){
   .shell{align-items:center}
   main{padding-bottom:0}
 }
@@ -1057,7 +1096,7 @@ html{overflow-x:clip}
 /* room above the panel for her to stand on, where there is no side gutter */
 /* no side gutter: leave her room to perch on top of the block */
 @media (max-width:1099px){ .owltale{margin-top:48px} }
-@media (max-width:1239px){ .owlaside{display:none} .nsky:before{display:none} }
+@media (max-width:1099px){ .owlaside{display:none} .nsky:before{display:none} }
 
 /* ---------- her on a phone ----------
    A phone has no side to sit on and no room to carry her story underneath the
@@ -1241,7 +1280,7 @@ body.started .intro{display:none}
    words in fewer lines, so larger type costs almost nothing in height.
    Spacing, the bird and the moon are separate, and wait for a tall window,
    because those are the parts that would push the button off the bottom. */
-@media (min-width:1240px){
+@media (min-width:1100px){
   .introwrap{max-width:760px}
   .introsay .who{font-size:11px}
   .introsay p{font-size:18px;line-height:1.55}
@@ -1258,7 +1297,7 @@ body.started .intro{display:none}
 /* a tall window, and only then, gets the spacing, the bird and the moon.
    The threshold moved from 820 to 900 when the entrance gained a third
    paragraph: between the two it no longer fitted. */
-@media (min-width:1240px) and (min-height:900px){
+@media (min-width:1100px) and (min-height:900px){
   .introsay{padding:26px 30px;border-radius:18px}
   .introsay .who{margin-bottom:12px}
   .introsay p+p{margin-top:14px}
@@ -1489,7 +1528,7 @@ main{padding-top:26px}
    ====================================================================== */
 /* portrait and tall rules out a touch monitor, the only other thing that
    could be a coarse pointer at one device pixel per CSS pixel */
-@media (pointer:coarse) and (max-width:1239px) and (max-resolution:1.5dppx)
+@media (pointer:coarse) and (max-width:1099px) and (max-resolution:1.5dppx)
    and (max-aspect-ratio:3/4){
   main{padding-left:clamp(22px,5.6vw,62px);padding-right:clamp(22px,5.6vw,62px)}
   .mark{font-size:clamp(15px,3.9vw,43px)}
@@ -1793,7 +1832,7 @@ main{padding-top:26px}
   .rec{max-width:460px}
   .rec .rr{font-size:15px}
 }
-@media (min-width:1240px){
+@media (min-width:1100px){
   main{max-width:640px;flex-basis:640px}
   body:not(.night) main{max-width:740px;flex-basis:740px}
 }
@@ -1834,7 +1873,7 @@ main{padding-top:26px}
   .scene.told .qhead{display:block}
   .scene.told .qv{display:none}
 }
-@media (min-width:1240px){ .scene .qhead{grid-template-columns:minmax(0,1fr) 226px;gap:24px} }
+@media (min-width:1100px){ .scene .qhead{grid-template-columns:minmax(0,1fr) 226px;gap:24px} }
 @keyframes qvtype{from{max-width:0}to{max-width:11em}}
 @keyframes qvblink{50%{opacity:0}}
 @keyframes qvpulse{50%{opacity:.45}}
@@ -1963,6 +2002,58 @@ main{padding-top:26px}
   .scene.two.set.told .cola .pay{margin-top:0}
 }
 }
+
+/* ---------- the stage ---------- */
+html.shell,html.shell body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--night)}
+html.shell body>*:not(#dlstage){display:none!important}
+html.shell body::before,html.shell body::after{display:none!important}
+#dlstage{position:fixed;left:0;top:0;border:0;display:block;transform-origin:0 0;background:var(--night)}
+.tn.fsb{margin-left:auto;margin-right:12px}
+.tn.fsb i{font-style:normal;margin-right:6px}
+.tn.fsb[hidden]{display:none}
+
+/* ---------- inside the stage ----------
+   The stage is 1100 wide and as tall as the frame allows, about 620 in an
+   LMS. These sizes are chosen for that room and replace the steps that
+   shrink the type by window height, which no longer mean anything here. */
+html.staged{--nightw:48%}
+html.staged .branchwrap{right:-26%}
+html.staged main{padding-left:44px;padding-right:44px}
+html.staged body.night main{max-width:528px;flex-basis:528px;padding-left:40px;padding-right:16px}
+html.staged .gate h1{font-size:40px;margin-bottom:12px}
+html.staged .lede{font-size:30px;line-height:1.14;margin-bottom:12px}
+html.staged .gate .sub,html.staged .sit,html.staged .pay p,html.staged .mine{font-size:19px;line-height:1.5}
+html.staged .gate .sub{margin-bottom:18px}
+html.staged .gate .ask,html.staged .q{font-size:21.5px;margin-bottom:12px}
+html.staged .opt{font-size:18px;padding:12px 16px;line-height:1.35}
+html.staged .set .sit{font-size:17px;margin-bottom:8px}
+html.staged .ckt{font-size:17px}
+html.staged .how{font-size:16px}
+html.staged .go-on{font-size:17px;padding:12px 16px}
+html.staged .conf-q{font-size:16.5px}
+html.staged .conf-b{font-size:16px}
+html.staged .spk p{font-size:17.5px;line-height:1.5}
+html.staged .yrow .yl,html.staged .yrow .yv{font-size:16.5px}
+html.staged .scene.told .lede{font-size:22px;line-height:1.25;margin-bottom:8px}
+html.staged .scene.two:not(.edda).told .lede{font-size:30px;line-height:1.14}
+html.staged .dec.done .opt.dim{padding:5px 16px;font-size:15.5px}
+html.staged .gate .gr .pay p,html.staged .scene.two .cola .pay p{font-size:18.5px}
+html.staged .scene.edda.told .opt.dim,html.staged .scene.edda.told .pollnote{display:none}
+html.staged .scene.edda.told .counter{display:none}
+html.staged .scene.two.set.told .lede{font-size:22px;line-height:1.25;margin-bottom:6px}
+html.staged .set.told .cklist .sit{margin-top:10px}
+html.staged .ck{margin:5px 0}
+/* in the stage the account tiles stay above the reply; the browser and the
+   phone make way for it, because with them the step would not fit */
+html.staged .scene.two.set.told .qv.vtiles{display:grid}
+html.staged .scene.two.set.told .cola .pay{margin-top:18px}
+html.staged .qv.vphone{width:176px;padding:8px;border-radius:28px}
+html.staged .vp-body{min-height:222px;border-radius:21px}
+html.staged .vp-av{margin-top:14px;width:50px;height:50px}
+html.staged .gate .gr{padding-top:8px}
+html.staged .scene.two .cola{padding-top:8px}
+html.staged .vb-body{padding:12px 14px 14px;gap:8px}
+html.staged .qv.vbrowser{max-width:280px}
 </style>
 </head><body>
 
@@ -1975,6 +2066,7 @@ main{padding-top:26px}
         <button type="button" class="tn" id="navhome"><span>Start</span></button>
       </nav>
     </div>
+    <button type="button" class="tn fsb" id="fsbtn" hidden><i>&#x26F6;</i><span>Full screen</span></button>
     <div class="xpwrap"><div class="xp" id="xp">0 XP</div><div class="xpd" id="xpd" aria-hidden="true"></div></div>
   </div>
   <div class="segs" id="segs"></div>
@@ -2369,6 +2461,8 @@ main{padding-top:26px}
 
 <script>
 (function(){
+  /* the shell only holds the stage; the course itself runs inside it */
+  if(window.__SHELL) return;
   var xp=0, seen={};
 
   /* ---- what a stolen password opens, for this reader ----
@@ -2889,7 +2983,7 @@ main{padding-top:26px}
   var sayBox=document.getElementById("saybox");
   var asideBird=makeOwl("",0,true);
   (document.getElementById("roost")||aside).appendChild(asideBird);
-  var wideAside=window.matchMedia("(min-width:1240px)");
+  var wideAside=window.matchMedia("(min-width:1100px)");
   var shownTale=null;
 
   var landed=false, perch=null, travelT=null;
@@ -3667,6 +3761,29 @@ main{padding-top:26px}
   document.body.classList.add("begun");
   if(!tales.length){ buildTales(); land(); }
   if(window.__tourStart) setTimeout(window.__tourStart, 1100);
+
+  /* ---- full screen ----
+     Offered only where the course sits in a frame. It asks the outermost
+     page of the course for it, so the stage is rescaled and nothing inside
+     is laid out again. If the host page does not allow it, the button is
+     never shown. */
+  (function(){
+    var b=document.getElementById("fsbtn"); if(!b) return;
+    var host=document;
+    try{ if(window.name==="dlstage" && window.parent && window.parent.document) host=window.parent.document; }catch(e){}
+    var framed=window.name==="dlstage";
+    try{ if(!framed && window.top!==window.self) framed=true; }catch(e){ framed=true; }
+    if(!framed || !host.fullscreenEnabled) return;
+    b.hidden=false;
+    function label(){ b.querySelector("span").textContent=host.fullscreenElement?"Exit full screen":"Full screen"; }
+    b.addEventListener("click",function(){
+      try{
+        if(host.fullscreenElement) host.exitFullscreen();
+        else host.documentElement.requestFullscreen();
+      }catch(e){}
+    });
+    host.addEventListener("fullscreenchange",label); label();
+  })();
 
 })();
 </script>
