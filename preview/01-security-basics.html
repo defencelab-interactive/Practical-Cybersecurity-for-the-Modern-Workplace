@@ -2764,6 +2764,25 @@ main{padding-top:26px}
     document.body.classList.remove("begun","started");
     window.scrollTo({top:0,behavior:"auto"});
   }
+  /* The right answer sat second in three of the four scored questions, which
+     is a pattern worth nothing to the reader and worth a lot to a guesser.
+     The quiz already shuffles itself each run; the scored questions in the
+     column now do the same. The two polls keep their order, because theirs
+     is a scale and shuffling a scale makes it unreadable. */
+  (function(){
+    function mix(box){
+      if(!box) return;
+      var kids=[].slice.call(box.children);
+      for(var i=kids.length-1;i>0;i--){
+        var j=Math.floor(Math.random()*(i+1));
+        var t=kids[i]; kids[i]=kids[j]; kids[j]=t;
+      }
+      kids.forEach(function(k){ box.appendChild(k); });
+    }
+    mix(document.getElementById("g-opts"));
+    document.querySelectorAll('.dec:not([data-poll="1"]) .opts').forEach(mix);
+  })();
+
   /* ---- the tour of the first page ---- */
   var TOUR=[
     {sel:"#segs",   side:"down", t:"How far along you are, and what you have earned"},
