@@ -1870,6 +1870,60 @@ main{padding-top:26px}
   .gate.done .gr .pay,.scene.two.told .cola .pay{margin-top:0}
 }
 }
+
+/* ---------- the pictures: a browser, a laptop and a phone ----------
+   The first versions were three dark panels in monospace, which read as
+   terminals and all looked the same. Each question now has the thing it is
+   about, drawn as that thing: a browser window with a login form, a laptop
+   at home, and a phone with a call in progress. They are light cards, like
+   the answer options, so they belong to the page. */
+.qv.vbrowser,.qv.vlaptop,.qv.vphone{background:none;border:0;box-shadow:none;overflow:visible}
+.qv.vbrowser{position:relative;background:linear-gradient(#fff,#F5F7F5);border-radius:14px;color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 4px rgba(0,0,0,.18),0 20px 44px rgba(0,0,0,.36)}
+.vb-top{display:flex;align-items:center;gap:5px;padding:9px 12px;background:#E7EAE7;border-radius:14px 14px 0 0}
+.vb-top i{width:8px;height:8px;border-radius:50%;background:#C6CCC7;flex:none}
+.vb-top span{margin-left:8px;flex:1;background:#fff;border-radius:6px;padding:3px 9px;font-size:11.5px;color:var(--ink-m)}
+.vb-body{padding:16px 16px 18px;display:grid;gap:10px}
+.vb-brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-bottom:2px}
+.vb-brand b{width:22px;height:22px;border-radius:6px;background:var(--ac)}
+.vb-f{border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;font-size:13.5px;color:var(--ink-m);
+  background:#fff;min-height:39px;white-space:nowrap;overflow:hidden}
+.vb-f.on{border-color:var(--gd);box-shadow:0 0 0 3px rgba(217,169,75,.22);color:var(--ink)}
+.vb-btn{background:var(--ac);color:#fff;border-radius:8px;padding:9px;text-align:center;font-weight:600;font-size:14px}
+.vb-tag{position:absolute;right:-18px;top:124px;background:#2A2117;color:#F3D08A;border:1px solid rgba(217,169,75,.6);
+  border-radius:999px;padding:5px 12px 5px 10px;font-size:12.5px;font-weight:500;display:flex;gap:7px;align-items:center;
+  box-shadow:0 8px 18px rgba(0,0,0,.4);white-space:nowrap}
+.vb-tag i{width:7px;height:7px;border-radius:50%;background:var(--gd);animation:qvpulse 1.4s ease-in-out infinite}
+.qv.vlaptop svg{display:block;width:100%;height:auto;font-family:var(--body);filter:drop-shadow(0 16px 26px rgba(0,0,0,.4))}
+.qv.vlaptop .askbox{animation:qvpulse 1.8s ease-in-out infinite}
+.vl-tag{margin-top:10px;text-align:center;font-size:12.5px;color:var(--tm)}
+.qv.vphone{width:204px;background:#0D1317;border:1px solid rgba(237,239,236,.28);border-radius:32px;padding:9px;
+  box-shadow:0 20px 44px rgba(0,0,0,.42)}
+.vp-body{border-radius:24px;background:linear-gradient(#31434E,#1A252C);padding:11px 11px 16px;display:flex;
+  flex-direction:column;align-items:center;min-height:268px}
+.vp-note{align-self:stretch;background:#FCFCFB;color:var(--ink);border-radius:12px;padding:8px 10px 9px;font-size:11.5px;
+  box-shadow:0 6px 14px rgba(0,0,0,.32);animation:vpdrop .5s ease .9s both}
+.vp-note b{font-weight:600}
+.vp-note span{float:right;color:var(--ink-f)}
+.vp-note p{margin-top:3px;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.vp-note strong{letter-spacing:.06em;white-space:nowrap;font-weight:600}
+.vp-av{margin-top:24px;width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;display:grid;
+  place-items:center;font-weight:600;font-size:19px;box-shadow:0 0 0 0 rgba(78,124,168,.5);animation:vpring 1.8s ease-out infinite}
+.vp-name{margin-top:11px;color:#fff;font-size:16px;font-weight:600}
+.vp-sub{color:rgba(255,255,255,.66);font-size:12px;margin-top:2px}
+.vp-end{margin-top:auto;width:44px;height:44px;border-radius:50%;background:var(--rd);position:relative}
+.vp-end:before{content:"";position:absolute;left:11px;top:19px;width:22px;height:6px;border-radius:3px;background:#fff}
+@keyframes vpdrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes vpring{to{box-shadow:0 0 0 14px rgba(78,124,168,0)}}
+
+/* ---------- your answers, as whole sentences ----------
+   Each row used to be the start of a sentence on the left and the rest of it
+   on the right, which had to be read across a gap. A row is now a short
+   label and a complete sentence beside it. */
+.yrow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;justify-content:start}
+.yrow .yl{color:var(--tm)}
+.yrow .yv{text-align:left}
+@media (max-width:719px){ .yrow{grid-template-columns:1fr;gap:2px} }
 </style>
 </head><body>
 
@@ -1995,14 +2049,15 @@ main{padding-top:26px}
     </div>
     </div>
     <div class="gr">
-      <div class="qv" aria-hidden="true">
-        <div class="qh"><i></i>Work login</div>
-        <div class="qb">
-          <div><div class="ql">Username</div><div class="qi">you@yourcompany.com</div></div>
-          <div><div class="ql">Password</div><div class="qi typing"><span class="dots">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span><span class="car"></span></div></div>
-          <div class="qgo">Sign in</div>
+      <div class="qv vbrowser" aria-hidden="true">
+        <div class="vb-top"><i></i><i></i><i></i><span>login.yourcompany.com</span></div>
+        <div class="vb-body">
+          <div class="vb-brand"><b></b>Sign in to work</div>
+          <div class="vb-f">you@yourcompany.com</div>
+          <div class="vb-f on"><span class="dots">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span><span class="car"></span></div>
+          <div class="vb-btn">Sign in</div>
         </div>
-        <div class="qn">typed by somebody else</div>
+        <div class="vb-tag"><i></i>Not you typing</div>
       </div>
     <div class="pay" id="g-pay">
       <span class="vt" id="g-vt">That's right, it is the second step</span>
@@ -2049,13 +2104,24 @@ main{padding-top:26px}
         <div class="beat"><i></i><span class="bk">Your own login</span></div>
         <p class="lede">Think about the last time you logged into work from home.</p>
       </div>
-      <div class="qv" aria-hidden="true">
-        <div class="qh"><i></i>Work login &middot; from home</div>
-        <div class="qb">
-          <div><div class="ql">Username</div><div class="qi">you@yourcompany.com</div></div>
-          <div><div class="ql">Password</div><div class="qi">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div></div>
-          <div><div class="ql">Then it asked for</div><div class="qi ask">?</div></div>
-        </div>
+      <div class="qv vlaptop" aria-hidden="true">
+        <svg viewBox="0 0 260 176" role="presentation">
+          <rect x="22" y="4" width="216" height="142" rx="11" fill="#26323A"/>
+          <rect x="30" y="12" width="200" height="126" rx="5" fill="#FCFCFB"/>
+          <rect x="46" y="23" width="14" height="14" rx="4" fill="#34B77D"/>
+          <text x="66" y="34" font-size="10.5" font-weight="600" fill="#1A1A1A">Sign in to work</text>
+          <rect x="46" y="45" width="168" height="20" rx="5" fill="#fff" stroke="#E4E7E3"/>
+          <text x="54" y="58.5" font-size="8.5" fill="#55605A">you@yourcompany.com</text>
+          <rect x="46" y="71" width="168" height="20" rx="5" fill="#fff" stroke="#E4E7E3"/>
+          <text x="54" y="85" font-size="10" letter-spacing="2.2" fill="#1A1A1A">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</text>
+          <g class="askbox">
+            <rect x="46" y="99" width="168" height="28" rx="6" fill="#FBF3DF" stroke="#D9A94B" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <text x="130" y="118.5" text-anchor="middle" font-size="16" font-weight="700" fill="#B5862A">?</text>
+          </g>
+          <path d="M4 148h252l-11 16q-3 5-9 5H24q-6 0-9-5z" fill="#D5DAD6"/>
+          <rect x="108" y="148" width="44" height="5" rx="2.5" fill="#B4BCB6"/>
+        </svg>
+        <div class="vl-tag">At home, after the password</div>
       </div>
     </div>
     <div class="dec" data-k="s1" data-poll="1">
@@ -2123,11 +2189,13 @@ main{padding-top:26px}
       </div>
       </div>
       <div class="cola">
-        <div class="qv" aria-hidden="true">
-          <div class="qh"><i></i>Your phone</div>
-          <div class="qb">
-            <div><div class="ql">Call in progress &middot; 0:14</div><div class="qi"><span class="live"></span>says they are from IT</div></div>
-            <div><div class="ql">Message &middot; now</div><div class="qi msg">Your verification code is <b>482 913</b></div></div>
+        <div class="qv vphone" aria-hidden="true">
+          <div class="vp-body">
+            <div class="vp-note"><b>Messages</b><span>now</span><p>Your verification code is <strong>482 913</strong></p></div>
+            <div class="vp-av">IT</div>
+            <div class="vp-name">IT Support</div>
+            <div class="vp-sub">call in progress &middot; 0:14</div>
+            <div class="vp-end"></div>
           </div>
         </div>
       <div class="pay">
@@ -2205,9 +2273,9 @@ main{padding-top:26px}
   <section class="recap step" data-mood="rgba(52,183,125,.14)">
     <div class="yours" id="yours" hidden>
       <div class="yh">Your answers</div>
-      <div class="yrow" id="y-work"><span class="yl">A stolen password</span><span class="yv">&mdash;</span></div>
-      <div class="yrow" id="y-dwell"><span class="yl">You would notice</span><span class="yv">&mdash;</span></div>
-      <div class="yrow" id="y-plan"><span class="yl">After the two things on the list</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-work"><span class="yl">Your work login</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-dwell"><span class="yl">A stranger in your account</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-plan"><span class="yl">Your two settings</span><span class="yv">&mdash;</span></div>
     </div>
     <p data-say="wink|This is your own situation, taken from the answers you gave."></p>
 
@@ -2558,27 +2626,30 @@ main{padding-top:26px}
       r.hidden=false;
     }
     if(EXP.work==="held")
-      row("y-work","held","is not enough, because you said your login asks for a second step");
+      row("y-work","held","It asks for a second step, so a stolen password alone does not open it.");
     else if(EXP.work==="unsure")
-      row("y-work","unsure","may be enough, because you said you would have to check");
+      row("y-work","unsure","You were not sure what it asks for, so check it today.");
     else if(EXP.work==="open")
-      row("y-work","open","opens your work account, because you said your login asks for nothing else");
+      row("y-work","open","It asks only for a password, so anyone who has your password can sign in.");
     else document.getElementById("y-work").hidden=true;
 
     var d=document.getElementById("y-dwell");
-    if(EXP.dwell){ d.hidden=false; d.querySelector(".yv").textContent=EXP.dwell.replace(/^My /,"").replace(/\.$/,""); }
+    if(EXP.dwell){ d.hidden=false; d.querySelector(".yv").textContent=
+        /Within a day/i.test(EXP.dwell) ? "You expect to notice within a day." :
+        /week or two/i.test(EXP.dwell) ? "You expect to notice after a week or two." :
+        "You expect that you would not notice unless somebody told you."; }
     else d.hidden=true;
 
     var ticked=Object.keys(EXP.plan).filter(function(k){return EXP.plan[k];});
     var p=document.getElementById("y-plan");
     if(!ticked.length){
-      p.className="yrow"; p.querySelector(".yv").textContent="nothing is ticked yet, so this stays as it is";
+      p.className="yrow"; p.querySelector(".yv").textContent="Neither is ticked yet, so nothing has changed.";
     } else if(EXP.plan.c1){
       p.className="yrow held";
-      p.querySelector(".yv").textContent="a stolen password no longer opens your email or your bank";
+      p.querySelector(".yv").textContent="With the second step on, a stolen password no longer opens your email or your bank.";
     } else {
       p.className="yrow";
-      p.querySelector(".yv").textContent="you have the IT contact saved, and the second step is still off";
+      p.querySelector(".yv").textContent="The IT contact is saved, and the second step is still off.";
     }
   };
 
