@@ -2194,8 +2194,10 @@ main{padding-top:26px}
      the end is the lever: ticking an item does not change today, it changes
      what today would look like once it is done. */
   var EXP={ work:"unknown", dwell:null, plan:{} };
+  /* Each of these finishes the sentence the label starts, because the chip
+     is read as one line and not as a label with a reading beside it. */
   var EXPTXT={ unknown:"not yet known", open:"opens your work",
-               unsure:"you would have to look", held:"is not enough" };
+               unsure:"may be the whole door", held:"is not enough" };
   /* The chip is meaningless until the reader has put something in it, so it
      is not there until they do. The first time it fills in it says once, in
      words, what it is; after that the chip alone is enough, because they
