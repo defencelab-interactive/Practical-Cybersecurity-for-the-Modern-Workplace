@@ -1125,6 +1125,34 @@ html.bigtouch .introsky{margin-bottom:12px}
 html.bigtouch .introsay{padding:14px 17px}
 html.bigtouch .intromap{margin-top:14px;gap:13px}
 html.bigtouch .introgo{margin-top:16px}
+/* ---- the entrance, settled ----
+   Her words are prose on the night, not a panel: the EDDA label and the tail
+   already say she is speaking, so a border, a fill and 24px of padding round
+   the largest block on the screen were a third copy of the same signal.
+   And she sits to the right of her words, which is where she sits for the
+   whole course, so the entrance teaches the geography before the first
+   question: your side on the left, hers on the right. */
+.introsay{background:none;border:0;padding:0;box-shadow:none}
+.introsay:before,.introsay:after{display:none}
+.introsay .who{margin-bottom:10px}
+.introsay p{color:var(--tn)}
+@media (min-width:900px){
+  .introwrap{max-width:1040px;display:grid;align-items:center;
+   grid-template-columns:minmax(0,1fr) auto;gap:0 40px}
+  .introsay{grid-column:1;grid-row:1;text-align:left}
+  .introsky{grid-column:2;grid-row:1;margin-bottom:0}
+  .intromap{grid-column:1 / -1;grid-row:2;margin-top:30px;padding-top:24px;
+   border-top:1px solid rgba(237,239,236,.09)}
+  .introgo{grid-column:1 / -1;grid-row:3;margin-top:22px}
+  .introowl .owl{width:230px}
+  .moon{width:300px;height:300px;top:-72px}
+}
+@media (min-width:900px) and (max-height:625px){
+  .introowl .owl{width:190px}
+  .moon{width:250px;height:250px;top:-60px}
+  .intromap{margin-top:22px;padding-top:18px}
+  .introgo{margin-top:18px}
+}
 body:not(.begun){overflow:hidden}
 /* A window this short cannot hold the entrance however the air is squeezed,
    and losing its bottom edge is worse than scrolling it. Clip never, scroll
