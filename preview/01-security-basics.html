@@ -1926,6 +1926,27 @@ main{padding-top:26px}
        drill went to Phishing. Both were good; neither is what this module
        is about, and the case turns on neither of them. -->
 
+  <!-- One situation, and it carries this module's own point one step
+       further: the second step holds until the code is handed over. -->
+  <section class="scene step" data-stage="One more call" data-mood="rgba(224,87,79,.15)">
+    <div class="beat"><i></i><span class="bk">One more call</span></div>
+    <p class="lede">Your phone rings while you are working.</p>
+    <p class="sit">The caller says they are from IT, that your account is being locked out, and that they have just sent a verification code to stop it. The code arrives while they are speaking.</p>
+    <div class="dec" data-k="s5" data-noconf="1">
+      <p class="q">What do you do with the code?</p>
+      <div class="opts">
+        <button class="opt"><span class="mk"></span>Read it out, since IT already knew it was coming</button>
+        <button class="opt" data-ok="1"><span class="mk"></span>Say you will ring IT back on the number you already have</button>
+        <button class="opt"><span class="mk"></span>Ask them to confirm your employee number first</button>
+      </div>
+      <div class="pay">
+        <span class="vt">Ring back on a number you already had</span>
+        <p>The code is the second step. Somebody who already has your password cannot get past it, which is why the call exists: the only way through is for you to read it out. Knowing it was coming proves nothing, because they are the reason it arrived.</p>
+        <p>Asking them to prove who they are does not help either. Whatever they answer, you cannot check it while they are on the line. Nobody who works in IT needs a code from your phone, and hanging up to ring a number you already had costs a minute and ends it.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="scene step set" data-stage="Your settings" data-mood="rgba(52,183,125,.17)">
     <div class="beat"><i></i><span class="bk">Your settings</span></div>
     <p class="lede">Before the list, one question.</p>
@@ -1957,7 +1978,7 @@ main{padding-top:26px}
         <ol>
           <li>Open the security settings of the account</li>
           <li>Look for 2-Step Verification, Two-factor authentication or Multi-factor authentication, which are three names for the same thing</li>
-          <li>Turn it on. A code from an app on your phone is the safest, and a code by text message is a reasonable place to start</li>
+          <li>Turn it on. A code from an app is safer than one by text message, and a text message is still far better than nothing</li>
         </ol>
         <div class="inf">Start with your main email address. Whoever controls that can reset the password of nearly everything else you own.</div>
       </div>
@@ -1973,7 +1994,7 @@ main{padding-top:26px}
         <button class="tg" aria-expanded="false" data-d="h5"><span class="cv">&rsaquo;</span> How</button>
       </div>
       <div class="how" id="h5" hidden>
-        <p>Most of the damage after a mistake happens in the hours somebody spends being embarrassed about it. A report in the first ten minutes is a different event from the same report three days later.</p>
+        <p>The hours spent being embarrassed are hours the password still works. A report in the first ten minutes is a different event from the same report three days later.</p>
         <ol>
           <li>Find the email address or number your IT or security team uses</li>
           <li>Save it now, and note how to reach them outside working hours</li>
@@ -1988,27 +2009,6 @@ main{padding-top:26px}
   </section>
 
   <!-- quiz -->
-  <!-- One situation, and it carries this module's own point one step
-       further: the second step holds until the code is handed over. -->
-  <section class="scene step" data-stage="One more call" data-mood="rgba(224,87,79,.15)">
-    <div class="beat"><i></i><span class="bk">One more call</span></div>
-    <p class="lede">Your phone rings while you are working.</p>
-    <p class="sit">The caller says they are from IT, that your account is being locked out, and that they have just sent a verification code to stop it. The code arrives while they are speaking.</p>
-    <div class="dec" data-k="s5" data-noconf="1">
-      <p class="q">What do you do with the code?</p>
-      <div class="opts">
-        <button class="opt"><span class="mk"></span>Read it out, since IT already knew it was coming</button>
-        <button class="opt" data-ok="1"><span class="mk"></span>Say you will ring IT back on the number you already have</button>
-        <button class="opt"><span class="mk"></span>Ask them to confirm your employee number first</button>
-      </div>
-      <div class="pay">
-        <span class="vt">Ring back on a number you already had</span>
-        <p>The code is the second step. Somebody who already has your password cannot get past it, which is why the call exists: the only way through is for you to read it out. Knowing it was coming proves nothing, because they are the reason it arrived.</p>
-        <p>Nobody who works in IT needs a code from your phone. Hanging up and ringing a number you already had costs a minute and ends it.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- recap -->
   <section class="recap step" data-mood="rgba(52,183,125,.14)">
     <div class="yours" id="yours" hidden>
@@ -2119,8 +2119,12 @@ main{padding-top:26px}
      costs is being sure and being wrong, which is the only state this is
      really trying to find. The two polls have no right answer, so they pay
      for being answered honestly and nothing else. */
+  /* Confidence buys a bonus, it does not buy a penalty. The one question
+     that asks for it is the account question, and that question is built
+     to walk the reader into the bank, so charging them for arriving where
+     the course led them would be charging them for the design. */
   var WORTH={ "sure:1":25, "pretty:1":20, "guess:1":12,
-              "guess:0":0,  "pretty:0":-8, "sure:0":-15 };
+              "sure:0":0,  "pretty:0":0,  "guess:0":0 };
   function award(n){
     var box=document.getElementById("xp"), d=document.getElementById("xpd");
     var from=xp, to=Math.max(0, xp+n);
@@ -2169,7 +2173,9 @@ main{padding-top:26px}
     if(!seen[k]){
       seen[k]=true;
       /* a poll is answered, not scored */
-      award(poll ? 10 : (dec.__worth===undefined ? 20 : dec.__worth));
+      /* a question with no confidence step never sets __worth, which was
+         paying full marks for a wrong answer */
+      award(poll ? 10 : (dec.__worth===undefined ? (right?20:0) : dec.__worth));
     }
   }
 
@@ -2518,14 +2524,10 @@ main{padding-top:26px}
       p:["The page you are picturing belonged to <b>Change Healthcare</b>, which moves the paperwork between a doctor, a pharmacy and whoever pays. About a third of American patient records go through it.",
          "Somebody outside had a working employee password, and the page accepted it. To every system inside he was a trusted employee getting on with the job."]},
    3:{w:"How long it took here",
-      c:["And nobody noticed?"],
-      p:["Hold your answer against this one. <b>Nine days.</b> He read files, copied whole databases, learned where the valuable things were.",
-         "For everyone else it was an ordinary week. Emails answered, meetings joined, home at six."]},
-   4:{w:"What it cost in the end",
-      c:["Did they pay?","What did the year cost?"],
-      p:["On the ninth day <b>it all locked at once</b>, and a payment was demanded. Pharmacies could not check what a patient's insurance covered, and people went home without their prescription.",
-         "Paying the $22 million was the chief executive's own decision, he told the Senate. It bought the systems back. The copied files had gone days earlier.",
-         "<b>The year cost $3.1 billion</b>, by the company's own annual accounts, before penalties and lawsuits. And nobody there was careless: it was a password that worked and a page that asked for nothing else."]},
+      c:["And nobody noticed?","What did it cost?"],
+      p:["Hold your answer against this one. <b>Nine days.</b> He read files, copied whole databases, learned where the valuable things were, and for everyone else it was an ordinary week.",
+         "On the ninth day <b>it all locked at once</b>, and a payment was demanded. Pharmacies could not check what a patient's insurance covered, and people went home without their prescription.",
+         "Paying the $22 million was the chief executive's own decision, he told the Senate. <b>The year cost $3.1 billion</b>, by the company's own annual accounts, before penalties and lawsuits. And nobody there was careless: it was a password that worked and a page that asked for nothing else."]},
    6:{w:"The last thing from me",
       c:["And that is it?"],
       p:["Eight ordinary days, then one morning. Nobody in that building did anything stupid, and the two things on your list would have taken them a few minutes.",
@@ -3067,8 +3069,8 @@ main{padding-top:26px}
    "Who is telling you this",
    "The night it started",
    "How long before anybody noticed",
-   "What to do on your own accounts",
    "One more call",
+   "What to do on your own accounts",
    "Where this leaves you"
   ];
 
