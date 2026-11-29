@@ -1654,9 +1654,9 @@ main{padding-top:26px}
     <p class="sub">A stranger types it, correctly, into the page you use to log into work from home.</p>
     <p class="ask">What stops them getting in?</p>
     <div class="opts" id="g-opts">
-      <button class="opt"><span class="mk"></span>It is not your computer, so the login is refused</button>
-      <button class="opt"><span class="mk"></span>Somebody in IT sees it and checks whether it is really you</button>
-      <button class="opt" data-ok="1"><span class="mk"></span>A second step after the password, if somebody switched it on first</button>
+      <button class="opt"><span class="mk"></span>The login is refused because it is not your device</button>
+      <button class="opt"><span class="mk"></span>Somebody in IT checks whether that login is really yours</button>
+      <button class="opt" data-ok="1"><span class="mk"></span>A second step after the password, if it is switched on</button>
     </div>
     <div class="pay" id="g-pay">
       <span class="vt" id="g-vt">The second step</span>
@@ -1675,10 +1675,10 @@ main{padding-top:26px}
       <p class="q">What did that page ask you for?</p>
       <div class="pollnote">No right answer &middot; whichever is true for you</div>
       <div class="opts">
-        <button class="opt"><span class="mk"></span>My username and password, and then I was in</button>
-        <button class="opt"><span class="mk"></span>A password, then a code or a tap on my phone</button>
-        <button class="opt"><span class="mk"></span>A password, then my fingerprint or my face</button>
-        <button class="opt"><span class="mk"></span>I could not tell you</button>
+        <button class="opt"><span class="mk"></span>Just my username and password, and I was in</button>
+        <button class="opt"><span class="mk"></span>My password, then a code or a tap on my phone</button>
+        <button class="opt"><span class="mk"></span>My password, then my fingerprint or my face</button>
+        <button class="opt"><span class="mk"></span>I could not tell you without going to look</button>
       </div>
       <div class="pay">
         <span class="vt note">What each of those means</span>
@@ -1705,9 +1705,9 @@ main{padding-top:26px}
       <p class="q">Be honest. If somebody were signed in to your own accounts right now, how long before you noticed?</p>
       <div class="pollnote">No right answer &middot; whichever is true for you</div>
       <div class="opts">
-        <button class="opt"><span class="mk"></span>Within a day</button>
+        <button class="opt"><span class="mk"></span>Within a day, probably the same day</button>
         <button class="opt"><span class="mk"></span>Eventually, from something that looked odd</button>
-        <button class="opt"><span class="mk"></span>Probably never</button>
+        <button class="opt"><span class="mk"></span>Probably never, unless somebody told me</button>
       </div>
       <div class="pay">
         <span class="vt note">What is actually the case</span>
@@ -1723,11 +1723,11 @@ main{padding-top:26px}
     <p data-say="alarm|Now there is something to see. Nine days too late to be useful."></p>
     <p class="sit">This is the part people picture when they hear about an attack: the files are locked, and a message asks for money to unlock them.</p>
     <div class="dec" data-k="s3">
-      <p class="q">You pay. What do you get back?</p>
+      <p class="q">The company pays. What comes back?</p>
       <div class="opts">
-        <button class="opt"><span class="mk"></span>Your files back, and they delete the copy they took</button>
-        <button class="opt" data-ok="1"><span class="mk"></span>You can open your files again. Everything already copied stays copied.</button>
-        <button class="opt"><span class="mk"></span>Nothing worth having, because a spare copy would cover it</button>
+        <button class="opt"><span class="mk"></span>The files, and the copies they took are gone</button>
+        <button class="opt" data-ok="1"><span class="mk"></span>The files open again. The copies stay copied.</button>
+        <button class="opt"><span class="mk"></span>Nothing that a spare copy would not have covered</button>
       </div>
       <div class="pay">
         <span class="vt">Two different problems</span>
@@ -1745,7 +1745,7 @@ main{padding-top:26px}
       <div class="opts">
         <button class="opt"><span class="mk"></span>My employer, and that is where it stops</button>
         <button class="opt" data-ok="1"><span class="mk"></span>My employer, and everybody who relies on them</button>
-        <button class="opt"><span class="mk"></span>Not far, because suppliers get audited for this</button>
+        <button class="opt"><span class="mk"></span>Not far, because suppliers are audited for this</button>
       </div>
       <div class="pay">
         <span class="vt">One door, thousands of buildings</span>
@@ -1760,10 +1760,10 @@ main{padding-top:26px}
     <div class="dec" data-k="s4">
       <p class="q">Before the list, one question. Of the accounts you own, which one does the most damage in somebody else's hands?</p>
       <div class="opts">
-        <button class="opt"><span class="mk"></span>My work login</button>
+        <button class="opt"><span class="mk"></span>My work account</button>
         <button class="opt" data-ok="1"><span class="mk"></span>My personal email</button>
-        <button class="opt"><span class="mk"></span>My bank</button>
-        <button class="opt"><span class="mk"></span>Whichever social account I use most</button>
+        <button class="opt"><span class="mk"></span>My bank account</button>
+        <button class="opt"><span class="mk"></span>My main social account</button>
       </div>
       <div class="pay">
         <span class="vt">Your personal email</span>
@@ -2913,21 +2913,21 @@ main{padding-top:26px}
      that turns on something this module never taught is a trap, not a test. */
   var QUIZ=[
    {q:"You have the second step turned on. A login code arrives by text, and you are not logging in to anything.",
-    o:[["A glitch, ignore it",0,"Codes are not sent at random. One arriving unasked means somebody just entered your password correctly."],
-       ["Somebody has your password and the second step just stopped them",1,"Exactly what the second step is for, and also a warning you should act on. Change that password now, and anywhere else you used it."],
+    o:[["A glitch somewhere, and nothing worth acting on",0,"Codes are not sent at random. One arriving unasked means somebody just entered your password correctly."],
+       ["Somebody has your password and was just stopped",1,"Exactly what the second step is for, and also a warning you should act on. Change that password now, and anywhere else you used it."],
        ["The message itself has done something to your phone",0,"A code arriving does nothing to your phone. It is a notification that your password is already in somebody else's hands."],
-       ["Your bank is testing you",0,"Banks do not send surprise codes as a test. Every code is a real attempt at a login."]]},
+       ["Your bank is testing whether the number works",0,"Banks do not send surprise codes as a test. Every code is a real attempt at a login."]]},
 
    {q:"A service your team wants to use asks you to sign in with your work email address and your work password. It is not run by your employer.",
-    o:[["Use the work password, since this is for work",0,"The password belongs to your employer's systems, not to the task. Handing it to an outside service means its security is now your work account's security."],
-       ["Use the work email address with a password that exists nowhere else",1,"The address is fine to give out, the password is not. A password used in one place can only ever lose one account, and a password manager makes a fresh one in seconds."],
-       ["Use the work password and change it afterwards",0,"Changing it afterwards helps only if nothing happened in between, and you will not know. The point is that your employer's password never reaches anybody else's system."],
-       ["Check whether the site looks professional first",0,"How a site looks says nothing about how it stores what you type. The question is not whether to trust it, but whether this is the password to risk."]]},
+    o:[["Use the work password, since the service is for work",0,"The password belongs to your employer's systems, not to the task. Handing it to an outside service means its security is now your work account's security."],
+       ["Use the work address with a password used nowhere else",1,"The address is fine to give out, the password is not. A password used in one place can only ever lose one account, and a password manager makes a fresh one in seconds."],
+       ["Use the work password and change it straight afterwards",0,"Changing it afterwards helps only if nothing happened in between, and you will not know. The point is that your employer's password never reaches anybody else's system."],
+       ["Check whether the site looks professional enough first",0,"How a site looks says nothing about how it stores what you type. The question is not whether to trust it, but whether this is the password to risk."]]},
 
    {q:"You typed your work password into a page you now think was not your employer's. Nothing has obviously happened since.",
     o:[["Wait and see whether anything goes wrong",0,"Nothing visible happens for a while in most of these, which is the whole lesson of this module. Nine days passed in the story before anybody saw anything."],
-       ["Change the password and say nothing, since nothing happened",0,"Changing it is right and it is half the job. Nobody but you knows which account to watch, and watching is the part you cannot do yourself."],
-       ["Change the password and tell IT now",1,"Both halves, in the first ten minutes. This is the checklist item about having their number saved already, and a report now is a different event from the same report on Friday."],
+       ["Change the password and say nothing, nothing happened",0,"Changing it is right and it is half the job. Nobody but you knows which account to watch, and watching is the part you cannot do yourself."],
+       ["Change the password now and tell IT straight away",1,"Both halves, in the first ten minutes. This is the checklist item about having their number saved already, and a report now is a different event from the same report on Friday."],
        ["Tell IT at the end of the week, once you know more",0,"The hours spent deciding whether it counts are the hours that cost the most. You are not expected to know more; working out what happened is their job, not yours."]]}
   ];
 
