@@ -1859,17 +1859,17 @@ main{padding-top:26px}
   <section class="gate step" id="gate" data-mood="rgba(237,239,236,.08)">
     <div class="tag">How a breach unfolds</div>
     <h1>Think of your work password.</h1>
-    <p class="sub">What if somebody else has it? They type it into your work login page and it works on the first try.</p>
+    <p class="sub">What if somebody else has it? They type it into your work login page, correctly, on the first try.</p>
     <p class="ask">What stops them getting into your account?</p>
     <div class="opts" id="g-opts">
-      <button class="opt"><span class="mk"></span>The login is refused because it is not your device</button>
-      <button class="opt"><span class="mk"></span>Somebody in IT checks whether that login is really yours</button>
-      <button class="opt" data-ok="1"><span class="mk"></span>A second step after the password, if it is switched on</button>
+      <button class="opt"><span class="mk"></span>The login is blocked because it is not your device</button>
+      <button class="opt"><span class="mk"></span>IT sees the login and checks it is really you</button>
+      <button class="opt" data-ok="1"><span class="mk"></span>A second step asks for a code from your phone</button>
     </div>
     <div class="pay" id="g-pay">
-      <span class="vt" id="g-vt">The second step</span>
-      <p>Nothing happens. The page was waiting for that exact password, so it opens. No alarm, no email, nothing for IT to see, because from the inside this looks like you arriving for work.</p>
-      <p>The one thing that stops them is a second step: a code or a tap on your phone that does not come with the password.</p>
+      <span class="vt" id="g-vt">That's right, it is the second step</span>
+      <p>Without a second step, they get in. The page was waiting for that exact password, so it opens, and nobody is alerted, because from the inside this looks like you arriving for work.</p>
+      <p>What stops them is a second step: a code or a tap on your phone that does not come with the password.</p>
       <div class="cue"><i>&darr;</i> Keep going</div>
     </div>
   </section>
@@ -1899,8 +1899,7 @@ main{padding-top:26px}
       </div>
       <div class="introsay">
         <div class="who">Edda</div>
-        <p>I am Edda. You go first on every question, then I tell you how it went for somebody who was really there.</p>
-        <p>One company, one month of 2024, and it started with a password.</p>
+        <p>I am Edda. You answer each question first, and then I show you what the same situation led to at a real American company in February 2024.</p>
       </div>
     </div>
   </section>
@@ -1910,24 +1909,24 @@ main{padding-top:26px}
     <div class="beat"><i></i><span class="bk">Your own login</span></div>
     <p class="lede">Think about the last time you logged into work from home.</p>
     <div class="dec" data-k="s1" data-poll="1">
-      <p class="q">What did that page ask you for?</p>
+      <p class="q">What did the login page ask you for?</p>
       <div class="pollnote">No right answer &middot; whichever is true for you</div>
       <div class="opts">
-        <button class="opt"><span class="mk"></span>Just my username and password, and I was in</button>
+        <button class="opt"><span class="mk"></span>Only my username and password, and nothing after that</button>
         <button class="opt"><span class="mk"></span>My password, then a code or a tap on my phone</button>
-        <button class="opt"><span class="mk"></span>My password, then my fingerprint or my face</button>
-        <button class="opt"><span class="mk"></span>I could not tell you without going to look</button>
+        <button class="opt"><span class="mk"></span>My password, then my fingerprint or a face scan</button>
+        <button class="opt"><span class="mk"></span>I am not sure, I would have to check</button>
       </div>
       <div class="pay">
         <span class="vt note">What that means for you</span>
         <p class="mine" id="s1-mine"></p>
         <div class="rec">
-          <div class="rh">The login page, as set out in testimony</div>
+          <div class="rh">The company's login page, as its chief executive described it to the US Senate</div>
           <div class="rr"><span>username</span><span class="v">required</span></div>
           <div class="rr"><span>password</span><span class="v">required</span></div>
           <div class="rr off"><span>second step</span><span class="v">not switched on</span></div>
         </div>
-        <p data-say="That third row is the whole breach. There was nothing for anybody to miss, because the page asked for a password and got the right one."></p>
+        <p data-say="The second step was not switched on for this page. So when the attacker typed a correct password, there was nothing else for him to pass."></p>
       </div>
     </div>
   </section>
@@ -1936,19 +1935,19 @@ main{padding-top:26px}
   <section class="scene step" data-stage="Before you noticed" data-mood="rgba(237,239,236,.045)">
     <div class="beat"><i></i><span class="bk">Before you noticed</span></div>
     <div class="counter" id="daycount"><b>1</b><span>day inside</span></div>
-    <p class="lede">Somebody is signed in to your own accounts right now.</p>
+    <p class="lede">Imagine somebody is signed in to your account right now.</p>
 
     <div class="dec" data-k="s2" data-poll="1">
-      <p class="q">Be honest. How long before you noticed?</p>
+      <p class="q">How long would it take you to notice?</p>
       <div class="pollnote">No right answer &middot; whichever is true for you</div>
       <div class="opts">
-        <button class="opt"><span class="mk"></span>Within a day, probably the same day</button>
-        <button class="opt"><span class="mk"></span>Eventually, from something that looked odd</button>
-        <button class="opt"><span class="mk"></span>Probably never, unless somebody told me</button>
+        <button class="opt"><span class="mk"></span>Within a day, because something would look different</button>
+        <button class="opt"><span class="mk"></span>After a week or two, when something went wrong</button>
+        <button class="opt"><span class="mk"></span>Probably never, unless somebody else told me about it</button>
       </div>
       <div class="pay">
-        <span class="vt note">What is actually the case</span>
-        <p>Almost nobody notices, because somebody signed in with the right password is not doing anything that looks wrong. Those nine days were an ordinary working week for everyone there, while he read files and worked out what the company had.</p>
+        <span class="vt note">What usually happens</span>
+        <p>Most people would not notice at all. Somebody signed in with the right password does nothing that looks wrong: there is no error message and no warning, and your account works as usual. At Change Healthcare nobody noticed for nine days.</p>
       </div>
     </div>
   </section>
@@ -1963,27 +1962,26 @@ main{padding-top:26px}
   <section class="scene step" data-stage="One more call" data-mood="rgba(224,87,79,.15)">
     <div class="beat"><i></i><span class="bk">One more call</span></div>
     <p class="lede">Your phone rings while you are working.</p>
-    <p class="sit">The caller says they are from IT, that your account is being locked out, and that they have just sent a verification code to stop it. The code arrives while they are speaking.</p>
+    <p class="sit">The caller says they are from IT and that your account is about to be locked. They say they have sent a code to your phone to stop it, and the code arrives while they are talking.</p>
     <div class="dec" data-k="s5" data-noconf="1">
       <p class="q">What do you do with the code?</p>
       <div class="opts">
-        <button class="opt"><span class="mk"></span>Read it out, since IT already knew it was coming</button>
-        <button class="opt" data-ok="1"><span class="mk"></span>Say you will ring IT back on the number you already have</button>
-        <button class="opt"><span class="mk"></span>Ask them to confirm your employee number first</button>
+        <button class="opt" data-fb="If you read it out, they are in. They already had your password, and the code on your phone was the second step that was still stopping them. They knew it was coming because their own login attempt is what sent it."><span class="mk"></span>Read it out, because they knew the code was coming</button>
+        <button class="opt" data-ok="1" data-fb="That's right. Nobody in IT needs a code from your phone. The code was sent because the caller had just typed your password into the login page, so reading it out would have let them in."><span class="mk"></span>Hang up and call IT on a number I know</button>
+        <button class="opt" data-fb="An employee number does not prove much, because a caller can find it out in advance, and you cannot check anything else while they are on the line. It is safer to hang up and call IT on a number you already know."><span class="mk"></span>Ask them to confirm my employee number before I answer</button>
       </div>
       <div class="pay">
-        <span class="vt">Ring back on a number you already had</span>
-        <p>The code is the second step. Somebody who already has your password cannot get past it, which is why the call exists: the only way through is for you to read it out. Knowing it was coming proves nothing, because they are the reason it arrived.</p>
-        <p>Asking them to prove who they are does not help either. Whatever they answer, you cannot check it while they are on the line. Nobody who works in IT needs a code from your phone, and hanging up to ring a number you already had costs a minute and ends it.</p>
+        <span class="vt">Hang up and call IT yourself</span>
+        <p class="fb">That's right. Nobody in IT needs a code from your phone. The code was sent because the caller had just typed your password into the login page, so reading it out would have let them in.</p>
       </div>
     </div>
   </section>
 
   <section class="scene step set" data-stage="Your settings" data-mood="rgba(52,183,125,.17)">
     <div class="beat"><i></i><span class="bk">Your settings</span></div>
-    <p class="lede">Before the list, one question.</p>
+    <p class="lede">You probably have dozens of accounts.</p>
     <div class="dec" data-k="s4">
-      <p class="q">Of the accounts you own, which one does the most damage in somebody else's hands?</p>
+      <p class="q">Which one would do the most damage if somebody else got into it?</p>
       <div class="opts">
         <button class="opt"><span class="mk"></span>My work account</button>
         <button class="opt" data-ok="1"><span class="mk"></span>My personal email</button>
@@ -1992,12 +1990,12 @@ main{padding-top:26px}
       </div>
       <div class="pay">
         <span class="vt">Your personal email</span>
-        <p>The bank is the one that feels worst, and it is the one your email can reset. So can the social account, the shopping account and often the work one. Whoever reads your email can ask every other site to send a reset link there, and then read it.</p>
+        <p>It is your personal email. The bank feels like the worst one to lose, but your bank password can be reset through your email. So can your social accounts, your shopping accounts and often your work account. Whoever can read your email can ask each of those sites for a reset link and then open it.</p>
       </div>
     </div>
 
     <div class="cklist">
-    <p class="sit">So the list starts there. Two things, a few minutes each.</p>
+    <p class="sit">So start with your email. There are two things to do, and each takes a few minutes.</p>
 
     <div class="ck">
       <div class="ckh">
@@ -2006,13 +2004,14 @@ main{padding-top:26px}
         <button class="tg" aria-expanded="false" data-d="h1"><span class="cv">&rsaquo;</span> How</button>
       </div>
       <div class="how" id="h1" hidden>
-        <p>This is the setting that was missing in the story, and it is what makes a stolen password not enough on its own.</p>
+        <p>This is the setting that was switched off at Change Healthcare. With it on, a stolen password is not enough to open your account.</p>
         <ol>
-          <li>Open the security settings of the account</li>
-          <li>Look for 2-Step Verification, Two-factor authentication or Multi-factor authentication, which are three names for the same thing</li>
-          <li>Turn it on. A code from an app is safer than one by text message, and a text message is still far better than nothing</li>
+          <li>Open the security settings of your email account</li>
+          <li>Look for 2-Step Verification, Two-factor authentication or Multi-factor authentication, which are three names for the same setting</li>
+          <li>Turn it on. A code from an app is safer than a code by text message, and a text message is still far better than nothing</li>
+          <li>Then do the same for your bank</li>
         </ol>
-        <div class="inf">Start with your main email address. Whoever controls that can reset the password of nearly everything else you own.</div>
+        <div class="inf">Start with your main email address, because it can reset the password of almost everything else you own.</div>
       </div>
     </div>
 
@@ -2026,12 +2025,12 @@ main{padding-top:26px}
         <button class="tg" aria-expanded="false" data-d="h5"><span class="cv">&rsaquo;</span> How</button>
       </div>
       <div class="how" id="h5" hidden>
-        <p>The hours spent being embarrassed are hours the password still works. A report in the first ten minutes is a different event from the same report three days later.</p>
+        <p>If you ever type your password into the wrong page, it keeps working until somebody changes it. The sooner IT knows, the sooner they can lock the account and check what was opened.</p>
         <ol>
-          <li>Find the email address or number your IT or security team uses</li>
-          <li>Save it now, and note how to reach them outside working hours</li>
+          <li>Find the phone number or email address your IT or security team uses</li>
+          <li>Save it in your phone now, and note how to reach them outside working hours</li>
         </ol>
-        <div class="inf">Reporting something that turns out to be nothing costs you two minutes.</div>
+        <div class="inf">If something looks wrong, report it even if you are not sure. A report that turns out to be nothing costs you two minutes.</div>
       </div>
     </div>
 
@@ -2044,17 +2043,16 @@ main{padding-top:26px}
   <!-- recap -->
   <section class="recap step" data-mood="rgba(52,183,125,.14)">
     <div class="yours" id="yours" hidden>
-      <div class="yh">Where this leaves you</div>
+      <div class="yh">Your answers</div>
       <div class="yrow" id="y-work"><span class="yl">A stolen password</span><span class="yv">&mdash;</span></div>
-      <div class="yrow" id="y-dwell"><span class="yl">Before you would notice</span><span class="yv">&mdash;</span></div>
-      <div class="yrow" id="y-plan"><span class="yl">Once you have done the list</span><span class="yv">&mdash;</span></div>
-      <p class="ycap">Built from what you answered, not from how well you answered.</p>
+      <div class="yrow" id="y-dwell"><span class="yl">You would notice</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-plan"><span class="yl">After the two things on the list</span><span class="yv">&mdash;</span></div>
     </div>
-    <p data-say="wink|That is you, out of your own answers."></p>
+    <p data-say="wink|This is your own situation, taken from the answers you gave."></p>
 
     <div class="redo">
       <button type="button" class="again" id="restart">Start again from the top</button>
-      <p class="redot">Every question opens again, and the reading above is built from scratch.</p>
+      <p class="redot">All questions open again and your answers are cleared.</p>
     </div>
   </section>
 </main>
@@ -2120,16 +2118,16 @@ main{padding-top:26px}
       var said;
       if(/code or a tap/i.test(label)){
         EXP.work="held";
-        said="You said your login asks for a code or a tap after the password. So for you, <b>a stolen password is not enough</b>.";
-      } else if(/fingerprint or my face/i.test(label)){
+        said="You said the page asks for a code or a tap after your password. So <b>a stolen password is not enough</b> to open your work account.";
+      } else if(/fingerprint/i.test(label)){
         EXP.work="held";
-        said="You said your login asks for your fingerprint or your face after the password. So for you, <b>a stolen password is not enough</b>.";
-      } else if(/could not tell/i.test(label)){
+        said="You said the page asks for your fingerprint or your face after your password. So <b>a stolen password is not enough</b> to open your work account.";
+      } else if(/not sure/i.test(label)){
         EXP.work="unsure";
-        said="You said you would have to go and look. Until you do, <b>a stolen password may be the whole door</b>.";
+        said="You said you would have to check. Until you do, assume that <b>your password alone may be enough</b> to open your work account.";
       } else {
         EXP.work="open";
-        said="You said your login asked for nothing after the password. So for you, right now, <b>a stolen password opens your work</b>.";
+        said="You said the page asked for nothing after your password. So right now, <b>anyone who has your password can open your work account</b>.";
       }
       var m=document.getElementById("s1-mine");
       if(m){ m.innerHTML=said; m.dataset.state=EXP.work; }
@@ -2189,7 +2187,7 @@ main{padding-top:26px}
     if(poll){
       opts.forEach(function(o){if(!o.classList.contains("sel"))o.classList.add("dim");});
     }else if(!right && vt){
-      vt.classList.add("miss"); vt.textContent="Not that one";
+      vt.classList.add("miss"); vt.textContent="Not quite";
     }
     pay.classList.add("show");
     if(window.__eddaWake) setTimeout(window.__eddaWake,520);
@@ -2267,6 +2265,10 @@ main{padding-top:26px}
             else if(o===opt){o.classList.add("no");o.querySelector(".mk").textContent="✕";}
             else{o.classList.add("dim");}
           });
+          /* where each option has its own answer, the reader gets the one
+             that belongs to what they picked */
+          var fb=dec.querySelector(".pay .fb");
+          if(fb && opt.dataset.fb) fb.textContent=opt.dataset.fb;
         }
         reveal(dec,right,poll);
         var sc=dec.closest(".scene");
@@ -2292,7 +2294,7 @@ main{padding-top:26px}
         else if(o===opt){o.classList.add("no");o.querySelector(".mk").textContent="✕";}
         else{o.classList.add("dim");}
       });
-      if(!right) gVt.textContent="It is the second step";
+      if(!right) gVt.textContent="Not quite, it is the second step";
       gPay.classList.add("show");
       document.body.classList.add("started");
       setTimeout(function(){
@@ -2392,11 +2394,11 @@ main{padding-top:26px}
       r.hidden=false;
     }
     if(EXP.work==="held")
-      row("y-work","held","is not enough on its own, because your work asks for a second thing");
+      row("y-work","held","is not enough, because your login asks for a second step");
     else if(EXP.work==="unsure")
-      row("y-work","unsure","may be the whole door. You said you would have to go and look");
+      row("y-work","unsure","may be enough, because you said you would have to check");
     else if(EXP.work==="open")
-      row("y-work","open","is the whole door, because your work asked for nothing after it");
+      row("y-work","open","opens your work account, because the login asks for nothing else");
     else document.getElementById("y-work").hidden=true;
 
     var d=document.getElementById("y-dwell");
@@ -2406,13 +2408,13 @@ main{padding-top:26px}
     var ticked=Object.keys(EXP.plan).filter(function(k){return EXP.plan[k];});
     var p=document.getElementById("y-plan");
     if(!ticked.length){
-      p.className="yrow"; p.querySelector(".yv").textContent="nothing ticked, so this stays exactly as it is";
+      p.className="yrow"; p.querySelector(".yv").textContent="nothing is ticked yet, so this stays as it is";
     } else if(EXP.plan.c1){
       p.className="yrow held";
-      p.querySelector(".yv").textContent="a stolen password stops being enough for your email and your bank";
+      p.querySelector(".yv").textContent="a stolen password no longer opens your email or your bank";
     } else {
       p.className="yrow";
-      p.querySelector(".yv").textContent="you have the IT number, and the second step is still off";
+      p.querySelector(".yv").textContent="you have the IT contact saved, and the second step is still off";
     }
   };
 
@@ -2488,15 +2490,15 @@ main{padding-top:26px}
   /* ---- how sure were you ---- */
   var CONF_LINE={
     sure:   {ok:'<b>You were sure, and you were right.</b> ',
-             no:'<b>You were sure, and it was wrong, which is the useful kind.</b> An answer you held confidently is the one that actually gets replaced once you see why. '},
-    pretty: {ok:'<b>Fairly sure, and right.</b> ',
-             no:'<b>Fairly sure, and not quite.</b> '},
-    guess:  {ok:'<b>A guess that landed.</b> Worth reading why anyway, because next time it may not. ',
-             no:'<b>A guess, and not this one.</b> Guessing first is not a waste, it is what makes the answer stick. '}
+             no:'<b>You were sure, and it is a different account.</b> The bank is the natural choice, and the next paragraph explains why it is not the answer. '},
+    pretty: {ok:'<b>You were fairly sure, and you were right.</b> ',
+             no:'<b>You were fairly sure, and it is a different account.</b> '},
+    guess:  {ok:'<b>It was a guess, and it was right.</b> Read why, so that next time it is not a guess. ',
+             no:'<b>It was a guess, and it is a different account.</b> '}
   };
   function confBlock(onPick){
     var box=document.createElement("div"); box.className="conf";
-    box.innerHTML='<div class="conf-q">Before the answer, how sure were you?</div><div class="conf-row"></div>';
+    box.innerHTML='<div class="conf-q">How sure are you about that?</div><div class="conf-row"></div>';
     var row=box.querySelector(".conf-row");
     [["sure","Sure"],["pretty","Fairly sure"],["guess","Guessing"]].forEach(function(c){
       var b=document.createElement("button"); b.className="conf-b"; b.type="button"; b.textContent=c[1];
@@ -2552,18 +2554,18 @@ main{padding-top:26px}
      unless there are two voices on it. */
   var TALE={
    2:{w:"The same page, February 2024",
-      c:["What happened to it?"],
-      p:["The page you are picturing belonged to <b>Change Healthcare</b>. It sits between a doctor, a pharmacy and whoever pays, which is the part of being ill you never think about until it stops working.",
-         "Somebody outside had a working employee password, and the page took it. To every system inside he was a colleague getting on with his work, because that is exactly what a correct login looks like."]},
+      c:["What happened next?"],
+      p:["The page you are picturing belonged to <b>Change Healthcare</b>, a US company that passes prescriptions and payment claims between doctors, pharmacies and insurers.",
+         "On 12 February 2024 an attacker typed a real employee's password into that page, and it opened. From then on, every system inside treated him as that employee."]},
    3:{w:"Change Healthcare, February 2024",
-      c:["And nobody noticed?","What did it cost them?"],
-      p:["Hold your answer against theirs. Nobody at Change Healthcare noticed for <b>nine days</b>, while he read files, copied whole databases and worked out where the valuable things were. For everyone else it was an ordinary working week.",
-         "On the ninth day <b>it all locked at once</b>, and a payment was demanded. At pharmacy counters across the United States nobody could check what a patient's insurance covered, and people went home without medicine a doctor had already prescribed them.",
-         "Paying the $22 million was the chief executive's own decision, he told the Senate. <b>The year cost $3.1 billion</b>, by the company's own annual accounts, before penalties and lawsuits. And nobody there was careless: it was a password that worked and a page that asked for nothing else."]},
-   6:{w:"The last thing from me",
-      c:["And that is it?"],
-      p:["Eight ordinary days, then one morning. Nobody in that building did anything stupid, and the two things on your list would have taken them a few minutes.",
-         "That is the whole of it from my side. Go and switch the first one on."]}
+      c:["What happened after nine days?","What did it cost?"],
+      p:["Compare your answer with theirs. For <b>nine days</b>, from 12 to 21 February, the attacker read files and copied whole databases, while the staff had an ordinary working week.",
+         "On 21 February the attackers <b>locked the company's systems</b> and demanded payment. Pharmacies across the United States could not check what a patient's insurance covered, so people went home without medicine their doctor had prescribed.",
+         "The company paid a ransom of $22 million, and its chief executive told the US Senate that the decision was his. <b>The attack cost the company $3.1 billion in 2024.</b> It did not take a careless click that day: the page asked only for a password, and the attacker had one."]},
+   6:{w:"Before you go",
+      c:["What should I do first?"],
+      p:["Change Healthcare had eight ordinary days and then one morning when everything was locked. The second step that would have stopped it takes a few minutes to switch on.",
+         "Start with your personal email. Open its security settings and turn on 2-Step Verification before you close this page."]}
   };
 
 
