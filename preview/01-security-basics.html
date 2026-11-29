@@ -1744,6 +1744,102 @@ main{padding-top:26px}
   .vt{margin-bottom:6px}
   .rr{padding:6px 14px;font-size:11.5px}
 }
+
+/* ---------- 29 Nov: larger type, stronger contrast, wider column ----------
+   This block sits last on purpose. The earlier height-based steps shrank the
+   type until a step fitted one screen, and the result was text too small and
+   too pale to read comfortably. A step may now be taller than the screen. */
+:root{ --tm:rgba(237,239,236,.84); --tn:rgba(237,239,236,.93); }
+.scene.told .lede,.scene.told .sit,.dec.done .q{opacity:.9}
+.dec.done .opt.dim{color:rgba(237,239,236,.66)}
+.dec.done .opt.dim .mk{border-color:rgba(237,239,236,.4)}
+/* a finished step is not an error, so it is not red */
+.seg.on{background:rgba(237,239,236,.62)}
+.seg.safe.on{background:var(--ac)}
+/* the settings question keeps what was picked and what was right */
+.set.told .dec .q,.set.told .dec .opts{display:block}
+.set.told .dec .opts{display:grid}
+.set.told .dec .opt.dim{display:none}
+.vt,.beat,.gate .tag,.rec .rh,.yours .yh,.owlaside .who,.cue{font-size:11.5px}
+.gate .sub,.sit{font-size:17px}
+.gate .ask,.q{font-size:19.5px;color:var(--tw)}
+.opt{font-size:16px}
+.pay p,.mine{font-size:17px;line-height:1.56}
+.ckt{font-size:16px}
+.how{font-size:15.5px}
+.yrow .yl,.yrow .yv{font-size:15.5px}
+.conf-q{font-size:16px}
+.conf-b{font-size:15px}
+.go-on{font-size:16.5px}
+.obody .spk p{font-size:17px}
+.opt.dim{color:#6F7873}
+@media (max-width:719px){
+  .opt.dim{font-size:15px}
+  .gate .opt{font-size:16px}
+}
+@media (min-width:1000px){
+  .gate .sub,.sit{font-size:19px;max-width:54ch}
+  .gate .ask,.q{font-size:22px;max-width:none}
+  .opt{font-size:18px;padding:14px 18px;line-height:1.4}
+  .pay p,.mine{font-size:19px;max-width:60ch}
+  .ckt{font-size:17.5px}
+  .how{font-size:16.5px}
+  .yrow .yl,.yrow .yv{font-size:16.5px}
+  .conf-q{font-size:17px}
+  .conf-b{font-size:16px;padding:9px 15px}
+  .go-on{font-size:17.5px;padding:14px 18px}
+  .spk p,.owlaside .bub p{font-size:18px;line-height:1.56}
+  .spk{width:360px}
+  .rec{max-width:460px}
+  .rec .rr{font-size:15px}
+}
+@media (min-width:1240px){
+  main{max-width:640px;flex-basis:640px}
+  body:not(.night) main{max-width:740px;flex-basis:740px}
+}
+@media (min-width:1000px) and (max-height:760px){
+  .gate .sub,.sit,.pay p,.mine{font-size:17px}
+  .gate .ask,.q{font-size:19.5px}
+  .opt{font-size:16.5px;padding:11px 16px}
+  .spk p,.owlaside .bub p{font-size:16.5px}
+}
+
+/* ---------- the login window: what the answer does ----------
+   Two small windows after the first answer. The same password goes into
+   both. One has nothing after the password and lets the stranger in; the
+   other asks for a code and stops there. The row under the password in the
+   first window names the thing the reader counted on, if it was not there. */
+.lw{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 18px}
+.lwin{background:var(--sf2);border:1px solid var(--ln);border-radius:12px;overflow:hidden;
+  font-family:var(--mono);font-size:13px;color:var(--tn)}
+.lwin .lh{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--ln);
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tm)}
+.lwin .lh i{width:7px;height:7px;border-radius:50%;background:rgba(237,239,236,.25);flex:none}
+.lwin .lr{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid rgba(237,239,236,.08)}
+.lwin .lr span:last-child{text-align:right}
+.lwin .lr .okv{color:#7ED6AA}
+.lwin .lr .nov{color:#F0948D}
+.lwin .lr .wv{color:var(--gd)}
+.lwin .lr.x{display:none}
+.lw[data-pick="device"] .lr.x.dev,.lw[data-pick="it"] .lr.x.it{display:flex}
+.lwin .ls{padding:11px 12px;font-family:var(--body);font-size:15.5px;font-weight:500}
+.lwin.in .ls{color:#F0948D;background:rgba(224,87,79,.12)}
+.lwin.out .ls{color:#7ED6AA;background:rgba(52,183,125,.12)}
+.lw[data-pick="step"] .lwin.out{border-color:var(--ac)}
+.lw[data-pick="device"] .lwin.in,.lw[data-pick="it"] .lwin.in{border-color:rgba(224,87,79,.6)}
+.pay.show .lwin .lr:nth-of-type(2){animation:lwin .4s ease .25s both}
+.pay.show .lwin .lr:nth-of-type(3){animation:lwin .4s ease .7s both}
+.pay.show .lwin .lr.x,.pay.show .lwin .lr.code{animation:lwin .4s ease 1.15s both}
+.pay.show .lwin .ls{animation:lwin .45s ease 1.6s both}
+@keyframes lwin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (max-width:560px){
+  .lw{grid-template-columns:1fr;gap:10px}
+  .lwin{font-size:12.5px}
+}
+@media (min-width:1000px){
+  .lwin{font-size:14px}
+  .lwin .ls{font-size:17px}
+}
 </style>
 </head><body>
 
@@ -1862,12 +1958,29 @@ main{padding-top:26px}
     <p class="sub">What if somebody else has it? They type it into your work login page, correctly, on the first try.</p>
     <p class="ask">What stops them getting into your account?</p>
     <div class="opts" id="g-opts">
-      <button class="opt"><span class="mk"></span>The login is blocked because it is not your device</button>
-      <button class="opt"><span class="mk"></span>IT sees the login and checks it is really you</button>
-      <button class="opt" data-ok="1"><span class="mk"></span>A second step asks for a code from your phone</button>
+      <button class="opt" data-v="device"><span class="mk"></span>The login is blocked because it is not your device</button>
+      <button class="opt" data-v="it"><span class="mk"></span>IT sees the login and checks it is really you</button>
+      <button class="opt" data-ok="1" data-v="step"><span class="mk"></span>A second step asks for a code from your phone</button>
     </div>
     <div class="pay" id="g-pay">
       <span class="vt" id="g-vt">That's right, it is the second step</span>
+      <div class="lw" id="lw" aria-label="The same password typed into two login pages">
+        <div class="lwin in">
+          <div class="lh"><i></i>Login with a password only</div>
+          <div class="lr"><span>username</span><span class="okv">accepted</span></div>
+          <div class="lr"><span>password</span><span class="okv">correct</span></div>
+          <div class="lr x dev"><span>device check</span><span class="nov">not asked</span></div>
+          <div class="lr x it"><span>alert to IT</span><span class="nov">none sent</span></div>
+          <div class="ls">Signed in as you</div>
+        </div>
+        <div class="lwin out">
+          <div class="lh"><i></i>Login with a second step</div>
+          <div class="lr"><span>username</span><span class="okv">accepted</span></div>
+          <div class="lr"><span>password</span><span class="okv">correct</span></div>
+          <div class="lr code"><span>code from your phone</span><span class="wv">waiting</span></div>
+          <div class="ls">Stopped here, no code</div>
+        </div>
+      </div>
       <p>Without a second step, they get in. The page was waiting for that exact password, so it opens, and nobody is alerted, because from the inside this looks like you arriving for work.</p>
       <p>What stops them is a second step: a code or a tap on your phone that does not come with the password.</p>
       <div class="cue"><i>&darr;</i> Keep going</div>
@@ -2294,7 +2407,9 @@ main{padding-top:26px}
         else if(o===opt){o.classList.add("no");o.querySelector(".mk").textContent="✕";}
         else{o.classList.add("dim");}
       });
-      if(!right) gVt.textContent="Not quite, it is the second step";
+      if(!right){ gVt.textContent="Not quite, it is the second step"; gVt.classList.add("miss"); }
+      /* the windows show what the reader's own answer would have done */
+      var lw=document.getElementById("lw"); if(lw) lw.dataset.pick=opt.dataset.v||"";
       gPay.classList.add("show");
       document.body.classList.add("started");
       setTimeout(function(){
@@ -3129,12 +3244,12 @@ main{padding-top:26px}
   steps.forEach(function(el,j){ el.classList.toggle("on", j===0); });
 
   var PROMPTS=[
-   "Who is telling you this",
-   "The night it started",
+   "Meet Edda, your guide",
+   "Your own login",
    "How long before anybody noticed",
    "One more call",
    "What to do on your own accounts",
-   "Where this leaves you"
+   "See your answers"
   ];
 
   function show(i){
