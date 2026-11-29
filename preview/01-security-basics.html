@@ -217,6 +217,13 @@ main{max-width:640px;margin:0 auto;padding:0 22px 40px;
 
 /* decision */
 .q{font-size:15.5px;font-weight:500;color:var(--tw);margin-bottom:14px;max-width:52ch}
+/* Two of the questions are polls: no right answer, and the page gives no
+   verdict on them. That was only discoverable by answering one, so each now
+   says so first. The scored questions need no counterpart label, because the
+   gate is scored and comes first: by the time a poll arrives the reader has
+   already seen what a verdict looks like. */
+.pollnote{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;
+ text-transform:uppercase;color:rgba(52,183,125,.75);margin:-7px 0 13px}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{appearance:none;text-align:left;width:100%;cursor:pointer;font:inherit;font-size:15px;
  background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:14px 16px;
@@ -1647,6 +1654,7 @@ main{padding-top:26px}
     <p class="sit">Think about the last time you logged into work from home.</p>
     <div class="dec" data-k="s1" data-poll="1">
       <p class="q">What did that page ask you for?</p>
+      <div class="pollnote">No right answer &middot; whichever is true for you</div>
       <div class="opts">
         <button class="opt"><span class="mk"></span>My username and password, and then I was in</button>
         <button class="opt"><span class="mk"></span>A password, then a code or a tap on my phone</button>
@@ -1676,6 +1684,7 @@ main{padding-top:26px}
 
     <div class="dec" data-k="s2" data-poll="1">
       <p class="q">Be honest. If somebody were signed in to your own accounts right now, how long before you noticed?</p>
+      <div class="pollnote">No right answer &middot; whichever is true for you</div>
       <div class="opts">
         <button class="opt"><span class="mk"></span>Within a day</button>
         <button class="opt"><span class="mk"></span>Eventually, from something that looked odd</button>
