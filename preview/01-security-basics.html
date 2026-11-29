@@ -3763,7 +3763,7 @@ html.staged .qv.vbrowser{max-width:280px}
   if(window.__tourStart) setTimeout(window.__tourStart, 1100);
 
   /* ---- full screen ----
-     Offered only where the course sits in a frame. It asks the outermost
+     Offered wherever the browser allows it. It asks the outermost
      page of the course for it, so the stage is rescaled and nothing inside
      is laid out again. If the host page does not allow it, the button is
      never shown. */
@@ -3771,9 +3771,8 @@ html.staged .qv.vbrowser{max-width:280px}
     var b=document.getElementById("fsbtn"); if(!b) return;
     var host=document;
     try{ if(window.name==="dlstage" && window.parent && window.parent.document) host=window.parent.document; }catch(e){}
-    var framed=window.name==="dlstage";
-    try{ if(!framed && window.top!==window.self) framed=true; }catch(e){ framed=true; }
-    if(!framed || !host.fullscreenEnabled) return;
+    /* shown wherever the browser allows full screen, in a frame or not */
+    if(!host.fullscreenEnabled) return;
     b.hidden=false;
     function label(){ b.querySelector("span").textContent=host.fullscreenElement?"Exit full screen":"Full screen"; }
     b.addEventListener("click",function(){
