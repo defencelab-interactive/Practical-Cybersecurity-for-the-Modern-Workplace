@@ -280,6 +280,15 @@ body.begun .top{opacity:1;transform:none}
 .yrow.held .yv{color:#7ED6AA}
 .yrow.unsure .yv{color:var(--gd)}
 .ycap{margin-top:11px;font-size:12px;color:var(--tm);opacity:.7}
+/* The chip is a compression of this sentence, so this sentence has to be
+   read first, in the place where the answer was given. The coloured words
+   here and the coloured words up in the chip are the same words, which is
+   the whole of the link between them. */
+.mine{font-size:16.5px;line-height:1.55;color:var(--tn);margin-bottom:12px}
+.mine b{font-weight:500}
+.mine[data-state="open"] b{color:#F0948D}
+.mine[data-state="held"] b{color:#7ED6AA}
+.mine[data-state="unsure"] b{color:var(--gd)}
 .exponote{position:fixed;z-index:80;max-width:252px;pointer-events:none;
  font-family:var(--mono);font-size:10.5px;line-height:1.65;letter-spacing:.03em;
  color:var(--tn);background:rgba(15,26,32,.93);border:1px solid rgba(237,239,236,.16);
@@ -1880,8 +1889,8 @@ main{padding-top:26px}
         <button class="opt"><span class="mk"></span>I could not tell you without going to look</button>
       </div>
       <div class="pay">
-        <span class="vt note">What each of those means</span>
-        <p>Straight in after the password means the password is the whole door, and whose computer it came from makes no difference. A code, a tap or a fingerprint is the second step, which is the one thing a password thief does not have.</p>
+        <span class="vt note">What that means for you</span>
+        <p class="mine" id="s1-mine"></p>
         <div class="rec">
           <div class="rh">The login page, as set out in testimony</div>
           <div class="rr"><span>username</span><span class="v">required</span></div>
@@ -2213,14 +2222,14 @@ main{padding-top:26px}
       box.classList.remove("beat-change"); void box.offsetWidth;
       box.classList.add("beat-change");
     }
-    if(first) setTimeout(firstWord, 900);
+    if(first) setTimeout(firstWord, 700);
   }
   function firstWord(){
     var box=document.getElementById("expo"); if(!box||box.__said) return;
     box.__said=true;
     var n=document.createElement("div");
     n.className="exponote";
-    n.textContent="That is yours, from what you just answered. It follows you to the end.";
+    n.textContent="It follows you to the end.";
     document.body.appendChild(n);
     var r=box.getBoundingClientRect();
     n.style.top=Math.round(r.bottom+10)+"px";
@@ -2236,10 +2245,25 @@ main{padding-top:26px}
     if(k==="s1"){
       /* saying you do not know is not the same as saying the door is open,
          and reporting it as open would be putting words in their mouth */
-      if(/code or a tap|fingerprint or my face/i.test(label)) EXP.work="held";
-      else if(/could not tell/i.test(label)) EXP.work="unsure";
-      else EXP.work="open";
-      paintExposure();
+      var said;
+      if(/code or a tap/i.test(label)){
+        EXP.work="held";
+        said="You said your login asks for a code or a tap after the password. So for you, <b>a stolen password is not enough</b>.";
+      } else if(/fingerprint or my face/i.test(label)){
+        EXP.work="held";
+        said="You said your login asks for your fingerprint or your face after the password. So for you, <b>a stolen password is not enough</b>.";
+      } else if(/could not tell/i.test(label)){
+        EXP.work="unsure";
+        said="You said you would have to go and look. Until you do, <b>a stolen password may be the whole door</b>.";
+      } else {
+        EXP.work="open";
+        said="You said your login asked for nothing after the password. So for you, right now, <b>a stolen password opens your work</b>.";
+      }
+      var m=document.getElementById("s1-mine");
+      if(m){ m.innerHTML=said; m.dataset.state=EXP.work; }
+      /* the chip arrives a moment later, carrying the same words, so it is
+         recognised rather than explained */
+      setTimeout(paintExposure, 1500);
     }
     if(k==="s2"){ EXP.dwell=label; }
   }
