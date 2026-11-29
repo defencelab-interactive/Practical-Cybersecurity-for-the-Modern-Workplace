@@ -965,30 +965,20 @@ html.bigtouch .opt.dim .mk{width:0;height:0;margin:0;border:0;opacity:0}
 .introsay p{font-size:16px;line-height:1.56;color:var(--tm)}
 .introsay p+p{margin-top:11px}
 .introsay b{color:var(--tw);font-weight:500}
-/* What the reader walks out with, standing in a row of three rather than
-   buried as three clauses of one sentence. They arrive one after another, so
-   the eye counts them. */
-.introwin{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;
- margin-top:17px}
-.iw{display:flex;flex-direction:column;gap:4px;opacity:0;transform:translateY(7px);
- transition:opacity .65s ease,transform .65s ease}
-.introwin.up .iw{opacity:1;transform:none}
-.introwin.up .iw:nth-child(2){transition-delay:.15s}
-.introwin.up .iw:nth-child(3){transition-delay:.3s}
-.iw i{display:block;width:7px;height:7px;border-radius:2px;margin-bottom:7px;
- background:var(--ac)}
-.iw b{font-weight:500;font-size:15px;line-height:1.3;color:var(--tw)}
-.iw span{font-size:13px;line-height:1.45;color:rgba(237,239,236,.5)}
-@media (max-width:620px){
-  .introwin{grid-template-columns:1fr;gap:9px;margin-top:14px}
-  .iw{flex-direction:row;flex-wrap:wrap;align-items:center;gap:3px 8px}
-  .iw i{margin-bottom:0;width:6px;height:6px}
-  .iw b{font-size:14.5px}
-  .iw span{font-size:13px}
-}
-@media (prefers-reduced-motion:reduce){ .iw{transition:none} }
-.introwin+.intromap{margin-top:26px;padding-top:22px;
- border-top:1px solid rgba(237,239,236,.08)}
+/* What the reader walks out with, as outcomes they can check themselves
+   against, inside her own frame rather than running on as one sentence.
+   They arrive one after another, so the eye counts them. */
+.outc{list-style:none;margin-top:12px}
+.outc li{position:relative;padding-left:19px;margin-top:9px;
+ font-size:15.5px;line-height:1.5;color:var(--tm);
+ opacity:0;transform:translateY(6px);
+ transition:opacity .6s ease,transform .6s ease}
+.outc li:before{content:"";position:absolute;left:0;top:.52em;
+ width:7px;height:7px;border-radius:2px;background:var(--ac)}
+.introsay.up .outc li{opacity:1;transform:none}
+.introsay.up .outc li:nth-child(2){transition-delay:.3s}
+.introsay.up .outc li:nth-child(3){transition-delay:.6s}
+@media (prefers-reduced-motion:reduce){ .outc li{transition:none} }
 .intromap{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;margin-top:18px;
  text-align:left}
 .intromap .im{padding-left:14px;border-left:2px solid rgba(52,183,125,.35)}
@@ -1563,12 +1553,12 @@ main{padding-top:26px}
     </div>
     <div class="introsay">
       <div class="who">Edda</div>
-      <p>I am Edda. By the end you will know whether a stolen password on its own could open your email, your bank or your work account, and you will have the steps for these three:</p>
-    </div>
-    <div class="introwin">
-      <div class="iw"><i></i><b>The second step</b><span>on your email and your bank</span></div>
-      <div class="iw"><i></i><b>One password, one place</b><span>work goes nowhere but work</span></div>
-      <div class="iw"><i></i><b>A number to ring</b><span>saved before you need it</span></div>
+      <p>I am Edda. By the end you will know:</p>
+      <ul class="outc">
+        <li>whether a stolen password alone could open your email, your bank or your work account</li>
+        <li>which settings change that answer, and how to switch each one on</li>
+        <li>what to do in the first ten minutes after a mistake</li>
+      </ul>
     </div>
     <div class="intromap">
       <div class="im">
