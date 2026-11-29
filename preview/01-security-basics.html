@@ -2850,8 +2850,23 @@ main{padding-top:26px}
          "The company paid a ransom of $22 million, and its chief executive told the US Senate that the decision was his. <b>The attack cost the company $3.1 billion in 2024.</b> It did not take a careless click that day: the page asked only for a password, and the attacker had one."]},
    6:{w:"Before you go",
       c:["What should I do first?"],
-      p:["Change Healthcare had eight ordinary days and then one morning when everything was locked. The second step that would have stopped it takes a few minutes to switch on.",
-         "Start with your personal email. Open its security settings and turn on 2-Step Verification before you close this page."]}
+      /* Her last words are about the reader, not the company: the page is
+         summing up their answers, so she reads them too. The first part
+         follows what they said about their work login and the second what
+         they ticked on the list. */
+      get p(){
+        var e=window.__expo||{work:"unknown",plan:{}}, plan=e.plan||{};
+        var first=
+          e.work==="held" ? "Your work login already asks for a second step, so a stolen password alone does not open it. Your personal email and your bank may not have that protection yet." :
+          e.work==="open" ? "Your work login asks only for a password, and that is not something you can change yourself. Tell your IT team about it, because they can switch on a second step for work accounts." :
+          e.work==="unsure" ? "You were not sure what your work login asks for after the password. The next time you log in from home, look at what comes after it, and ask IT if nothing does." :
+          "A second step is what stops somebody who has your password, so it is worth knowing which of your accounts have one.";
+        var second=
+          plan.c1 ? "You ticked the second step for your email and your bank. Do your email first, before you close this page: open its security settings and turn on 2-Step Verification." :
+          plan.c5 ? "You have saved your IT contact, which is who to tell first after a mistake. Now open the security settings of your personal email and turn on 2-Step Verification, because that email can reset almost everything else you own." :
+          "Start with your personal email, because it can reset the password of almost everything else you own. Open its security settings and turn on 2-Step Verification before you close this page.";
+        return [first,second];
+      }}
   };
 
 
