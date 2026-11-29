@@ -1395,10 +1395,35 @@ body:not(.begun) .shell{display:none}
    is left of the window. */
 .greet.on{display:flex;flex-direction:column;justify-content:center;
  align-items:center;min-height:calc(100svh - 150px);padding:10px 0 30px}
-/* One question on an empty screen sat against the top of it. It sits in
-   the middle of it now, which is where the eye goes first. */
-.gate.on{display:flex;flex-direction:column;justify-content:center;
+/* One question on an empty screen sat against the top of it. Every step
+   sits in the middle of the window now, which is where the eye goes
+   first, and it stops being a block of text huddled under the header with
+   half a screen of nothing beneath it. Once a step has been answered it
+   anchors to the top instead, because a payoff that pushed the question
+   upwards as it appeared would move the thing the reader is reading. */
+.gate.on,.scene.on{display:flex;flex-direction:column;justify-content:center;
  min-height:calc(100svh - 170px)}
+.scene.on.told,.gate.on.done,.scene.on.set{justify-content:flex-start}
+/* A tall window was spending its height on nothing while the parts of the
+   step sat welded to each other. Where there is room, the parts stand
+   apart: the opening line, the setup, the question and the answers each
+   get air, and the cards stop being a stack of touching slabs. The
+   shorter tiers below keep the compact spacing they need. */
+@media (min-width:1000px) and (min-height:800px){
+  .beat{margin-bottom:22px}
+  .lede{margin-bottom:20px}
+  .sit{margin-bottom:16px}
+  .dec{margin-top:52px}
+  .q{margin-bottom:24px}
+  .opts{gap:12px}
+  .opt{padding:17px 20px}
+  .pollnote{margin:-14px 0 20px}
+  .pay{margin-top:8px}
+}
+@media (min-width:1700px){
+  main{max-width:780px}
+  body.first main{max-width:780px}
+}
 body.wide main{max-width:none;flex:1 1 auto;padding:0 clamp(20px,4vw,54px) 20px}
 body.wide .body-wrap{padding-right:0}
 .greet .go-on{width:100%;max-width:420px;margin-top:26px}
@@ -1873,8 +1898,8 @@ main{padding-top:26px}
       </div>
       <div class="introsay">
         <div class="who">Edda</div>
-        <p>I am Edda. You answered that one with nobody helping, which is how the rest of it goes: the question is yours, then I tell you what the same answer meant somewhere real.</p>
-        <p>Somewhere real is one company, one month of 2024, and what it actually cost them.</p>
+        <p>I am Edda. You answered that one on your own, and that is how the rest of it goes: you answer, then I tell you what the same answer did to somebody else.</p>
+        <p>Somebody else is one company, one month of 2024, and what it cost them.</p>
       </div>
     </div>
   </section>
@@ -2527,12 +2552,12 @@ main{padding-top:26px}
   var TALE={
    2:{w:"The same page, February 2024",
       c:["What happened to it?"],
-      p:["The page you are picturing belonged to <b>Change Healthcare</b>, which moves the paperwork between a doctor, a pharmacy and whoever pays. About a third of American patient records go through it.",
-         "Somebody outside had a working employee password, and the page accepted it. To every system inside he was a trusted employee getting on with the job."]},
+      p:["The page you are picturing belonged to <b>Change Healthcare</b>. It sits between a doctor, a pharmacy and whoever pays, which is the part of being ill you never think about until it stops working.",
+         "Somebody outside had a working employee password, and the page took it. To every system inside he was a colleague getting on with his work, because that is exactly what a correct login looks like."]},
    3:{w:"Change Healthcare, February 2024",
       c:["And nobody noticed?","What did it cost them?"],
       p:["Hold your answer against theirs. Nobody at Change Healthcare noticed for <b>nine days</b>, while he read files, copied whole databases and worked out where the valuable things were. For everyone else it was an ordinary working week.",
-         "On the ninth day <b>it all locked at once</b>, and a payment was demanded. Pharmacies across the United States could not check what a patient's insurance covered, and people went home without their prescription.",
+         "On the ninth day <b>it all locked at once</b>, and a payment was demanded. At pharmacy counters across the United States nobody could check what a patient's insurance covered, and people went home without medicine a doctor had already prescribed them.",
          "Paying the $22 million was the chief executive's own decision, he told the Senate. <b>The year cost $3.1 billion</b>, by the company's own annual accounts, before penalties and lawsuits. And nobody there was careless: it was a password that worked and a page that asked for nothing else."]},
    6:{w:"The last thing from me",
       c:["And that is it?"],
