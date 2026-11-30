@@ -24,8 +24,8 @@ def one(s, a, b):
     assert s.count(a) == 1, (a, s.count(a))
     return s.replace(a, b)
 
-s = one(s, '<title>Defence Lab &middot; How a Breach Unfolds</title>',
-        '<title>Defence Lab &middot; One Password on Many Sites</title>')
+s = one(s, '<title>Defence Lab &middot; Two-Step Login: Why a Password Alone Is Not Enough</title>',
+        "<title>Defence Lab &middot; Reused Passwords: How One Leak Opens Your Other Accounts</title>")
 if OUT.startswith('preview/'):
     s = s.replace('href="../preview/icons/edda-', 'href="icons/edda-')
 s = one(s, '<h2 class="rt">How a breach unfolds</h2>', '<h2 class="rt">One password, many sites</h2>')

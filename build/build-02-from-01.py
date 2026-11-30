@@ -16,8 +16,8 @@ def one(s, a, b):
     return s.replace(a, b)
 
 # ---------- head ----------
-s = one(s, '<title>Defence Lab &middot; How a Breach Unfolds</title>',
-        '<title>Defence Lab &middot; Social Engineering: the Phone Call</title>')
+s = one(s, '<title>Defence Lab &middot; Two-Step Login: Why a Password Alone Is Not Enough</title>',
+        "<title>Defence Lab &middot; Phone Scams at Work: When &ldquo;IT&rdquo; Calls You</title>")
 
 # ---------- rail ----------
 s = one(s, '<h2 class="rt">How a breach unfolds</h2>', '<h2 class="rt">The phone call</h2>')

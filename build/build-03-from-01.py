@@ -15,8 +15,8 @@ def one(s, a, b):
     assert s.count(a) == 1, (a, s.count(a))
     return s.replace(a, b)
 
-s = one(s, '<title>Defence Lab &middot; How a Breach Unfolds</title>',
-        '<title>Defence Lab &middot; What a Visitor Can Read on Your Desk</title>')
+s = one(s, '<title>Defence Lab &middot; Two-Step Login: Why a Password Alone Is Not Enough</title>',
+        "<title>Defence Lab &middot; Your Desk and Screen: What Others Can Read and Photograph</title>")
 s = one(s, '<h2 class="rt">How a breach unfolds</h2>', '<h2 class="rt">Your desk</h2>')
 s = cut(s, '<p class="rd">', '</p>',
         '<p class="rd">What somebody near your desk can read or photograph, and two habits that stop it.')
