@@ -17,7 +17,6 @@ def one(s, a, b):
 
 s = one(s, '<title>Defence Lab &middot; How a Breach Unfolds</title>',
         '<title>Defence Lab &middot; What a Visitor Can Read on Your Desk</title>')
-s = s.replace('href="../preview/icons/edda-', 'href="icons/edda-')
 s = one(s, '<h2 class="rt">How a breach unfolds</h2>', '<h2 class="rt">Your desk</h2>')
 s = cut(s, '<p class="rd">', '</p>',
         '<p class="rd">What somebody near your desk can read or photograph, and two habits that stop it.')
@@ -625,5 +624,5 @@ GJS = r'''<script>
 </body></html>'''
 assert s.rstrip().endswith('</body></html>')
 s = s.rstrip()[:-len('</body></html>')] + GJS + '\n'
-open(REPO + 'preview/03-physical-security.html', 'w').write(s)
+open(REPO + 'courses/03-physical-security.html', 'w').write(s)
 print('written', len(s))
