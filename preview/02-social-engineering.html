@@ -2196,6 +2196,9 @@ html.staged .ycall p{font-size:13.5px}
 html.staged .ycall{gap:5px;margin-bottom:8px}
 html.staged .ycall .him,html.staged .ycall .me{padding:7px 11px}
 #gate.done .vprofile{display:none}
+@media(min-width:720px){ #gate h1{white-space:nowrap;max-width:none;font-size:clamp(28px,2.7vw,38px)} }
+@media(min-width:1100px){ #gate:not(.done) .gr{align-self:center;padding-top:0} }
+html.staged #gate:not(.done) .gr{align-self:center;padding-top:0}
 .vpr-cap{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-f);margin:-3px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 html.staged .gate h1{font-size:34px;margin-bottom:10px}
 html.staged .gate .sub{font-size:15.5px;line-height:1.5}
