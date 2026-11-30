@@ -138,13 +138,13 @@ GATE = r'''<!-- ENTRANCE -->
     <div class="gl">
       <div class="tag">Physical security: your desk</div>
       <h1>A colleague posted this photo.</h1>
-      <p class="sub">He started a new job this week and shared a picture of his desk on a professional network. Anybody can open the post. There is no password anywhere in the picture.</p>
-      <p class="ask">Which thing in the photo is already a leak, before anybody does anything with it?</p>
+      <p class="sub">He started a new job this week and shared a picture of his desk on a professional network. Four things in the photo can be read by anybody who opens the post.</p>
+      <p class="ask">Three of them could help a stranger later. One has already made a client's private information public. Which one is it?</p>
     <div class="opts" id="g-opts">
-      <button class="opt" data-v="badge" data-fb="A badge in a photo can be copied well enough to pass a glance at the door, but somebody still has to come to the door. The email on the screen is already a leak: it shows a client's name and what the company is doing for them, and the post made that public."><span class="mk"></span>The staff badge lying on the desk</button>
-      <button class="opt" data-ok="1" data-v="mail" data-fb="The email shows a client's name and what the company is doing for them, and the post made that public. Nothing more has to happen for it to be a leak. The badge, the calendar and the whiteboard are different: each of them helps a stranger with a next step."><span class="mk"></span>The client email open on the screen</button>
-      <button class="opt" data-v="cal" data-fb="Meeting names tell a stranger who is working on what, which helps to write a convincing message, but somebody still has to write it. The email on the screen is already a leak: it shows a client's name and what the company is doing for them, and the post made that public."><span class="mk"></span>The meeting names in the calendar</button>
-      <button class="opt" data-v="board" data-fb="Server names save an attacker time in working out the network, but they still have to get into it. The email on the screen is already a leak: it shows a client's name and what the company is doing for them, and the post made that public."><span class="mk"></span>The server names on the whiteboard</button>
+      <button class="opt" data-v="badge" data-fb="A badge in a photo can be copied well enough to pass a glance at the door, but somebody still has to come to the door. The email on the screen is different: it shows a client's name and the price they pay, and the post has already made that public."><span class="mk"></span>The staff badge lying on the desk</button>
+      <button class="opt" data-ok="1" data-v="mail" data-fb="The email shows a client's name and the price they pay, and the post has already made that public. Nothing more has to happen for it to be a leak. The badge, the calendar and the whiteboard are different: each of them helps a stranger with a next step."><span class="mk"></span>The client email open on the screen</button>
+      <button class="opt" data-v="cal" data-fb="Meeting names tell a stranger who is working on what, which helps to write a convincing message, but somebody still has to write it. The email on the screen is different: it shows a client's name and the price they pay, and the post has already made that public."><span class="mk"></span>The meeting names in the calendar</button>
+      <button class="opt" data-v="board" data-fb="Server names save an attacker time in working out the network, but they still have to get into it. The email on the screen is different: it shows a client's name and the price they pay, and the post has already made that public."><span class="mk"></span>The server names on the whiteboard</button>
     </div>
     </div>
     <div class="gr">
