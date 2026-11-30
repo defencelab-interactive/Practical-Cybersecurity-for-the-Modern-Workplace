@@ -18,7 +18,6 @@ def one(s, a, b):
 # ---------- head ----------
 s = one(s, '<title>Defence Lab &middot; How a Breach Unfolds</title>',
         '<title>Defence Lab &middot; Social Engineering: the Phone Call</title>')
-s = s.replace('href="../preview/icons/edda-', 'href="icons/edda-')
 
 # ---------- rail ----------
 s = one(s, '<h2 class="rt">How a breach unfolds</h2>', '<h2 class="rt">The phone call</h2>')
@@ -458,12 +457,12 @@ TALE = r'''var TALE={
       as old news, and the call itself has not changed. */
    2:{w:"The same call, at Twitter",
       c:["What happened next?"],
-      p:["A call like the one you built reached employees of <b>Twitter</b> while they were working from home. The company VPN had been failing for everybody, and the caller said he was from internal IT and was ringing to fix it.",
+      p:["A call like the one you built reached employees of <b>Twitter</b> while they were working from home. Problems with the company VPN had been common since everybody went home, and the caller said he was from the IT help desk and was ringing to fix one. He had looked up their names and job titles beforehand.",
          "He talked them through a fix and asked them to sign in on a page that looked exactly like the company sign-in. He rang several people, and some of them signed in. That gave him their usernames and passwords."]},
    3:{w:"Twitter, after the calls",
       c:["What did they do with the logins?","What did it take?"],
       p:["Compare your answer with theirs. The employees who signed in did not ring IT back first. The caller sounded like a colleague fixing a problem they really had, and it was quicker to do what he said.",
-         "With those logins the callers reached Twitter's internal support tools. They <b>targeted about 130 accounts and took over 45</b>, among them Barack Obama, Elon Musk, Bill Gates and Apple, and used them to post a bitcoin scam.",
+         "With those logins the callers reached the internal tools that Twitter staff use to manage accounts. They <b>targeted about 130 accounts and took over 45</b>, among them Barack Obama, Elon Musk, Bill Gates and Apple, and used them to post a bitcoin scam that took in about $118,000.",
          "They wrote no malware and broke into no system. A teenager from Florida was charged with organising it. What it took was a phone, details that anybody could look up, and the patience to ring one employee after another until somebody helped."]},
    /* The last page is about the reader. The box shows their call and their
       reply; she says what to do first and does not repeat the box. */
@@ -581,5 +580,5 @@ GJS = r'''<script>
 assert s.rstrip().endswith('</body></html>')
 s = s.rstrip()[:-len('</body></html>')] + GJS + '\n'
 
-open(REPO + 'preview/02-social-engineering.html', 'w').write(s)
+open(REPO + 'courses/02-social-engineering.html', 'w').write(s)
 print('written', len(s))

@@ -22,7 +22,7 @@ Each course follows a consistent structure: story → content with interactive e
 | # | Course | Hook | AI Buddy | Time |
 |---|---|---|---|---|
 | 1 | **Security Basics: Why One Setting Matters** | One missing setting cost a company $2.4B. What are the basics that actually prevent this? | — | ~7 min |
-| 2 | **Social Engineering: the Phone Call, the Door and the USB Stick** | Attackers don't hack systems — they hack people. Pretexting, tailgating, baiting, and how to see it coming. | 🎭 Role-play: AI plays social engineer | ~7 min |
+| 2 | **Social Engineering: the Phone Call** | The reader builds a call from a public profile, then gets that call. What stops it is ringing back on a number you already had. | 🎭 Role-play: AI plays social engineer | ~7 min |
 | 3 | **Physical Security: Desks, Screens, Printers** | A photographer, an unlocked screen, and a $50K fine. Physical security for the modern office. | 📸 Upload desk photo → AI spots risks | ~6 min |
 
 ### 🔑 Authentication
@@ -859,7 +859,7 @@ a scene-2 checklist that assembles the learner's personal action plan.
 | Catalogue # | Item | File | Status |
 |---|---|---|---|
 | Course 1 | Security Basics: Why One Setting Matters | `courses/01-security-basics.html` | Built as *How a Breach Unfolds*, ~6 min |
-| Course 2 | Social Engineering: the Phone Call, the Door and the USB Stick | `courses/02-social-engineering.html` | Built, opens attacker-side. ~7 min base |
+| Course 2 | Social Engineering: the Phone Call | `courses/02-social-engineering.html` | Rebuilt 30 Nov 2026 on the course 1 base, narrowed to the phone call, opens attacker-side. ~5 min |
 | Course 3 | What a Visitor Can Read on Your Desk | `courses/03-physical-security.html` | Built, opens with a self-audit. ~4 min base, ~5 with the two deep-dive blocks expanded |
 | Course 4 | Reused Passwords, and Why MFA Stops Them | `courses/04-passwords-mfa.html` | Built, ~7 min — carries both passwords and MFA; the old Course 5 is folded in |
 | Course 5 | MFA: The Second Step | — | **Dropped.** Course 4 covers passwords and the second step in one pass; splitting them would mean either removing MFA from Course 4 or repeating it. |
