@@ -148,8 +148,8 @@ GATE = r'''<!-- ENTRANCE -->
   <section class="gate step" id="gate" data-mood="rgba(237,239,236,.08)">
     <div class="gl">
       <div class="tag">Social engineering: the phone call</div>
-      <h1>First, try the caller's side.</h1>
-      <p class="sub">Many break-ins at companies start with a phone call to an ordinary employee. Suppose you want to get into Meridian Logistics. Your plan is to ring someone in its finance team, say you are from IT, and get them to sign in on a fake page. Before you ring, you look up the team's manager online.</p>
+      <h1>For one minute, you are the attacker.</h1>
+      <p class="sub">Many attacks on companies start with a phone call to an ordinary employee. Your target is a company called Meridian Logistics. Your plan is to ring someone in its finance team, say you are from IT, and get them to sign in on a fake page. Before you ring, you look up the team's manager online.</p>
       <p class="ask">Pick three details from his profile that would make you sound like a colleague.</p>
     <div class="opts" id="g-opts">
       <button type="button" class="pk" data-d="role"><span class="mk"></span>His job title and employer</button>
