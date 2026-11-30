@@ -118,6 +118,10 @@ html.staged .ycall p{font-size:13.5px}
 html.staged .ycall{gap:5px;margin-bottom:8px}
 html.staged .ycall .him,html.staged .ycall .me{padding:7px 11px}
 #gate.done .vprofile{display:none}
+.vpr-cap{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-f);margin:-3px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+html.staged .gate h1{font-size:34px;margin-bottom:10px}
+html.staged .gate .sub{font-size:15.5px;line-height:1.5}
+html.staged .gate .tag{margin-bottom:12px}
 .qv.vprofile.inline{display:block;max-width:none;margin:0 0 18px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
 #gate.done .vprofile.inline{display:none}
 #gate .cue{display:none}
@@ -144,9 +148,9 @@ GATE = r'''<!-- ENTRANCE -->
   <section class="gate step" id="gate" data-mood="rgba(237,239,236,.08)">
     <div class="gl">
       <div class="tag">Social engineering: the phone call</div>
-      <h1>You are the caller.</h1>
-      <p class="sub">For one minute, you want somebody in this man's finance team to sign in on a page you control. All you have is his public profile, which anybody can open.</p>
-      <p class="ask">Pick the three details you would use on the call.</p>
+      <h1>First, try the caller's side.</h1>
+      <p class="sub">Many break-ins at companies start with a phone call to an ordinary employee. Suppose you want to get into Meridian Logistics. Your plan is to ring someone in its finance team, say you are from IT, and get them to sign in on a fake page. Before you ring, you look up the team's manager online.</p>
+      <p class="ask">Pick three details from his profile that would make you sound like a colleague.</p>
     <div class="opts" id="g-opts">
       <button type="button" class="pk" data-d="role"><span class="mk"></span>His job title and employer</button>
       <button type="button" class="pk" data-d="tool"><span class="mk"></span>The tool his team just got</button>
@@ -162,6 +166,7 @@ GATE = r'''<!-- ENTRANCE -->
     </div>
     <div class="gr">
       <div class="qv vprofile" aria-hidden="true">
+        <div class="vpr-cap">Public profile &middot; anyone can open it</div>
         <div class="vpr-h">
           <div class="vpr-av">KM</div>
           <div>
