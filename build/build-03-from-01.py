@@ -73,6 +73,23 @@ html.staged .gate .tag{margin-bottom:12px}
 .vpo-h b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.2}
 .vpo-h small{display:block;font-size:11.5px;color:var(--ink-f)}
 .vpo-t{font-size:13.5px;color:var(--ink);margin:0 2px 7px}
+.vpo-h>div{flex:1;min-width:0}
+.vpo-h b i{font-style:normal;font-weight:400;color:var(--ink-f)}
+.vpo-h small{line-height:1.3}
+.vpo-more{align-self:flex-start;color:var(--ink-m);font-weight:700;letter-spacing:1px;font-size:14px}
+.qv.vpost{border-radius:9px;padding:10px 0 0}
+.vpost .vpo-h,.vpost .vpo-t{margin-left:12px;margin-right:12px}
+.vpost svg{border-radius:0}
+.vpo-r{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--ink-m);padding:7px 12px 6px}
+.vpo-re{display:flex;align-items:center}
+.vpo-re i{width:14px;height:14px;border-radius:50%;border:1.5px solid #fff;margin-right:-4px;background:#4E7CA8}
+.vpo-re i:nth-child(2){background:#D9A94B}.vpo-re i:nth-child(3){background:#E0574F;margin-right:6px}
+.vpo-a{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:7px 6px 8px}
+.vpo-a span{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink-m)}
+.vpo-a svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vpo-note{display:none;font-size:11.5px;color:var(--tf);margin-top:9px;max-width:400px}
+@media(min-width:1100px){ .gate .vpo-note{display:block} }
+#gate.done .vpo-note{display:none}
 html.staged .vpo-t{margin-bottom:5px}
 
 /* small cards on the question pages */
@@ -130,7 +147,7 @@ GATE = r'''<!-- ENTRANCE -->
     </div>
     <div class="gr">
       <div class="qv vphoto vpost">
-        <div class="vpo-h"><span class="vpo-av">MR</span><div><b>Mateo Rojas</b><small>Account Manager &middot; started a new position</small></div></div>
+        <div class="vpo-h"><span class="vpo-av">MR</span><div><b>Mateo Rojas <i>&middot; 2nd</i></b><small>Account Manager at Nordvik</small><small>2d &middot; Public</small></div><span class="vpo-more">&middot;&middot;&middot;</span></div>
         <p class="vpo-t">New desk, new team. Excited to get going!</p>
         <svg viewBox="0 0 400 236" role="img" aria-label="A drawing of the posted photo: a desk with a monitor showing an email, a second screen with a calendar, a whiteboard on the wall and a staff badge on the desk">
           <defs>
@@ -192,8 +209,15 @@ GATE = r'''<!-- ENTRANCE -->
           <rect class="hs" data-v="cal" x="300" y="76" width="98" height="76" tabindex="0"><title>The calendar</title></rect>
           <rect class="hs" data-v="badge" x="34" y="180" width="92" height="50" tabindex="0"><title>The badge</title></rect>
         </svg>
-        <div class="vph-cap"><b>48&nbsp;reactions &middot; 6&nbsp;comments</b><span>An invented post. The people and companies in it are not real.</span></div>
+        <div class="vpo-r"><span class="vpo-re"><i></i><i></i><i></i>48</span><span>6 comments &middot; 2 reposts</span></div>
+        <div class="vpo-a">
+          <span><svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7c2 0 3 1 3 3l-1 3h5c1.5 0 2.5 1 2 2.5l-1.5 6c-.3 1-1 1.5-2 1.5H7"/></svg>Like</span>
+          <span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span>
+          <span><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3M17 7v6M7 17v-6"/></svg>Repost</span>
+          <span><svg viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 3 7z"/></svg>Send</span>
+        </div>
       </div>
+      <div class="vpo-note">An invented post. The people and companies in it are not real.</div>
     <div class="pay" id="g-pay">
       <span class="vt" id="g-vt">That's right, it is the email</span>
       <p class="fb"></p>
