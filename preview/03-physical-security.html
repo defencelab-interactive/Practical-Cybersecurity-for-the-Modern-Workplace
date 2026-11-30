@@ -2314,41 +2314,90 @@ html.staged .redo{margin-top:14px;padding-top:12px}
     </div>
     <div class="gr">
       <div class="qv vphoto">
-        <svg viewBox="0 0 380 250" role="img" aria-label="A drawing of the published photo: an employee at a desk with a monitor, a wall schedule behind him, a badge on a lanyard and a note stuck to the monitor">
-          <rect width="380" height="250" fill="#DFE4E0"/>
-          <rect y="188" width="380" height="62" fill="#B9A98C"/>
-          <rect y="188" width="380" height="5" fill="#A39376"/>
-          <!-- wall schedule -->
-          <rect x="18" y="20" width="118" height="80" rx="3" fill="#FBFBF8" stroke="#B8BEB9"/>
-          <rect x="18" y="20" width="118" height="15" fill="#5E7C6C"/>
-          <text x="26" y="31" font-size="8.5" fill="#fff" font-family="monospace" letter-spacing="1">DUTY ROSTER</text>
-          <g stroke="#C9CEC9" stroke-width="1"><path d="M18 51h118M18 67h118M18 83h118M57 35v65M96 35v65"/></g>
-          <g fill="#8FA39A"><rect x="24" y="40" width="26" height="6" rx="2"/><rect x="63" y="56" width="26" height="6" rx="2"/><rect x="102" y="40" width="26" height="6" rx="2"/><rect x="24" y="72" width="26" height="6" rx="2"/><rect x="102" y="88" width="26" height="6" rx="2"/><rect x="63" y="88" width="26" height="6" rx="2"/></g>
+        <svg viewBox="0 0 400 270" role="img" aria-label="A drawing of the published photo: an employee in an office beside a desk with two monitors, a duty roster on the wall, a badge on a lanyard and a small note stuck to the monitor">
+          <defs>
+            <linearGradient id="pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9ECE7"/><stop offset="1" stop-color="#D3D9D2"/></linearGradient>
+            <linearGradient id="pd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B592"/><stop offset="1" stop-color="#A48F69"/></linearGradient>
+            <linearGradient id="ps" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFE0EF"/><stop offset="1" stop-color="#9CC9E0"/></linearGradient>
+            <linearGradient id="psh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3F566B"/><stop offset="1" stop-color="#5B748A"/></linearGradient>
+            <radialGradient id="pv" cx="50%" cy="45%" r="75%"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+            <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="400" height="270" fill="url(#pw)"/>
+          <!-- window blinds, top right -->
+          <rect x="292" y="0" width="108" height="58" fill="#F4F6F2"/>
+          <g stroke="#C9D0C9" stroke-width="2"><path d="M292 8h108M292 17h108M292 26h108M292 35h108M292 44h108M292 53h108"/></g>
+          <rect x="288" y="0" width="4" height="60" fill="#B9C0B9"/><rect x="288" y="58" width="112" height="4" fill="#B9C0B9"/>
+          <!-- duty roster -->
+          <rect x="22" y="22" width="112" height="76" rx="2" fill="#B9C0B9"/>
+          <rect x="20" y="20" width="112" height="76" rx="2" fill="#FBFBF8" stroke="#AEB6AF"/>
+          <rect x="20" y="20" width="112" height="14" fill="#5E7C6C"/>
+          <text x="27" y="30.5" font-size="8" fill="#fff" font-family="monospace" letter-spacing="1.2">DUTY ROSTER</text>
+          <g stroke="#D3D8D3" stroke-width="1"><path d="M20 49h112M20 64h112M20 79h112M57 34v62M95 34v62"/></g>
+          <g fill="#8FA39A"><rect x="25" y="39" width="26" height="5" rx="2"/><rect x="100" y="39" width="22" height="5" rx="2"/><rect x="62" y="54" width="27" height="5" rx="2"/><rect x="25" y="69" width="20" height="5" rx="2"/><rect x="100" y="69" width="26" height="5" rx="2"/><rect x="62" y="84" width="22" height="5" rx="2"/></g>
+          <g fill="#D9A94B"><rect x="62" y="39" width="18" height="5" rx="2"/><rect x="25" y="84" width="24" height="5" rx="2"/></g>
+          <!-- wall clock -->
+          <circle cx="166" cy="42" r="17" fill="#FBFBF8" stroke="#5B666B" stroke-width="2.5"/>
+          <path d="M166 42V31M166 42l8 5" stroke="#26323A" stroke-width="2" stroke-linecap="round"/>
+          <!-- desk -->
+          <path d="M0 198h400v72H0z" fill="url(#pd)"/>
+          <rect y="198" width="400" height="4" fill="#DCCBAA"/>
+          <!-- second monitor, cut by the frame -->
+          <rect x="344" y="82" width="70" height="96" rx="5" fill="#1C262C"/>
+          <rect x="350" y="88" width="60" height="80" fill="#1F3B4B"/>
+          <g fill="#7FB3C8"><rect x="355" y="94" width="40" height="4"/><rect x="355" y="104" width="45" height="3" opacity=".7"/><rect x="355" y="112" width="34" height="3" opacity=".7"/><rect x="355" y="120" width="45" height="3" opacity=".7"/><rect x="355" y="128" width="28" height="3" opacity=".7"/><rect x="355" y="136" width="40" height="3" opacity=".7"/></g>
+          <rect x="372" y="178" width="20" height="14" fill="#1C262C"/><rect x="356" y="190" width="50" height="6" rx="3" fill="#1C262C"/>
+          <!-- main monitor -->
+          <ellipse cx="270" cy="200" rx="64" ry="5" fill="#000" opacity=".16"/>
+          <rect x="190" y="66" width="158" height="108" rx="6" fill="#222D34"/>
+          <rect x="197" y="73" width="144" height="88" rx="1.5" fill="url(#ps)"/>
+          <rect x="197" y="73" width="144" height="9" fill="#2F4856"/>
+          <circle cx="203" cy="77.5" r="1.8" fill="#E0574F"/><rect x="210" y="76" width="34" height="3" rx="1.5" fill="#9DB5C0"/>
+          <path d="M208 124c6-9 15-12 22-8s9 12 3 17-20 1-25-9z" fill="#7DB592"/>
+          <path d="M244 110c5-6 14-7 19-2s3 12-4 14-16-4-15-12z" fill="#86BD99"/>
+          <path d="M270 98c8-5 20-3 25 4s0 16-9 18-18-4-20-11 1-9 4-11z" fill="#7DB592"/>
+          <path d="M300 122c10-6 24-2 29 8s-2 21-14 22-20-8-21-17 2-11 6-13z" fill="#86BD99"/>
+          <path d="M216 146c4-3 10-2 12 2s-2 7-7 7-8-6-5-9z" fill="#7DB592"/>
+          <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"><circle cx="314" cy="136" r="9"/><circle cx="314" cy="136" r="17"/></g>
+          <circle cx="314" cy="136" r="2.6" fill="#E0574F"/><circle cx="282" cy="108" r="2" fill="#E0574F"/><circle cx="222" cy="126" r="2" fill="#E0574F"/>
+          <path d="M197 73h70l-40 88h-30z" fill="url(#pl)" opacity=".5"/>
+          <circle cx="269" cy="168" r="1.6" fill="#59D08F"/>
+          <rect x="258" y="174" width="24" height="18" fill="#222D34"/><rect x="236" y="190" width="68" height="7" rx="3.5" fill="#222D34"/>
+          <!-- a label and the note on the bezel -->
+          <rect x="199" y="162.5" width="26" height="9" rx="1" fill="#F4F6F2"/><path d="M202 167h20" stroke="#8A938E" stroke-width="1.4"/>
+          <g transform="rotate(5 334 166)"><rect x="323" y="155" width="23" height="22" fill="#000" opacity=".18" transform="translate(1.5 2)"/>
+          <rect x="323" y="155" width="23" height="22" fill="#F3E48E"/>
+          <path d="M326.5 161h16M326.5 166h12M326.5 171h14" stroke="#5E5010" stroke-width="1.5" stroke-linecap="round"/></g>
+          <!-- on the desk -->
+          <path d="M206 214h112l8 14H198z" fill="#2B373E"/><path d="M206 214h112l1.6 3H204.4z" fill="#46545C"/>
+          <g stroke="#55646D" stroke-width="1"><path d="M203 220h118M201 224h122"/></g>
+          <rect x="334" y="214" width="14" height="20" rx="7" fill="#2B373E"/>
+          <path d="M362 204h22v24a5 5 0 0 1-5 5h-12a5 5 0 0 1-5-5z" fill="#F4F6F2"/><path d="M384 210h5a5 5 0 0 1 0 12h-5" fill="none" stroke="#F4F6F2" stroke-width="3"/>
+          <rect x="150" y="212" width="40" height="24" rx="3" fill="#39464E"/><rect x="153" y="208" width="12" height="30" rx="5" fill="#222D34"/>
+          <g fill="#7C8A92"><rect x="170" y="217" width="4" height="3"/><rect x="176" y="217" width="4" height="3"/><rect x="182" y="217" width="4" height="3"/><rect x="170" y="223" width="4" height="3"/><rect x="176" y="223" width="4" height="3"/><rect x="182" y="223" width="4" height="3"/></g>
           <!-- the employee -->
-          <circle cx="112" cy="128" r="24" fill="#8C7B6A"/>
-          <path d="M60 250c0-58 22-86 52-86s52 28 52 86z" fill="#4E6477"/>
-          <path d="M97 168l15 46 15-46" fill="none" stroke="#D9DEE2" stroke-width="2.4"/>
-          <rect x="100" y="212" width="24" height="30" rx="3" fill="#FCFCFB" stroke="#B4BCB6"/>
-          <rect x="105" y="218" width="14" height="10" rx="1.5" fill="#4E7CA8"/>
-          <rect x="105" y="232" width="14" height="2.6" rx="1.3" fill="#B4BCB6"/>
-          <!-- the monitor -->
-          <rect x="186" y="62" width="172" height="112" rx="6" fill="#26323A"/>
-          <rect x="194" y="70" width="156" height="92" rx="2" fill="#CFE3EE"/>
-          <path d="M206 132c10-22 26-30 40-22s16 26 6 34-36 6-46-12z" fill="#7FB79A"/>
-          <path d="M268 86c14-8 34-4 44 8s2 30-12 34-30-4-36-16 0-22 4-26z" fill="#8CC0A2"/>
-          <path d="M310 136c8-4 20-2 24 6s-2 14-12 14-16-12-12-20z" fill="#7FB79A"/>
-          <circle cx="286" cy="104" r="4" fill="#E0574F"/><circle cx="232" cy="134" r="3" fill="#E0574F"/>
-          <rect x="258" y="174" width="28" height="12" fill="#26323A"/><rect x="236" y="184" width="72" height="6" rx="3" fill="#26323A"/>
-          <!-- the note -->
-          <g transform="rotate(4 338 164)"><rect x="322" y="148" width="34" height="32" fill="#F6E27A" stroke="#DCC34B"/>
-          <path d="M327 157h24M327 164h19M327 171h22" stroke="#6B5A12" stroke-width="2" stroke-linecap="round"/></g>
+          <path d="M22 270c2-64 22-102 70-104 50-2 72 38 76 104z" fill="url(#psh)"/>
+          <path d="M70 170l22 34 24-34c-8-6-38-6-46 0z" fill="#EDF0F2"/>
+          <path d="M92 204l-18-30 8-8 10 14 10-14 8 8z" fill="#EDF0F2" stroke="#C6CDD2" stroke-width="1"/>
+          <path d="M80 152h26v30c-4 8-22 8-26 0z" fill="#B98B6E"/>
+          <ellipse cx="92" cy="128" rx="27" ry="31" fill="#C99A7C"/>
+          <ellipse cx="65" cy="131" rx="4" ry="7" fill="#B98B6E"/><ellipse cx="119" cy="131" rx="4" ry="7" fill="#B98B6E"/>
+          <path d="M65 124c-3-24 10-36 28-36s31 11 27 36c-4-12-10-18-26-18s-24 6-29 18z" fill="#3A2F2A"/>
+          <ellipse cx="82" cy="130" rx="2.4" ry="2.8" fill="#2A211D"/><ellipse cx="103" cy="130" rx="2.4" ry="2.8" fill="#2A211D"/>
+          <path d="M76 122q6-3 11 0M98 122q6-3 11 0" stroke="#3A2F2A" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M83 144q9 6 18 0" stroke="#8E5F48" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M75 176l17 52 17-52" fill="none" stroke="#1F5E86" stroke-width="2.6"/>
+          <rect x="79" y="228" width="26" height="34" rx="3" fill="#FCFCFB" stroke="#AEB6AF"/>
+          <rect x="88" y="225" width="8" height="6" rx="1.5" fill="#8A938E"/>
+          <rect x="84" y="235" width="16" height="13" rx="1.5" fill="#C99A7C"/><rect x="84" y="251" width="16" height="2.6" rx="1.3" fill="#8A938E"/><rect x="84" y="256" width="10" height="2.6" rx="1.3" fill="#B4BCB6"/>
+          <rect width="400" height="270" fill="url(#pv)"/>
           <!-- places to click -->
-          <rect class="hs" data-v="sched" x="12" y="14" width="130" height="92" tabindex="0"><title>The schedule on the wall</title></rect>
-          <rect class="hs" data-v="badge" x="92" y="204" width="40" height="44" tabindex="0"><title>The badge</title></rect>
-          <rect class="hs" data-v="map" x="190" y="66" width="126" height="100" tabindex="0"><title>The map on the screen</title></rect>
-          <rect class="hs" data-v="note" x="316" y="142" width="48" height="46" tabindex="0"><title>The note on the monitor</title></rect>
+          <rect class="hs" data-v="sched" x="14" y="14" width="124" height="88" tabindex="0"><title>The schedule on the wall</title></rect>
+          <rect class="hs" data-v="badge" x="72" y="220" width="40" height="46" tabindex="0"><title>The badge</title></rect>
+          <rect class="hs" data-v="map" x="194" y="70" width="124" height="94" tabindex="0"><title>The map on the screen</title></rect>
+          <rect class="hs" data-v="note" x="317" y="149" width="34" height="34" tabindex="0"><title>The note on the monitor</title></rect>
         </svg>
-        <div class="vph-cap"><b>Photo: news agency</b><span>Drawn after the published photo. Only the note is taken from it.</span></div>
+        <div class="vph-cap"><b>Photo:&nbsp;news&nbsp;agency</b><span>Drawn after the published photo. Only the note is taken from it.</span></div>
       </div>
     <div class="pay" id="g-pay">
       <span class="vt" id="g-vt">That's right, it is the note</span>
