@@ -861,7 +861,7 @@ a scene-2 checklist that assembles the learner's personal action plan.
 | Course 1 | Two-Step Login: Why a Password Alone Is Not Enough | `courses/01-security-basics.html` | Built as *How a Breach Unfolds*, ~6 min |
 | Course 2 | Phone Scams at Work: When “IT” Calls You | `courses/02-social-engineering.html` | Rebuilt 30 Nov 2026 on the course 1 base, narrowed to the phone call, opens attacker-side. ~5 min |
 | Course 3 | Your Desk and Screen: What Others Can Read and Photograph | `courses/03-physical-security.html` | Rebuilt 30 Nov 2026 on the course 1 base, narrowed to what can be read or photographed at a desk. ~5 min |
-| Course 4 | Reused Passwords, and Why MFA Stops Them | `courses/04-passwords-mfa.html` | Built, ~7 min — carries both passwords and MFA; the old Course 5 is folded in |
+| Course 4 | Reused Passwords: How One Leak Opens Your Other Accounts | `courses/04-passwords-mfa.html` | Rebuilt 30 Nov 2026 as one board of accounts played three times; MFA moved to course 1. No narrator. ~5 min |
 | Course 5 | MFA: The Second Step | — | **Dropped.** Course 4 covers passwords and the second step in one pass; splitting them would mean either removing MFA from Course 4 or repeating it. |
 | Course 6 | Why Phishing Works, and What Stops It | `courses/06-the-447-email.html` | Built, cold-open email pick. ~7 min base, ~8 with deep dives. Re-pointed 13 Nov around the evidence — see the naming and evidence notes above |
 | Byte 1b | Security Tools Worth Knowing About | `bytes/01b-security-toolkit.html` | Built |
