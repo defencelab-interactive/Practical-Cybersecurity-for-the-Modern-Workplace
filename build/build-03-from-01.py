@@ -160,15 +160,25 @@ GATE = r'''<!-- ENTRANCE -->
           <ellipse cx="270" cy="200" rx="64" ry="5" fill="#000" opacity=".16"/>
           <rect x="190" y="66" width="158" height="108" rx="6" fill="#222D34"/>
           <rect x="197" y="73" width="144" height="88" rx="1.5" fill="url(#ps)"/>
-          <rect x="197" y="73" width="144" height="9" fill="#2F4856"/>
-          <circle cx="203" cy="77.5" r="1.8" fill="#E0574F"/><rect x="210" y="76" width="34" height="3" rx="1.5" fill="#9DB5C0"/>
-          <path d="M208 124c6-9 15-12 22-8s9 12 3 17-20 1-25-9z" fill="#7DB592"/>
-          <path d="M244 110c5-6 14-7 19-2s3 12-4 14-16-4-15-12z" fill="#86BD99"/>
-          <path d="M270 98c8-5 20-3 25 4s0 16-9 18-18-4-20-11 1-9 4-11z" fill="#7DB592"/>
-          <path d="M300 122c10-6 24-2 29 8s-2 21-14 22-20-8-21-17 2-11 6-13z" fill="#86BD99"/>
-          <path d="M216 146c4-3 10-2 12 2s-2 7-7 7-8-6-5-9z" fill="#7DB592"/>
-          <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"><circle cx="314" cy="136" r="9"/><circle cx="314" cy="136" r="17"/></g>
-          <circle cx="314" cy="136" r="2.6" fill="#E0574F"/><circle cx="282" cy="108" r="2" fill="#E0574F"/><circle cx="222" cy="126" r="2" fill="#E0574F"/>
+          <g stroke="#fff" stroke-opacity=".35" stroke-width=".7"><path d="M197 105h144M197 131h144M233 85v76M269 85v76M305 85v76"/></g>
+          <rect x="197" y="73" width="144" height="12" fill="#2F4856"/>
+          <text x="202" y="81.6" font-size="7" font-weight="700" fill="#E6EEF2" font-family="sans-serif" letter-spacing=".6">REGIONAL MAP</text>
+          <rect x="300" y="76" width="36" height="6" rx="3" fill="#48677A"/>
+          <g stroke="#4F8F6C" stroke-width="1" stroke-linejoin="round">
+          <path d="M208 126c6-9 15-12 22-8s9 12 3 17-20 1-25-9z" fill="#8CC79F"/>
+          <path d="M244 112c5-6 14-7 19-2s3 12-4 14-16-4-15-12z" fill="#8CC79F"/>
+          <path d="M270 100c8-5 20-3 25 4s0 16-9 18-18-4-20-11 1-9 4-11z" fill="#8CC79F"/>
+          <path d="M300 124c10-6 24-2 29 8s-2 21-14 22-20-8-21-17 2-11 6-13z" fill="#8CC79F"/>
+          <path d="M216 148c4-3 10-2 12 2s-2 7-7 7-8-6-5-9z" fill="#8CC79F"/></g>
+          <g fill="#E0574F" stroke="#fff" stroke-width=".8">
+          <path d="M314 139c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z"/>
+          <path d="M282 112c-3-4-4.5-6-4.5-8.500a4.500 4.500 0 0 1 9 0c0 2.500-1.500 4.500-4.500 8.500z"/>
+          <path d="M222 130c-3-4-4.500-6-4.500-8.500a4.500 4.500 0 0 1 9 0c0 2.500-1.500 4.500-4.500 8.500z"/></g>
+          <circle cx="314" cy="128" r="2" fill="#fff"/><circle cx="282" cy="103.500" r="1.500" fill="#fff"/><circle cx="222" cy="121.500" r="1.500" fill="#fff"/>
+          <rect x="200" y="88" width="30" height="20" rx="2" fill="#fff" fill-opacity=".85"/>
+          <circle cx="205" cy="93.500" r="2" fill="#E0574F"/><rect x="210" y="92" width="16" height="3" rx="1.500" fill="#7C8A92"/>
+          <rect x="203" y="99" width="5" height="4" fill="#8CC79F"/><rect x="210" y="99.500" width="13" height="3" rx="1.500" fill="#7C8A92"/>
+          <path d="M306 156h28" stroke="#2F4856" stroke-width="1.600"/><path d="M306 153.500v5M334 153.500v5" stroke="#2F4856" stroke-width="1.200"/>
           <path d="M197 73h70l-40 88h-30z" fill="url(#pl)" opacity=".5"/>
           <circle cx="269" cy="168" r="1.6" fill="#59D08F"/>
           <rect x="258" y="174" width="24" height="18" fill="#222D34"/><rect x="236" y="190" width="68" height="7" rx="3.5" fill="#222D34"/>
