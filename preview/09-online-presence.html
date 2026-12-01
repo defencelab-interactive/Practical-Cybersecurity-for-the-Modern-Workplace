@@ -2446,7 +2446,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
               <li class="clue"><span>Experience</span><b>Norbridge Digital &middot; 12 years</b></li>
               <li><span>Posts and activity</span><b>14 posts about hiring</b></li>
             </ul>
-            <p class="prof-cap">It looks ordinary, and a fake profile would too: 500+ connections and a row of posts take a few weeks to collect. The marked detail proves little by itself. Who is writing shows in what she asks you to do.</p>
+            <p class="prof-cap">This profile looks normal, and a fake one looks the same: 500+ connections and posts can be collected in a few weeks. The two marked lines do not match: 12 years in the job, on an account that is 7 weeks old.</p>
           </div>
         </div>
       </div>
@@ -4046,21 +4046,21 @@ html.staged .redo{margin-top:14px;padding-top:12px}
            "I’ve already had a video call with their hiring manager, it went well. 40% more than I get now.",
            'Now she’s sent a skills task, a small app to install, 20 minutes. I’m at the office and was going to run it now, on this laptop. Looks fine to you?'],function(){
         think(["Laura Mitchell. The same one who wrote to me.","And I said no. Now he may get that salary."]);
-        var RUN="The job does not exist, and the file is the reason she wrote to both of you. She never had to ask for his office laptop: it was the one on his desk. Run there, the file copies saved passwords and the sessions in which he is already signed in to his company’s systems.";
-        var HOME="Keeping it off the office laptop protected Daniel’s employer. It did not protect Daniel: the file copies saved passwords from whichever computer runs it, and at home that means his email and his bank. The job does not exist. The sign was the file itself: a real employer tests you on a call or on its own site, and does not send a program to run.";
-        function goWork(pre){ her("Thanks! Doing it now 👍",function(){ finish("work",pre+RUN+CLUES,false); }); }
-        function goHome(){ her("Fair enough, I’ll do it tonight at home.",function(){ finish("home",HOME+CLUES,false); }); }
-        ask([["Sounds great, congrats! Go for it.", function(){ goWork("You said no for yourself and yes for Daniel. "); }],
+        var RUN="The job does not exist. On his office laptop the file copies his saved passwords and the work accounts he is signed in to.";
+        var HOME="The job does not exist. At home the file cannot reach Daniel\u2019s employer, but it copies the saved passwords on his own computer, including his email and his bank.";
+        function goWork(pre){ her("Thanks! Doing it now 👍",function(){ finish("work",pre+RUN,false); }); }
+        function goHome(){ her("Fair enough, I’ll do it tonight at home.",function(){ finish("home",HOME,false); }); }
+        ask([["Sounds great, congrats! Go for it.", function(){ goWork("You told Daniel to go ahead. "); }],
              ["Funny, she wrote to me too. I said no. How was the call?", function(){
                 rec.asked=true;
                 her(["Ha, really? Small world.",
                      "The call was short, 20 minutes. Nice guy. Mostly asked what I work on here and what I have access to. Didn’t say much about the role itself, to be honest."],function(){
                   think(["More about his access than about the job.","Or it was just a quick first call."]);
-                  ask([["Sounds OK then. Good luck with the task!", function(){ goWork("You noticed two things: she had written to you as well, and the call was more about what Daniel has access to than about the job. Then you wished him luck. "); }],
+                  ask([["Sounds OK then. Good luck with the task!", function(){ goWork("She had written to you too, and on the call they asked what Daniel has access to. You still wished him luck. "); }],
                        ["Hm. Maybe do the task at home, just to be safe?", goHome],
                        ["Hm, that’s a bit odd. I’d ask her to do the task on a call first.", function(){
                           her("Feels a bit paranoid, but OK. I’ll ask her before I run anything.",function(){
-                            finish("stop","You did not tell Daniel what to do. You told him she had written to you too, asked what the call was like, and suggested one question for her. That was enough to stop the file. The same recruiter with the same offer for two people in one field is how these campaigns run: at the real company you are about to hear of, several people received it, and one of them said yes."+CLUES,true);
+                            finish("stop","You told Daniel that she had written to you too, asked about the call, and suggested one question for her. He did not run the file.",true);
                           });
                        }]]);
                 });
@@ -4072,13 +4072,13 @@ html.staged .redo{margin-top:14px;padding-top:12px}
                   think(["No need to tell him she wrote to me too.","A quick look. If it is easy, I write to Laura again."]);
                   function act(label,line,then){ return [label,then,"Thanks! 🙂",line]; }
                   ask([act("Say thanks, and open the file right now","You open the file on the laptop in front of you",function(){
-                          finish("work","You said no to Laura, and then ran her file anyway, on the laptop in front of you, because it came from a friend and a good salary was going to somebody else. The job does not exist. Run on your work laptop, the file copies saved passwords and the sessions in which you are already signed in to your company’s systems. Daniel is about to run his copy too."+CLUES,false);
+                          finish("work","You said no to Laura and then ran her file anyway, because a friend sent it. The job does not exist. On your work laptop the file copies your saved passwords and the work accounts you are signed in to.",false);
                        }),
                        act("Say thanks, and open it tonight at home","That evening you open the file on your own computer",function(){
-                          finish("home","A file does not become safer because a friend forwarded it: it is still Laura’s file. At home it stays away from your employer, and it still copies saved passwords from the computer that runs it, which there means your email and your bank. The job does not exist, for you or for Daniel."+CLUES,false);
+                          finish("home","The file came from a friend, but it is still Laura\u2019s file. On your own computer it copies your saved passwords, including your email and your bank.",false);
                        }),
                        act("Say thanks, and write to Laura before opening it","You leave the file closed and open the chat with Laura",function(){
-                          finish("stop","You wanted back in, and that is a normal thing to want: the offer was good, and now a friend might get it. What you did not do is run her file to get there. A file forwarded by a friend is still her file, and asking her first costs you nothing."+CLUES,true);
+                          finish("stop","You wanted the job back, and you did not run her file to get it. You are asking her first, and that costs you nothing.",true);
                        })],"What you do next");
                 });
              }]]);
@@ -4101,18 +4101,18 @@ html.staged .redo{margin-top:14px;padding-top:12px}
         var moved = rec.s2==="moved" ? " Moving to a private messenger also took the conversation away from the network, where a fake profile can be reported and removed." : "";
         ask([["OK, I’ll do it right now, between meetings.", function(){
                 her("Perfect, thank you! Message me when it’s done 🙂",function(){
-                  finish("work","The job does not exist, and the file is the reason she wrote. She never had to ask for your work laptop: the task came in working hours, and that was the laptop in front of you. Opened there, the file copies saved passwords and the sessions in which you are already signed in to the company’s systems. The protection on a company laptop stops many such files and not all of them, because this kind is prepared for one company at a time."+moved+CLUES,false);
+                  finish("work","The job does not exist. She wanted you to run the file: on your work laptop it copies your saved passwords and the work accounts you are signed in to.",false);
                 });
              }],
              ["Thanks, I’ll do it tonight at home, on my own computer.", function(){
                 her("Sure, tonight is fine. Message me when it\u2019s done!",function(){
-                  finish("home","Keeping it off your work laptop protected your employer, and that instinct was right. It did not protect you: the file copies saved passwords from whichever computer runs it, and at home that means your email and your bank. The job does not exist."+moved+CLUES,false);
+                  finish("home","The job does not exist. At home the file cannot reach your employer, but it copies the saved passwords on your own computer, including your email and your bank.",false);
                 });
              }],
              ["Before I run a file, I’d like to check a few things first.", function(){
                 her("I understand, but the client is deciding tomorrow and I’d hate for you to miss out.",function(){
                   add("sys","She does not write again");
-                  finish("stop","You refused the one step she needed. A real employer can wait a day and does not mind being checked; the pressure appeared only when you said no. Until that message you had given her an interview and your interest, and neither of those opens anything at your company."+moved+CLUES, true);
+                  finish("stop","You did not run the file, so she got nothing from you. She named a deadline only after you said you wanted to check first.", true);
                 });
              }]]);
       });
@@ -4135,7 +4135,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       Q:[{b:"Ask for an email from her company address", q:"Could you send the details from your Norbridge email address?", a:"Our mail is being moved to a new system this week. Let’s keep it here for now 🙂"},
          {b:"Ask to do the task without installing anything", q:"Could I do the task in a shared document or on a call, without installing anything?", a:"Sorry, the client uses its own test app and it has to be installed. That’s their process, I can’t change it."},
          {b:"Say you will call her office to confirm", q:"I’ll call your office on the number from your website, to confirm the role.", a:"I work remotely, so there’s no office line. And the client is deciding tomorrow."}],
-      fb:"Laura said no three times, each time with a polite reason, and a real recruiter said yes three times. None of the three requests proves that a recruiter is real, and a careful fake can pass the first with an address that looks almost right. Together they take away what she needs: a private channel, a deadline, and a program on your computer. The second one she cannot get around, because the file is her whole plan." };
+      fb:"Laura refused all three requests, each time politely. A real recruiter agrees to all three. The second one matters most: she cannot give you the task without the file, because the file is the reason she wrote." };
     var DAN={ who:"Daniel", name:"Daniel Reed", ini:"DR", cls:"dr", team:true,
       bk:"The same chat, one step back", lede:"Back to the chat with Daniel, before he runs the file.",
       q:"This time, suggest what he could ask her first. Send each of the three suggestions under the chat. Laura’s answer comes back through Daniel, and what a real recruiter says to the same request appears on the right.",
@@ -4143,7 +4143,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       Q:[{b:"Suggest he asks for an email from her company address", s:"An email from her company address", q:"Before you run it, maybe ask her to send the details from her company email address?", a:"Asked. She says their mail is being moved to a new system this week, and to keep it in the chat."},
          {b:"Suggest he asks to do the task without installing anything", s:"The task without installing anything", q:"Could you ask if you can do the task on a call or in a shared doc, without installing anything?", a:"She says the client uses its own test app and it has to be installed. That’s their process, apparently."},
          {b:"Suggest he says he will call her office", s:"A call to her office to confirm", q:"I’d tell her you’ll call their office on the number from the website, just to confirm the role.", a:"She says she works remotely, so there’s no office line. And that the client decides tomorrow."}],
-      fb:"Laura said no to Daniel three times, each time with a polite reason, and a real recruiter said yes three times. None of the three requests proves that a recruiter is real, and a careful fake can pass the first with an address that looks almost right. Together they take away what she needs: a private channel, a deadline, and a program on his computer. The second one she cannot get around, because the file is her whole plan." };
+      fb:"Laura refused all three requests that Daniel sent, each time politely. A real recruiter agrees to all three. The second one matters most: she cannot give him the task without the file, because the file is the reason she wrote." };
     var BACK={ who:"Laura", name:"Laura Mitchell", ini:"LM", cls:"her", Q:LAURA.Q, fb:LAURA.fb,
       bk:"Before you open the file", lede:"You write to Laura again, before you open the file Daniel sent.",
       q:"Send her each of the three requests under the chat. Her answer appears in the chat, and what a real recruiter says to the same request appears on the right.",
