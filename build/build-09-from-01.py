@@ -94,14 +94,14 @@ CSS = r'''
 .chat.team .chat-h{background:#243B4A;border-bottom-color:#243B4A}
 .chat.team .chat-h b{color:#fff} .chat.team .chat-h span{color:#B9C8D2}
 .tag2{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#B9C8D2;margin-left:auto;flex:none}
-.note{position:absolute;left:14px;right:14px;top:74px;z-index:3;background:#243B4A;color:#fff;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.45);padding:11px 14px;
+.ntf{position:absolute;left:14px;right:14px;top:74px;z-index:3;background:#243B4A;color:#fff;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.45);padding:11px 14px;
  display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center;animation:c9drop .4s cubic-bezier(.2,.8,.3,1) both}
 @keyframes c9drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-.note small{display:block;font-size:11px;color:#B9C8D2}
-.note b{display:block;font-size:14px;font-weight:700}
-.note span{display:block;font-size:13px;color:#E3EAEE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.note>div{min-width:0}
-.note button{appearance:none;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;background:#fff;color:#243B4A;border:0;border-radius:18px;padding:8px 16px}
+.ntf small{display:block;font-size:11px;color:#B9C8D2}
+.ntf b{display:block;font-size:14px;font-weight:700}
+.ntf span{display:block;font-size:13px;color:#E3EAEE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntf>div{min-width:0}
+.ntf button{appearance:none;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;background:#fff;color:#243B4A;border:0;border-radius:18px;padding:8px 16px}
 .chat.dimmed .msgs{opacity:.35}
 .msg .plink{appearance:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;display:inline-block;margin-top:6px;background:#EAF2FB;color:#1A4FA0;border:1px solid #9DB6DA;border-radius:9px;padding:5px 10px}
 #gate.done .msg .plink{pointer-events:none}
@@ -231,7 +231,7 @@ GATE = r'''<!-- ENTRANCE -->
               <li><span>Connections</span><b>500+</b></li>
               <li><span>Mutual connections</span><b>2</b></li>
               <li class="clue"><span>Experience</span><b>Norbridge Digital &middot; 12 years</b></li>
-              <li class="clue"><span>Posts and activity</span><b>Nothing posted yet</b></li>
+              <li><span>Posts and activity</span><b>14 posts about hiring</b></li>
             </ul>
           </div>
         </div>
@@ -482,9 +482,8 @@ GJS = r'''<script>
     });
     document.getElementById("profx").addEventListener("click",function(){ showProf(false); });
     function clues(){
-      return (looked ? " You opened her profile during the chat, so you had seen the signs that are marked there now: "
-                     : " You never opened her profile, and it was one click away in the header of the chat. It is open now, with the signs marked: ")
-        +"she joined the network seven weeks ago while claiming twelve years in the job, and in all that time she has not posted anything. Her 500+ connections prove nothing, because people accept requests from strangers every day. And a message from a recruiter you do not know is ordinary. A file that has to be opened on your work computer is not.";
+      return (looked ? " You opened her profile during the chat. " : " Her profile is open now. ")
+        +"It looks ordinary, and a fake one would too: 500+ connections and a row of posts take a few weeks to collect. The one detail worth a second look is marked, twelve years in the job on an account that is seven weeks old, and even that proves little. A profile cannot tell you who is writing. What she asks for can: to leave the network, and to open a file on your work computer.";
     }
     function s1(){
       intro(); add("sys","Today");
@@ -507,7 +506,7 @@ GJS = r'''<script>
       var chat=document.getElementById("chat");
       setTimeout(function(){
         chat.classList.add("dimmed");
-        var n=document.createElement("div"); n.className="note";
+        var n=document.createElement("div"); n.className="ntf";
         n.innerHTML='<div class="ava col">DR</div><div><small>Three days later · Team chat, at work</small><b>Daniel Reed</b><span>Hey, quick question. A recruiter called Laura Mitchell…</span></div><button type="button">Open</button>';
         chat.appendChild(n);
         n.querySelector("button").addEventListener("click",function(){ n.remove(); chat.classList.remove("dimmed"); open(); });
