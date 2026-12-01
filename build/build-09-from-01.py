@@ -151,7 +151,22 @@ CSS = r'''
 #gate.done .facts li.clue{border-color:#D9A94B;background:#FBF3DF}
 #gate.done .facts li.clue b::after{content:" \2190";color:#B5862A}
 
-/* step 3: three searches */
+/* step 3: the same chat, with three requests */
+.realc{background:rgba(237,239,236,.06);border:1px solid var(--ln);border-radius:14px;padding:13px 16px;display:flex;flex-direction:column;gap:9px}
+.realc-h{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#6FD6A4}
+#realc{display:grid;gap:8px}
+.rrq{display:block;font-family:var(--body);border:1px dashed var(--ln);border-radius:10px;padding:8px 11px;font-size:13.5px;line-height:1.38;color:var(--tf)}
+.rrq.on{border:1px solid rgba(52,183,125,.5);background:rgba(52,183,125,.1);color:var(--tw);animation:c9in .35s ease both}
+.rrq small{display:block;font-size:11.5px;color:var(--tm);margin-bottom:2px}
+.dec[data-k="chk"] .chat{height:330px}
+.dec[data-k="chk"].done .reps,.dec.done #snote{display:none}
+html.staged .dec[data-k="chk"] .chat{height:286px}
+html.staged .dec[data-k="chk"].done .chat{height:178px}
+html.staged .dec[data-k="chk"].done .rrq{padding:5px 10px;font-size:12.5px}
+html.staged .dec[data-k="chk"].done .rrq small{display:none}
+html.staged .dec[data-k="chk"] .q{font-size:15.5px;margin-bottom:10px}
+html.staged .rrq{font-size:13px;padding:7px 10px}
+/* (old search styles below are unused) */
 .srch{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 12px 26px rgba(0,0,0,.34);padding:14px 18px 16px}
 .sbar{display:flex;gap:10px;align-items:center;border:1.5px solid #C9D3D8;border-radius:24px;padding:8px 16px;font-size:15px;color:#5C6A72;margin-bottom:11px;min-height:22px}
 .sbar svg{width:16px;height:16px;flex:none;fill:none;stroke:#5C6A72;stroke-width:2;stroke-linecap:round}
@@ -302,18 +317,26 @@ STEPS = r'''<!-- 1 -->
     </div>
   </section>
 
-  <!-- 3. Three requests a fake recruiter cannot meet, sent by the reader. -->
+  <!-- 3. Back in the chat with Laura, at the moment the file arrives. The
+       reader sends three requests; her answers land in the chat, and a real
+       recruiter's answers to the same requests are shown beside it. -->
   <section class="scene step two brd" data-stage="Ask her" data-mood="rgba(237,239,236,.05)">
     <div class="dec" data-k="chk" data-noconf="1">
-        <div class="beat"><i></i><span class="bk">Before you run anything she sends</span></div>
-        <p class="lede">A profile cannot show who is writing. How she answers three requests shows more.</p>
-        <p class="q">Send each one to Laura and compare her answer with what a real recruiter says. Press a request to send it.</p>
-        <div class="srch">
-          <div class="qs" id="qs"></div>
-          <div class="hits" id="hits"></div>
+        <div class="beat"><i></i><span class="bk">The same chat, one step back</span></div>
+        <p class="lede">Back to the chat with Laura, at the moment she sends the file.</p>
+        <p class="q">This time, ask before you run it. Send her each of the three requests under the chat. Her answer appears in the chat, and what a real recruiter says to the same request appears on the right.</p>
+        <div class="talk">
+          <div class="chat" id="chat2">
+            <div class="chat-h"><div class="ava">LM</div><div><b>Laura Mitchell</b></div><span class="wic" aria-hidden="true"><i>&middot;&middot;&middot;</i><i>&#8690;</i><i>&#10005;</i></span></div>
+            <div class="msgs" id="msgs2"></div>
+            <div class="reps" id="reps2"></div>
+          </div>
+          <div class="realc">
+            <div class="realc-h">A real recruiter, asked the same thing</div>
+            <div id="realc"></div>
+          </div>
         </div>
         <div class="vnote" id="snote">An invented example. Both sets of answers are written for this course.</div>
-        <button type="button" class="sdone" id="sdone" hidden><span>I have sent all three</span><i>&rarr;</i></button>
         <div class="opts hid"><button type="button" class="opt" id="c-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button></div>
         <div class="pay">
           <span class="vt" id="c-vt">What the three requests do</span>
@@ -411,7 +434,7 @@ s = cut(s, 'var TALE={', 'var introSlot=', TALE)
 PROMPTS = r'''var PROMPTS=[
    "Meet Edda, your guide",
    "Why did she write to you?",
-   "Ask her for three things",
+   "Go back and ask her three things",
    "See your summary"
   ];
   '''
@@ -585,40 +608,63 @@ GJS = r'''<script>
     s1();
   })();
 
-  /* ---------- three requests ---------- */
+  /* ---------- the same chat, three requests ---------- */
   (function(){
-    var qs=document.getElementById("qs"); if(!qs) return;
-    var dec=qs.closest(".dec"), hits=document.getElementById("hits"), done=document.getElementById("sdone");
+    var box=document.getElementById("msgs2"); if(!box) return;
+    var dec=box.closest(".dec"), reps=document.getElementById("reps2"), real=document.getElementById("realc");
     var Q=[
-     {b:"Ask for an email from her company address", q:"“Could you send the details from your Norbridge email address?”",
-      real:"Of course. Sending it now from my work address.", fake:"Our mail is being moved to a new system this week. Let’s keep it here for now."},
-     {b:"Ask to do the task without running a file", q:"“Could I do the task in a shared document or on a call, without running a file?”",
-      real:"Sure. I’ll send a link to an online editor, or we do it live.", fake:"Unfortunately the task only works as a program. It checks your setup."},
-     {b:"Say you will call her office to confirm", q:"“I’ll call your office on the number from your website, to confirm the role.”",
-      real:"Please do. Ask for me by name.", fake:"I work remotely, so there is no office line. And the client is deciding tomorrow."}
+     {b:"Ask for an email from her company address", q:"Could you send the details from your Norbridge email address?",
+      real:"Of course. Sending it now from my work address.", fake:"Our mail is being moved to a new system this week. Let’s keep it here for now 🙂"},
+     {b:"Ask to do the task without installing anything", q:"Could I do the task in a shared document or on a call, without installing anything?",
+      real:"Sure. I’ll send a link to an online editor, or we can do it live.", fake:"Sorry, the client uses its own test app and it has to be installed. That’s their process, I can’t change it."},
+     {b:"Say you will call her office to confirm", q:"I’ll call your office on the number from your website, to confirm the role.",
+      real:"Please do. Ask for me by name.", fake:"I work remotely, so there’s no office line. And the client is deciding tomorrow."}
     ];
-    var seen=[];
-    qs.innerHTML=Q.map(function(q,i){ return '<button type="button" data-i="'+i+'">'+q.b+'</button>'; }).join("");
-    function paint(){
-      hits.innerHTML=Q.map(function(q,i){
-        return seen.indexOf(i)<0 ? '<div class="hit empty">Request '+(i+1)+' not sent yet</div>'
-          : '<div class="hit"><div class="you">'+q.q+'</div><div class="ans real"><i>A real recruiter</i>'+q.real+'</div><div class="ans fake"><i>Laura</i>'+q.fake+'</div></div>';
-      }).join("");
-      done.hidden=seen.length<Q.length;
+    var sent=[], last=null, mins=28, busy=false;
+    function add(cls,html){
+      var d=document.createElement("div");
+      if(cls==="sys"){ d.className="msg sys"; d.textContent=html; last=null; }
+      else{
+        var me=cls==="me"; mins+=1;
+        d.className="msg "+(me?"me":"her")+(last===cls?" cont":"");
+        d.innerHTML='<div class="av">'+(me?"You":"LM")+'</div><div class="hd">'+(me?"You":"Laura Mitchell")+'<time>10:'+mins+'</time></div><div class="tx">'+html+'</div>';
+        last=cls;
+      }
+      box.appendChild(d); box.scrollTop=box.scrollHeight;
     }
-    qs.addEventListener("click",function(e){
-      var b=e.target.closest("button"); if(!b || dec.classList.contains("done")) return;
-      var i=+b.dataset.i; if(seen.indexOf(i)<0) seen.push(i);
-      qs.querySelectorAll("button").forEach(function(x){ x.classList.toggle("cur",x===b); });
-      b.classList.add("vis"); paint();
-    });
-    paint();
-    done.addEventListener("click",function(){
-      if(dec.classList.contains("done")) return;
-      var hid=document.getElementById("c-ok");
-      hid.dataset.fb="None of the three proves that a recruiter is real, and a careful fake can pass the first with an address that looks almost right. Together they take away what she needs: a private channel, a deadline, and a program running on your computer. The second one she cannot get around, because the file is her whole plan.";
-      hid.click();
-    });
+    function paintReal(){
+      real.innerHTML=Q.map(function(q,i){
+        return sent.indexOf(i)<0 ? '<div class="rrq">'+q.b+': not asked yet</div>' : '<div class="rrq on"><small>'+q.b+'</small>“'+q.real+'”</div>';
+      }).join("");
+    }
+    function paintReps(){
+      reps.innerHTML='<div class="reps-h">'+(sent.length?"Your next request":"Your request")+'</div>';
+      Q.forEach(function(q,i){
+        if(sent.indexOf(i)>=0) return;
+        var b=document.createElement("button"); b.type="button"; b.className="rep"; b.textContent=q.b;
+        b.addEventListener("click",function(){
+          if(busy || dec.classList.contains("done")) return;
+          busy=true; sent.push(i); reps.classList.add("off"); add("me",q.q);
+          var t=document.createElement("div"); t.className="typing"; t.textContent="Laura is typing…"; box.appendChild(t); box.scrollTop=box.scrollHeight;
+          setTimeout(function(){
+            t.remove(); add("her",q.fake); paintReal(); busy=false;
+            if(sent.length<Q.length){ reps.classList.remove("off"); paintReps(); setTimeout(function(){ box.scrollTop=box.scrollHeight; },60); }
+            else setTimeout(function(){
+              var hid=document.getElementById("c-ok");
+              hid.dataset.fb="Laura said no three times, each time with a polite reason, and a real recruiter said yes three times. None of the three requests proves that a recruiter is real, and a careful fake can pass the first with an address that looks almost right. Together they take away what she needs: a private channel, a deadline, and a program on your computer. The second one she cannot get around, because the file is her whole plan.";
+              hid.click();
+              [80,600].forEach(function(ms){ setTimeout(function(){ box.scrollTop=box.scrollHeight; },ms); });
+            },900);
+          },1100);
+        });
+        reps.appendChild(b);
+      });
+    }
+    add("sys","Two days later · after a 30-minute video call");
+    add("her","Great news, the team really liked you!");
+    add("her",'One last step before the offer: a short skills task. I’m attaching it.<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>');
+    add("her","It should take about 20 minutes. The client would love to have it by tomorrow, so the sooner the better 🙂");
+    paintReal(); paintReps();
   })();
 })();
 </script>
