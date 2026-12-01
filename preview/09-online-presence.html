@@ -4046,8 +4046,8 @@ html.staged .redo{margin-top:14px;padding-top:12px}
            "I’ve already had a video call with their hiring manager, it went well. 40% more than I get now.",
            'Now she’s sent a skills task, a small app to install, 20 minutes. I’m at the office and was going to run it now, on this laptop. Looks fine to you?'],function(){
         think(["Laura Mitchell. The same one who wrote to me.","And I said no. Now he may get that salary."]);
-        var RUN="The job does not exist. On his office laptop the file copies his saved passwords and the work accounts he is signed in to.";
-        var HOME="The job does not exist. At home the file cannot reach Daniel\u2019s employer, but it copies the saved passwords on his own computer, including his email and his bank.";
+        var RUN="There is no job. Laura invented the role so that Daniel would run this file. On his office laptop it copies his saved passwords and the work accounts he is signed in to.";
+        var HOME="There is no job. Laura invented the role so that Daniel would run this file. At home it cannot reach Daniel\u2019s employer, but it copies the saved passwords on his own computer, including his email and his bank.";
         function goWork(pre){ her("Thanks! Doing it now 👍",function(){ finish("work",pre+RUN,false); }); }
         function goHome(){ her("Fair enough, I’ll do it tonight at home.",function(){ finish("home",HOME,false); }); }
         ask([["Sounds great, congrats! Go for it.", function(){ goWork("You told Daniel to go ahead. "); }],
@@ -4072,7 +4072,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
                   think(["No need to tell him she wrote to me too.","A quick look. If it is easy, I write to Laura again."]);
                   function act(label,line,then){ return [label,then,"Thanks! 🙂",line]; }
                   ask([act("Say thanks, and open the file right now","You open the file on the laptop in front of you",function(){
-                          finish("work","You said no to Laura and then ran her file anyway, because a friend sent it. The job does not exist. On your work laptop the file copies your saved passwords and the work accounts you are signed in to.",false);
+                          finish("work","You said no to Laura and then ran her file anyway, because a friend sent it. There is no job: Laura invented the role so that somebody would run this file. On your work laptop it copies your saved passwords and the work accounts you are signed in to.",false);
                        }),
                        act("Say thanks, and open it tonight at home","That evening you open the file on your own computer",function(){
                           finish("home","The file came from a friend, but it is still Laura\u2019s file. On your own computer it copies your saved passwords, including your email and your bank.",false);
@@ -4101,12 +4101,12 @@ html.staged .redo{margin-top:14px;padding-top:12px}
         var moved = rec.s2==="moved" ? " Moving to a private messenger also took the conversation away from the network, where a fake profile can be reported and removed." : "";
         ask([["OK, I’ll do it right now, between meetings.", function(){
                 her("Perfect, thank you! Message me when it’s done 🙂",function(){
-                  finish("work","The job does not exist. She wanted you to run the file: on your work laptop it copies your saved passwords and the work accounts you are signed in to.",false);
+                  finish("work","There is no job. Laura invented the role so that you would run this file. On your work laptop it copies your saved passwords and the work accounts you are signed in to.",false);
                 });
              }],
              ["Thanks, I’ll do it tonight at home, on my own computer.", function(){
                 her("Sure, tonight is fine. Message me when it\u2019s done!",function(){
-                  finish("home","The job does not exist. At home the file cannot reach your employer, but it copies the saved passwords on your own computer, including your email and your bank.",false);
+                  finish("home","There is no job. Laura invented the role so that you would run this file. At home it cannot reach your employer, but it copies the saved passwords on your own computer, including your email and your bank.",false);
                 });
              }],
              ["Before I run a file, I’d like to check a few things first.", function(){
