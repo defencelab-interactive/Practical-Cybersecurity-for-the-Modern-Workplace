@@ -221,6 +221,8 @@ html.staged .scr,html.staged .desk{min-height:258px}
 html.staged #gate.done .scr,html.staged #gate.done .desk{min-height:204px}
 html.staged .win.app-w{font-size:13.5px}
 html.staged .mrow,html.staged .frow{padding-top:7px;padding-bottom:7px}
+html.staged #gate.done .mrow,html.staged #gate.done .frow{padding-top:4px;padding-bottom:4px}
+html.staged #gate.done .wall{padding-top:6px;padding-bottom:5px}
 html.staged .win{font-size:13px;padding:10px 12px}
 html.staged #gate.done .sub{display:none}
 
