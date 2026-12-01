@@ -52,10 +52,10 @@ CSS = r'''
 .found{display:grid;gap:16px}
 .found>*{min-width:0}
 .found .lap{align-self:start}
-.dock{min-width:0} .app{width:100%;min-width:0;box-sizing:border-box}
+
 .win{min-width:0;overflow-wrap:anywhere}
 .knowbtn{margin-top:12px}
-@media(max-width:560px){ .desk{grid-template-columns:1fr !important} .dock{grid-template-columns:repeat(3,1fr);gap:5px} .app{font-size:12px;padding:7px 6px;gap:4px} .app svg{display:none} }
+@media(max-width:560px){ .dock{padding:4px 6px;justify-content:space-around;gap:0} .dock::after,.dock::before{display:none} .app{padding:5px 6px;gap:4px;font-size:11.5px} }
 @media(min-width:900px){ .found{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:stretch} }
 .lap{background:#1B2329;border-radius:14px 14px 6px 6px;padding:10px 10px 0;box-shadow:0 16px 32px rgba(0,0,0,.4);position:relative}
 .lap::after{content:"";display:block;height:12px;margin:0 -22px;background:linear-gradient(#3A444B,#232B31);border-radius:0 0 12px 12px}
@@ -64,20 +64,30 @@ CSS = r'''
 .lid{appearance:none;cursor:pointer;font:inherit;font-size:16px;font-weight:600;color:#E9EEF0;background:rgba(52,183,125,.18);
  border:1px solid rgba(52,183,125,.6);border-radius:11px;padding:13px 22px}
 .lid:hover{background:rgba(52,183,125,.3)}
-.desk{display:grid;grid-template-columns:132px 1fr;min-height:236px}
-.dock{background:#D7DEE1;padding:10px 8px;display:grid;gap:7px;align-content:start}
-.app{appearance:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;text-align:left;background:#fff;color:var(--ink);
- border:1.5px solid #C8D0D4;border-radius:8px;padding:8px 9px;display:flex;gap:7px;align-items:center}
+.desk{display:flex;flex-direction:column;min-height:236px;background:linear-gradient(135deg,#27557F,#3A8796 60%,#6DB3A2)}
+.wall{flex:1;display:flex;padding:8px 10px 7px;min-height:0;min-width:0}
+.dock{display:flex;justify-content:center;align-items:center;gap:4px;background:rgba(236,241,243,.94);padding:4px 64px 4px 10px;position:relative;min-width:0}
+.dock::before{content:"";width:16px;height:16px;margin-right:6px;flex:none;background:
+ linear-gradient(#2F6FB0,#2F6FB0) 0 0/7px 7px no-repeat,linear-gradient(#2F6FB0,#2F6FB0) 9px 0/7px 7px no-repeat,
+ linear-gradient(#2F6FB0,#2F6FB0) 0 9px/7px 7px no-repeat,linear-gradient(#2F6FB0,#2F6FB0) 9px 9px/7px 7px no-repeat}
+.dock::after{content:"08:52";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#44525A}
+.app{appearance:none;cursor:pointer;font:inherit;font-size:12px;font-weight:600;background:transparent;color:var(--ink);border:0;border-radius:6px;
+ padding:5px 10px;display:flex;gap:6px;align-items:center;position:relative;white-space:nowrap}
 .app svg{width:16px;height:16px;flex:none;fill:none;stroke:#3A4A42;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.app:hover{border-color:#2F6FB0}
-.app.cur{border-color:#2F6FB0;background:#EAF2FB}
-.app.vis::after{content:"\2713";margin-left:auto;color:#1F6A41;font-size:12px}
-.win{padding:12px 14px;font-size:13.5px;line-height:1.45}
+.app:hover{background:rgba(255,255,255,.7)}
+.app.cur{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.app.vis::before{content:"";position:absolute;left:50%;bottom:0;width:14px;height:2.5px;margin-left:-7px;border-radius:2px;background:#9AA7AE}
+.app.cur::before{background:#2F6FB0}
+.app.vis::after{content:"\2713";color:#1F6A41;font-size:11px}
+.wc{margin-left:auto;display:flex;gap:11px;font-size:11px;color:#6A777E;flex:none;padding-left:8px;align-items:center}
+.wbar .sp+.wc{margin-left:0}
+.win{flex:1;min-width:0;display:flex;flex-direction:column;padding:12px 14px;font-size:13.5px;line-height:1.45}
+.win.app-w{border-radius:7px;box-shadow:0 6px 18px rgba(0,0,0,.4);overflow:hidden}
 .win h4{font-size:14.5px;font-weight:600;margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid #D7DEE1}
 .win ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .win li{background:#fff;border:1px solid #D7DEE1;border-radius:7px;padding:6px 9px}
 .win li b{font-weight:600}
-.win .hello{color:var(--ink-m);font-size:14px;margin:auto 0}
+.win .hello{color:#fff;font-size:14.5px;margin:auto;text-align:center;max-width:340px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .win mark{background:#F9EFD6;color:inherit;border-radius:3px;padding:0 3px;box-shadow:0 0 0 1px #D9A94B}
 .seen{background:rgba(237,239,236,.06);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column}
 .seen-h{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);margin-bottom:9px}
@@ -113,9 +123,9 @@ CSS = r'''
 .frow u{text-decoration:none;width:16px;height:18px;border-radius:2px;font-size:8px;font-weight:700;color:#fff;display:grid;place-items:center}
 .frow b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .frow span{font-size:11.5px;color:#7A878E;white-space:nowrap}
-.tabs{display:flex;gap:2px;background:#DDE3E6;padding:5px 6px 0}
-.tabs span{font-size:11.5px;padding:4px 10px;border-radius:6px 6px 0 0;color:#44525A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
-.tabs span.cur{background:#fff;color:var(--ink);font-weight:600}
+.tabs{display:flex;align-items:center;gap:2px;padding-right:10px !important;background:#DDE3E6;padding:5px 6px 0}
+.tabs>span:not(.wc){font-size:11.5px;padding:4px 10px;border-radius:6px 6px 0 0;color:#44525A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.tabs>span.cur{background:#fff;color:var(--ink);font-weight:600}
 .addr{display:flex;gap:6px;align-items:center;margin:5px 8px;padding:3px 10px;border-radius:20px;background:#F1F4F5;font-size:11.5px;color:#44525A;white-space:nowrap;overflow:hidden}
 .hrh{display:flex;gap:12px;align-items:center;background:#1F4E79;color:#fff;padding:5px 10px;font-size:11.5px;white-space:nowrap;overflow:hidden}
 .hrh b{font-weight:700;font-size:12.5px} .hrh span{opacity:.75} .hrh span.cur{opacity:1;border-bottom:2px solid #fff}
@@ -201,10 +211,10 @@ html.staged .win.app-w{font-size:12px;padding:0}
 html.staged .gate h1{font-size:32px;margin-bottom:8px}
 html.staged .gate .tag{margin-bottom:8px}
 html.staged #gate .sub{font-size:16.5px;line-height:1.42;margin-bottom:12px}
-html.staged .scr,html.staged .desk{min-height:214px}
+html.staged .scr,html.staged .desk{min-height:226px}
 html.staged .win{font-size:13px;padding:10px 12px}
 html.staged #gate.done .sub{display:none}
-html.staged #gate.done .scr,html.staged #gate.done .desk{min-height:190px}
+
 html.staged #gate.done .seen li{font-size:13.5px}
 html.staged .seen li{font-size:14px}
 html.staged .scene.brd.told .lede,html.staged .scene.brd .lede{font-size:25px;line-height:1.22;margin-bottom:8px}
@@ -378,20 +388,20 @@ GJS = r'''<script>
         gate=document.getElementById("gate"); if(!scr) return;
     var APPS={
       docs:{name:"Documents", need:"The owner’s name", got:"Ana Ribeiro", also:"From the folder path. In the folder: payroll for 214 people and her passport scan.",
-        html:'<div class="wbar"><b>Documents</b><span class="sp">This PC &rsaquo; Users &rsaquo; <mark>Ana Ribeiro</mark> &rsaquo; Documents</span></div>'+
+        html:'<div class="wbar"><b>Documents</b><span class="sp">This PC &rsaquo; Users &rsaquo; <mark>Ana Ribeiro</mark> &rsaquo; Documents</span><span class="wc"><span>&#8212;</span><span>&#9744;</span><span>&#10005;</span></span></div>'+
           '<div class="frow hd"><span></span><span>Name</span><span>Date modified</span><span>Size</span></div>'+
           '<div class="frow"><u style="background:#1E7B45">X</u><b>Payroll-November.xlsx</b><span>Today 08:40</span><span>1.2 MB</span></div>'+
           '<div class="frow"><u style="background:#1E7B45">X</u><b>Customers-full-list.xlsx</b><span>Yesterday</span><span>2.8 MB</span></div>'+
           '<div class="frow"><u style="background:#C0392B">PDF</u><b>Passport-scan.pdf</b><span>12 October</span><span>640 KB</span></div>'+
           '<div class="frow"><u style="background:#2B5797">W</u><b>Morrow-Lind-contract-draft.docx</b><span>3 November</span><span>88 KB</span></div>'},
       mail:{name:"Mail", need:"The company", got:"Kestrel Freight", also:"From her work inbox. Next to it: a contract price and a bank alert.",
-        html:'<div class="wbar"><b>Inbox</b><span>2 unread</span><span class="sp">a.ribeiro@<mark>kestrelfreight</mark>.example</span></div>'+
+        html:'<div class="wbar"><b>Inbox</b><span>2 unread</span><span class="sp">a.ribeiro@<mark>kestrelfreight</mark>.example</span><span class="wc"><span>&#8212;</span><span>&#9744;</span><span>&#10005;</span></span></div>'+
           '<div class="mrow un"><i style="background:#2F6FB0">P</i><b>Payroll Team</b><span><em>November run approved</em> &middot; 214 employees, file attached</span><time>09:12</time></div>'+
           '<div class="mrow un"><i style="background:#8A5A9E">M</i><b>Morrow &amp; Lind</b><span><em>Re: Contract renewal</em> &middot; our final price for next year is</span><time>08:47</time></div>'+
           '<div class="mrow"><i style="background:#2E8B6B">L</i><b>Linden Bank</b><span><em>Security alert</em> &middot; a new device signed in to your account</span><time>Mon</time></div>'+
           '<div class="mrow"><i style="background:#B9772B">I</i><b>IT Help Desk</b><span><em>Your password expires in 5 days</em> &middot; change it before Friday</span><time>Mon</time></div>'},
       web:{name:"Browser", need:"A phone number", got:"07700 900142", also:"From her HR profile, already signed in. Next to it: payslips and a saved bank password.",
-        html:'<div class="tabs"><span class="cur">My profile &middot; Kestrel People</span><span>Linden Bank &middot; Sign in</span></div>'+
+        html:'<div class="tabs"><span class="cur">My profile &middot; Kestrel People</span><span>Linden Bank &middot; Sign in</span><span class="wc"><span>&#8212;</span><span>&#9744;</span><span>&#10005;</span></span></div>'+
           '<div class="addr">&#128274; people.kestrelfreight.example/me</div>'+
           '<div class="hrh"><b>Kestrel People</b><span>Home</span><span class="cur">My profile</span><span>Payslips</span><span>Time off</span></div>'+
           '<div class="hrb"><div class="av">AR</div><dl><dt>Department</dt><dd>Finance &middot; Payroll</dd><dt>Mobile</dt><dd><mark>07700 900142</mark></dd><dt>Salary paid to</dt><dd>Linden Bank &middot;&middot;&middot;&middot; 4417</dd><dt>Latest payslip</dt><dd>November &middot; View PDF</dd></dl></div>'+
@@ -415,9 +425,8 @@ GJS = r'''<script>
     }
     document.getElementById("lid").addEventListener("click",function(){
       opened=true; scr.classList.remove("shut");
-      scr.innerHTML='<div class="desk"><div class="dock">'+["mail","docs","web"].map(function(k){
-        return '<button type="button" class="app" data-a="'+k+'">'+ic(k)+APPS[k].name+'</button>'; }).join("")+
-        '</div><div class="win" style="display:flex;flex-direction:column"><p class="hello">The desktop is open. Nothing asked you for a password. Open each of the three to find what you need.</p></div></div>';
+      scr.innerHTML='<div class="desk"><div class="wall"><div class="win"><p class="hello">The desktop is open. Nothing asked you for a password. Open the three programs in the taskbar below.</p></div></div><div class="dock">'+["docs","mail","web"].map(function(k){
+        return '<button type="button" class="app" data-a="'+k+'">'+ic(k)+APPS[k].name+'</button>'; }).join("")+'</div></div>';
       scr.querySelectorAll(".app").forEach(function(a){ a.addEventListener("click",function(){ show(a.dataset.a); }); });
       paintSeen();
     });
