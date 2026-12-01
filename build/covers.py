@@ -165,9 +165,9 @@ CSS = r'''
  display:flex;gap:12px;align-items:center;flex-wrap:wrap;animation:cvRise .8s .1s both}
 .cv-k b{font-weight:500;color:#EDEFEC} .cv-k b span{color:var(--cva)}
 .cv-k i{width:26px;height:1px;background:rgba(237,239,236,.4)}
-.cv-topic{font-family:var(--mono,ui-monospace,monospace);font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--cva);margin-bottom:12px;animation:cvRise .8s .25s both}
-.cv-h{font-family:var(--disp,Georgia,serif);font-weight:600;font-size:clamp(36px,4.5vw,66px);line-height:1.04;letter-spacing:-.01em;margin:0 0 22px;max-width:none;text-wrap:balance}
-.cv-h span{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);animation:cvWord .8s cubic-bezier(.2,.8,.2,1) both}
+.cv-h{font-family:var(--disp,Georgia,serif);font-weight:600;font-size:clamp(32px,3.7vw,54px);line-height:1.08;letter-spacing:-.01em;margin:0 0 22px;max-width:none;text-wrap:balance}
+.cv-h .cv-tp{display:block;color:var(--cva)}
+.cv-h [data-w] span{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);animation:cvWord .8s cubic-bezier(.2,.8,.2,1) both}
 .cv-t{font-size:clamp(17px,1.5vw,22px);line-height:1.45;color:rgba(237,239,236,.86);max-width:520px;margin:0 0 30px;text-wrap:pretty;animation:cvRise .9s 1s both}
 .cv-go{appearance:none;cursor:pointer;font:inherit;font-size:19px;font-weight:600;color:#0B1418;background:var(--cva);border:0;border-radius:16px;padding:17px 30px;
  display:inline-flex;align-items:center;gap:16px;position:relative;animation:cvRise .9s 1.25s both;transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 10px 34px rgba(0,0,0,.4)}
@@ -256,15 +256,15 @@ CSS = r'''
 @keyframes cvDrop{0%{opacity:0;transform:translateY(-40px) scale(.9)}8%,84%{opacity:1;transform:none}92%,100%{opacity:0;transform:none}}
 @keyframes cvType{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-7px);opacity:1}}
 html.staged #cover{padding:0 56px 0 78px}
-html.staged .cv-h{font-size:56px}
+html.staged .cv-h{font-size:46px}
 html.staged .cv-t{font-size:20px}
 html.staged .cv-art{width:min(100%,470px)}
 @media(max-width:820px){
  #cover{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:10px;padding:18px 22px 26px;overflow-y:auto}
- .cv-art{order:-1;width:min(64vw,36vh)} .cv-k{margin-bottom:12px;font-size:10.5px} .cv-topic{font-size:12.5px;margin-bottom:8px}
- .cv-h{font-size:clamp(30px,8.4vw,42px);margin-bottom:14px} .cv-t{font-size:16.5px;margin-bottom:20px} .cv-go{width:100%;justify-content:space-between;padding:15px 22px}
+ .cv-art{order:-1;width:min(64vw,36vh)} .cv-k{margin-bottom:12px;font-size:10.5px}
+ .cv-h{font-size:clamp(27px,7.4vw,38px);margin-bottom:14px} .cv-t{font-size:16.5px;margin-bottom:20px} .cv-go{width:100%;justify-content:space-between;padding:15px 22px}
 }
-@media(prefers-reduced-motion:reduce){ #cover *,#cover *::before{animation:none !important} .cv-h span{opacity:1;transform:none} }
+@media(prefers-reduced-motion:reduce){ #cover *,#cover *::before{animation:none !important} .cv-h [data-w] span{opacity:1;transform:none} }
 '''
 
 JS = r'''
@@ -272,8 +272,10 @@ JS = r'''
   var c=document.getElementById("cover"); if(!c) return;
   if(window.__SHELL){ c.parentNode.removeChild(c); return; }
   window.__coverUp=true;
-  var h=c.querySelector(".cv-h"), words=h.textContent.trim().split(/\s+/);
-  h.innerHTML=words.map(function(w,i){ return '<span style="animation-delay:'+(0.4+i*0.085).toFixed(2)+'s">'+w.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>'; }).join(" ");
+  var k=0;
+  Array.prototype.forEach.call(c.querySelectorAll(".cv-h [data-w]"),function(el){
+    el.innerHTML=el.textContent.trim().split(/\s+/).map(function(w){ k++; return '<span style="animation-delay:'+(0.25+k*0.08).toFixed(2)+'s">'+w.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>'; }).join(" ");
+  });
   var st=c.querySelector(".cv-stars"), n=26, s="";
   for(var i=0;i<n;i++){ s+='<i style="left:'+((i*37+11)%100)+'%;top:'+((i*53+7)%100)+'%;animation-delay:'+((i*0.41)%3.6).toFixed(2)+'s;transform:scale('+(0.6+(i%4)*0.3)+')"></i>'; }
   st.innerHTML=s;
@@ -296,7 +298,7 @@ def block(key):
     d = COURSES[key]
     html = ('<div id="cover" style="--cva:%s" role="dialog" aria-label="%s"><div class="cv-bg"><i></i><i></i><i></i></div><div class="cv-stars"></div>'
             '<div class="cv-txt"><div class="cv-k"><b>Defence<span>Lab</span></b></div>'
-            '<div class="cv-topic">%s</div><h1 class="cv-h">%s</h1><p class="cv-t">%s</p>'
+            '<h1 class="cv-h"><span class="cv-tp" data-w>%s:</span> <span data-w>%s</span></h1><p class="cv-t">%s</p>'
             '<button type="button" class="cv-go"><span>Start the course</span><i>&rarr;</i></button>'
             '<div class="cv-m">About %d minutes</div></div>'
             '<div class="cv-art" aria-hidden="true"><svg viewBox="0 0 520 520" role="presentation">%s</svg></div></div>') % (
