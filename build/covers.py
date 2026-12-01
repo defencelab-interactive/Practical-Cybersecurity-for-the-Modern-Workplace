@@ -13,28 +13,28 @@ A = '<!--COVER:START-->'; B = '<!--COVER:END-->'
 
 COURSES = {
  '01': dict(n=1, mins=5, topic='Two-Step Login', head='Why a Password Alone Is Not Enough',
-            tease='An attacker typed one real password into a login page. Pharmacies across the United States could not serve their patients.',
+            tease='You will know why a password alone can be used by somebody else, and where to switch on a second step today.',
             acc='#34B77D'),
  '02': dict(n=2, mins=5, topic='Phone Scams at Work', head='When “IT” Calls You',
-            tease='First you make the call, with nothing but a public profile. Then somebody makes it to you.',
+            tease='You will be able to tell a real call from IT from one that only sounds like it, and know what to say.',
             acc='#D9A94B'),
  '03': dict(n=3, mins=5, topic='Your Desk and Screen', head='What Others Can Read and Photograph',
-            tease='A colleague posted a photo of his new desk. Count what a stranger can read in it.',
+            tease='You will see your desk, your screen and your video calls the way a stranger with a camera sees them.',
             acc='#4E9FD0'),
  '04': dict(n=4, mins=5, topic='Reused Passwords', head='How One Leak Opens Your Other Accounts',
-            tease='A gardening forum was hacked. Follow one password from there to a bank account.',
+            tease='You will find out which of your accounts share a password, and which one to change first.',
             acc='#E0574F'),
  '06': dict(n=6, mins=6, topic='Phishing Emails', head='Telling a Real Message From a Fake',
-            tease='Six emails are waiting in your inbox, and three of them were not sent by who they say.',
+            tease='You will read where a link leads before you click it, and find the Report button in your own mail.',
             acc='#D9A94B'),
  '07': dict(n=7, mins=6, topic='Laptop Security', head='What a Lost Laptop Gives Away',
-            tease='Somebody left a laptop on the train, and you are the one who finds it.',
+            tease='You will check two settings on your own laptop, and know who to tell if it goes missing.',
             acc='#4E9FD0'),
  '08': dict(n=8, mins=6, topic='Phone Security', head='What Your Apps Are Allowed to See',
-            tease='A free scanner app asks you five questions before it scans a single page.',
+            tease='You will see which apps on your phone can use the microphone, and switch off the ones with no reason to.',
             acc='#34B77D'),
  '09': dict(n=9, mins=6, topic='Social Media', head='A Job Offer That Comes With a File',
-            tease='The offer is good and the recruiter is friendly. Then she sends a file.',
+            tease='You will know what to ask a recruiter before you open anything she sends.',
             acc='#D9A94B'),
 }
 
@@ -295,12 +295,12 @@ def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;')
 def block(key):
     d = COURSES[key]
     html = ('<div id="cover" style="--cva:%s" role="dialog" aria-label="%s"><div class="cv-bg"><i></i><i></i><i></i></div><div class="cv-stars"></div>'
-            '<div class="cv-txt"><div class="cv-k"><b>Defence<span>Lab</span></b><i></i><span>Course %d</span></div>'
+            '<div class="cv-txt"><div class="cv-k"><b>Defence<span>Lab</span></b></div>'
             '<div class="cv-topic">%s</div><h1 class="cv-h">%s</h1><p class="cv-t">%s</p>'
             '<button type="button" class="cv-go"><span>Start the course</span><i>&rarr;</i></button>'
             '<div class="cv-m">About %d minutes</div></div>'
             '<div class="cv-art" aria-hidden="true"><svg viewBox="0 0 520 520" role="presentation">%s</svg></div></div>') % (
-            d['acc'], esc(d['topic'] + ': ' + d['head']), d['n'], esc(d['topic']), esc(d['head']), esc(d['tease']), d['mins'], ART[key])
+            d['acc'], esc(d['topic'] + ': ' + d['head']), esc(d['topic']), esc(d['head']), esc(d['tease']), d['mins'], ART[key])
     return A + '<style>' + CSS + '</style>' + html + '<script>' + JS + '</script>' + B
 
 def apply(path):
