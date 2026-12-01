@@ -52,6 +52,7 @@ CSS = r'''
 .found{display:grid;gap:16px}
 .found>*{min-width:0}
 .found .lap{align-self:start}
+.dock{min-width:0} .app{width:100%;min-width:0;box-sizing:border-box}
 .win{min-width:0;overflow-wrap:anywhere}
 .knowbtn{margin-top:12px}
 @media(max-width:560px){ .desk{grid-template-columns:1fr !important} .dock{grid-template-columns:repeat(3,1fr);gap:5px} .app{font-size:12px;padding:7px 6px;gap:4px} .app svg{display:none} }
@@ -93,6 +94,38 @@ CSS = r'''
 .knowbtn[hidden]{display:none}
 #gate.done .knowbtn{display:none}
 #gate.done .app{pointer-events:none}
+
+
+/* app windows drawn like the real things */
+.win.app-w{padding:0;display:flex;flex-direction:column;background:#fff;font-size:12.5px;line-height:1.35}
+.wbar{display:flex;gap:8px;align-items:center;padding:7px 10px;background:#F1F4F5;border-bottom:1px solid #D7DEE1;font-size:12px;color:#44525A;white-space:nowrap;overflow:hidden}
+.wbar b{color:var(--ink);font-weight:600}
+.wbar .sp{margin-left:auto;overflow:hidden;text-overflow:ellipsis}
+.mrow{display:grid;grid-template-columns:22px 104px 1fr auto;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid #EDF0F1}
+.mrow i{width:22px;height:22px;border-radius:50%;font-style:normal;font-size:11px;font-weight:700;color:#fff;display:grid;place-items:center}
+.mrow b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#44525A;min-width:0}
+.mrow span em{font-style:normal;color:var(--ink);font-weight:500}
+.mrow time{font-size:11px;color:#7A878E}
+.mrow.un b,.mrow.un span em{font-weight:700}
+.frow{display:grid;grid-template-columns:18px 1fr 78px 54px;gap:8px;align-items:center;padding:5px 10px;border-bottom:1px solid #EDF0F1}
+.frow.hd{font-size:11px;color:#7A878E;padding:4px 10px;background:#FAFBFB}
+.frow u{text-decoration:none;width:16px;height:18px;border-radius:2px;font-size:8px;font-weight:700;color:#fff;display:grid;place-items:center}
+.frow b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.frow span{font-size:11.5px;color:#7A878E;white-space:nowrap}
+.tabs{display:flex;gap:2px;background:#DDE3E6;padding:5px 6px 0}
+.tabs span{font-size:11.5px;padding:4px 10px;border-radius:6px 6px 0 0;color:#44525A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
+.tabs span.cur{background:#fff;color:var(--ink);font-weight:600}
+.addr{display:flex;gap:6px;align-items:center;margin:5px 8px;padding:3px 10px;border-radius:20px;background:#F1F4F5;font-size:11.5px;color:#44525A;white-space:nowrap;overflow:hidden}
+.hrh{display:flex;gap:12px;align-items:center;background:#1F4E79;color:#fff;padding:5px 10px;font-size:11.5px;white-space:nowrap;overflow:hidden}
+.hrh b{font-weight:700;font-size:12.5px} .hrh span{opacity:.75} .hrh span.cur{opacity:1;border-bottom:2px solid #fff}
+.hrb{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px 10px;align-items:start}
+.hrb .av{width:38px;height:38px;border-radius:50%;background:#C9D8E6;color:#1F4E79;font-weight:700;display:grid;place-items:center;font-size:14px}
+.hrb dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12px}
+.hrb dt{color:#7A878E;white-space:nowrap} .hrb dd{margin:0;font-weight:500;min-width:0}
+.pwd{margin-top:auto;padding:4px 10px;background:#FFF8E5;border-top:1px solid #EAD9A8;font-size:11.5px;color:#6A5518;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){ .mrow{grid-template-columns:22px 74px 1fr} .mrow time{display:none} .frow{grid-template-columns:18px 1fr 54px} .frow span:nth-of-type(1){display:none} .hrh span:nth-of-type(n+3){display:none} }
+html.staged .win.app-w{font-size:12px;padding:0}
 
 /* part 2: now it is yours */
 .swrow{display:grid;gap:10px;margin:0 0 14px}
@@ -237,7 +270,7 @@ BODY = r'''<!-- ENTRANCE -->
           <button type="button" class="knowbtn" id="knowbtn" hidden><span>I have all three</span><i>&rarr;</i></button>
         </div>
       </div>
-      <div class="vnote">An invented example. Ana Ribeiro and Kestrel Freight are not real.</div>
+      <div class="vnote">An invented example. Ana Ribeiro, Kestrel Freight and Linden Bank are not real.</div>
       <div class="opts hid" id="g-opts"><button type="button" class="opt" id="g-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button></div>
       <div class="pay" id="g-pay">
         <span class="vt" id="g-vt">What just happened</span>
@@ -344,12 +377,25 @@ GJS = r'''<script>
     var scr=document.getElementById("scr"), list=document.getElementById("seenlist"), know=document.getElementById("knowbtn"),
         gate=document.getElementById("gate"); if(!scr) return;
     var APPS={
-      docs:{name:"Documents", need:"The owner\u2019s name", got:"Ana Ribeiro", also:"From a scan of her passport. Next to it: a payroll file with 214 salaries.",
-        html:'<h4>Documents &middot; 3 recent files</h4><ul><li><b>Passport-scan-<mark>Ana-Ribeiro</mark>.pdf</b></li><li><b>Payroll-November.xlsx</b> &middot; 214 names, salaries, bank accounts</li><li><b>Customers-full-list.xlsx</b> &middot; contacts and contract prices</li></ul>'},
+      docs:{name:"Documents", need:"The owner’s name", got:"Ana Ribeiro", also:"From the folder path. In the folder: payroll for 214 people and her passport scan.",
+        html:'<div class="wbar"><b>Documents</b><span class="sp">This PC &rsaquo; Users &rsaquo; <mark>Ana Ribeiro</mark> &rsaquo; Documents</span></div>'+
+          '<div class="frow hd"><span></span><span>Name</span><span>Date modified</span><span>Size</span></div>'+
+          '<div class="frow"><u style="background:#1E7B45">X</u><b>Payroll-November.xlsx</b><span>Today 08:40</span><span>1.2 MB</span></div>'+
+          '<div class="frow"><u style="background:#1E7B45">X</u><b>Customers-full-list.xlsx</b><span>Yesterday</span><span>2.8 MB</span></div>'+
+          '<div class="frow"><u style="background:#C0392B">PDF</u><b>Passport-scan.pdf</b><span>12 October</span><span>640 KB</span></div>'+
+          '<div class="frow"><u style="background:#2B5797">W</u><b>Morrow-Lind-contract-draft.docx</b><span>3 November</span><span>88 KB</span></div>'},
       mail:{name:"Mail", need:"The company", got:"Kestrel Freight", also:"From her work inbox. Next to it: a contract price and a bank alert.",
-        html:'<h4>Inbox &middot; a.ribeiro@<mark>kestrelfreight</mark>.example</h4><ul><li><b>Payroll</b> &middot; November run approved, 214 employees</li><li><b>Morrow &amp; Lind</b> &middot; Re: contract renewal, our final price</li><li><b>Your bank</b> &middot; A new device signed in to your account</li></ul>'},
-      web:{name:"Browser", need:"A phone number", got:"555 0142", also:"From her HR profile, already signed in. Next to it: a saved bank password.",
-        html:'<h4>Browser &middot; open tabs and saved sign-ins</h4><ul><li><b>HR portal</b> &middot; signed in &middot; My profile &middot; mobile <mark>555 0142</mark></li><li><b>Bank</b> &middot; password saved, sign in with one click</li><li><b>Work email</b> &middot; already signed in</li></ul>'}
+        html:'<div class="wbar"><b>Inbox</b><span>2 unread</span><span class="sp">a.ribeiro@<mark>kestrelfreight</mark>.example</span></div>'+
+          '<div class="mrow un"><i style="background:#2F6FB0">P</i><b>Payroll Team</b><span><em>November run approved</em> &middot; 214 employees, file attached</span><time>09:12</time></div>'+
+          '<div class="mrow un"><i style="background:#8A5A9E">M</i><b>Morrow &amp; Lind</b><span><em>Re: Contract renewal</em> &middot; our final price for next year is</span><time>08:47</time></div>'+
+          '<div class="mrow"><i style="background:#2E8B6B">L</i><b>Linden Bank</b><span><em>Security alert</em> &middot; a new device signed in to your account</span><time>Mon</time></div>'+
+          '<div class="mrow"><i style="background:#B9772B">I</i><b>IT Help Desk</b><span><em>Your password expires in 5 days</em> &middot; change it before Friday</span><time>Mon</time></div>'},
+      web:{name:"Browser", need:"A phone number", got:"07700 900142", also:"From her HR profile, already signed in. Next to it: payslips and a saved bank password.",
+        html:'<div class="tabs"><span class="cur">My profile &middot; Kestrel People</span><span>Linden Bank &middot; Sign in</span></div>'+
+          '<div class="addr">&#128274; people.kestrelfreight.example/me</div>'+
+          '<div class="hrh"><b>Kestrel People</b><span>Home</span><span class="cur">My profile</span><span>Payslips</span><span>Time off</span></div>'+
+          '<div class="hrb"><div class="av">AR</div><dl><dt>Department</dt><dd>Finance &middot; Payroll</dd><dt>Mobile</dt><dd><mark>07700 900142</mark></dd><dt>Salary paid to</dt><dd>Linden Bank &middot;&middot;&middot;&middot; 4417</dd><dt>Latest payslip</dt><dd>November &middot; View PDF</dd></dl></div>'+
+          '<div class="pwd">Saved passwords: Linden Bank, Kestrel Mail and 12 more</div>'}
     };
     var seen=[], opened=false;
     function paintSeen(){
@@ -364,7 +410,7 @@ GJS = r'''<script>
       if(gate.classList.contains("done")) return;
       if(seen.indexOf(k)<0) seen.push(k);
       scr.querySelectorAll(".app").forEach(function(a){ a.classList.toggle("cur",a.dataset.a===k); if(seen.indexOf(a.dataset.a)>=0) a.classList.add("vis"); });
-      scr.querySelector(".win").innerHTML=APPS[k].html;
+      var w=scr.querySelector(".win"); w.className="win app-w"; w.innerHTML=APPS[k].html;
       paintSeen();
     }
     document.getElementById("lid").addEventListener("click",function(){
@@ -378,7 +424,7 @@ GJS = r'''<script>
     know.addEventListener("click",function(){
       if(gate.classList.contains("done")) return;
       E.found={seen:seen.slice()};
-      var fb="You have what you need: Ana Ribeiro, Kestrel Freight, 555 0142. To get those three things you went through her passport scan, her work inbox and her HR profile. Next to them were a payroll file with 214 people\u2019s salaries and bank accounts, and a saved password to her bank. You only wanted to give the laptop back, and nothing on it asked who you were.";
+      var fb="You have what you need: Ana Ribeiro, Kestrel Freight, 07700 900142. To get those three things you went through her documents folder, her work inbox and her HR profile. Next to them were a payroll file with 214 people\u2019s salaries and bank accounts, a scan of her passport, her payslips, and a saved password to her bank. You only wanted to give the laptop back, and nothing on it asked who you were.";
       var hid=document.getElementById("g-ok"); hid.dataset.fb=fb; hid.click();
     });
   })();
