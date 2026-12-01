@@ -55,7 +55,7 @@ CSS = r'''
 
 .win{min-width:0;overflow-wrap:anywhere}
 .knowbtn{margin-top:12px}
-@media(max-width:560px){ .dock{padding:4px 6px;justify-content:space-around;gap:0} .dock::after,.dock::before{display:none} .app{padding:5px 6px;gap:4px;font-size:11.5px} }
+@media(max-width:560px){ .dock{padding:4px 6px;justify-content:space-around;gap:0} .dock::after,.dock::before{display:none} .tsearch{display:none} .app{padding:4px 14px 6px} }
 @media(min-width:900px){ .found{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:stretch} }
 .lap{background:#1B2329;border-radius:14px 14px 6px 6px;padding:10px 10px 0;box-shadow:0 16px 32px rgba(0,0,0,.4);position:relative}
 .lap::after{content:"";display:block;height:12px;margin:0 -22px;background:linear-gradient(#3A444B,#232B31);border-radius:0 0 12px 12px}
@@ -72,13 +72,14 @@ CSS = r'''
  linear-gradient(#2F6FB0,#2F6FB0) 0 9px/7px 7px no-repeat,linear-gradient(#2F6FB0,#2F6FB0) 9px 9px/7px 7px no-repeat}
 .dock::after{content:"08:52";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#44525A}
 .app{appearance:none;cursor:pointer;font:inherit;font-size:12px;font-weight:600;background:transparent;color:var(--ink);border:0;border-radius:6px;
- padding:5px 10px;display:flex;gap:6px;align-items:center;position:relative;white-space:nowrap}
-.app svg{width:16px;height:16px;flex:none;fill:none;stroke:#3A4A42;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ padding:4px 8px 6px;display:flex;gap:6px;align-items:center;position:relative;white-space:nowrap}
+.app svg{width:21px;height:21px;flex:none;display:block}
+.tsearch{font-size:11px;color:#6A777E;background:#fff;border-radius:20px;padding:4px 34px 4px 10px;margin-right:6px;white-space:nowrap}
 .app:hover{background:rgba(255,255,255,.7)}
 .app.cur{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .app.vis::before{content:"";position:absolute;left:50%;bottom:0;width:14px;height:2.5px;margin-left:-7px;border-radius:2px;background:#9AA7AE}
 .app.cur::before{background:#2F6FB0}
-.app.vis::after{content:"\2713";color:#1F6A41;font-size:11px}
+.app.vis::after{content:"\2713";position:absolute;right:0;top:-2px;width:12px;height:12px;border-radius:50%;background:#1F6A41;color:#fff;font-size:8px;display:grid;place-items:center}
 .wc{margin-left:auto;display:flex;gap:11px;font-size:11px;color:#6A777E;flex:none;padding-left:8px;align-items:center}
 .wbar .sp+.wc{margin-left:0}
 .win{flex:1;min-width:0;display:flex;flex-direction:column;padding:12px 14px;font-size:13.5px;line-height:1.45}
@@ -376,9 +377,9 @@ GJS = r'''<script>
   if(window.__SHELL) return;
   var E=window.__expo||{}; E.chk=E.chk||{};
   var I={
-    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-    docs:'<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>',
-    web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'
+    docs:'<path d="M2 6.5A1.5 1.5 0 0 1 3.5 5h5l2 2.2H20.5A1.5 1.5 0 0 1 22 8.7V10H2z" fill="#E0A224"/><rect x="2" y="8.6" width="20" height="11.4" rx="1.6" fill="#F5C445"/>',
+    mail:'<rect x="2" y="4.5" width="20" height="15" rx="2.4" fill="#2F7FD6"/><path d="m4.5 8 7.5 5.2L19.5 8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    web:'<circle cx="12" cy="12" r="10" fill="#1E9A8A"/><path d="M2.5 12h19M12 2.3c3.6 3.2 3.6 16.2 0 19.4M12 2.3c-3.6 3.2-3.6 16.2 0 19.4" fill="none" stroke="#fff" stroke-width="1.5"/>'
   };
   function ic(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>'; }
 
@@ -387,7 +388,7 @@ GJS = r'''<script>
     var scr=document.getElementById("scr"), list=document.getElementById("seenlist"), know=document.getElementById("knowbtn"),
         gate=document.getElementById("gate"); if(!scr) return;
     var APPS={
-      docs:{name:"Documents", need:"The owner’s name", got:"Ana Ribeiro", also:"From the folder path. In the folder: payroll for 214 people and her passport scan.",
+      docs:{name:"File Explorer", need:"The owner’s name", got:"Ana Ribeiro", also:"From the folder path. In the folder: payroll for 214 people and her passport scan.",
         html:'<div class="wbar"><b>Documents</b><span class="sp">This PC &rsaquo; Users &rsaquo; <mark>Ana Ribeiro</mark> &rsaquo; Documents</span><span class="wc"><span>&#8212;</span><span>&#9744;</span><span>&#10005;</span></span></div>'+
           '<div class="frow hd"><span></span><span>Name</span><span>Date modified</span><span>Size</span></div>'+
           '<div class="frow"><u style="background:#1E7B45">X</u><b>Payroll-November.xlsx</b><span>Today 08:40</span><span>1.2 MB</span></div>'+
@@ -425,8 +426,8 @@ GJS = r'''<script>
     }
     document.getElementById("lid").addEventListener("click",function(){
       opened=true; scr.classList.remove("shut");
-      scr.innerHTML='<div class="desk"><div class="wall"><div class="win"><p class="hello">The desktop is open. Nothing asked you for a password. Open the three programs in the taskbar below.</p></div></div><div class="dock">'+["docs","mail","web"].map(function(k){
-        return '<button type="button" class="app" data-a="'+k+'">'+ic(k)+APPS[k].name+'</button>'; }).join("")+'</div></div>';
+      scr.innerHTML='<div class="desk"><div class="wall"><div class="win"><p class="hello">The desktop is open. Nothing asked you for a password. Click the three icons in the taskbar below.</p></div></div><div class="dock"><span class="tsearch">Search</span>'+["docs","mail","web"].map(function(k){
+        return '<button type="button" class="app" data-a="'+k+'" title="'+APPS[k].name+'" aria-label="'+APPS[k].name+'">'+ic(k)+'</button>'; }).join("")+'</div></div>';
       scr.querySelectorAll(".app").forEach(function(a){ a.addEventListener("click",function(){ show(a.dataset.a); }); });
       paintSeen();
     });
