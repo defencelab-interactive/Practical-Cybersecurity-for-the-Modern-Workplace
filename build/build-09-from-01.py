@@ -394,9 +394,9 @@ YOURS = r'''window.__showYours=function(){
     }
     var c=EXP.chat||{end:"work"}, p=EXP.prof||"title";
     row("y-chat", c.end==="stop" ? "held" : c.end==="home" ? "unsure" : "open",
-      c.first==="no" ? ( c.end==="stop" ? "You declined, and you stopped your colleague from opening her file." :
-                         c.end==="home" ? "You declined, and told your colleague to open her file at home." :
-                                          "You declined, and told your colleague to open her file at work." ) :
+      c.first==="no" ? ( c.end==="stop" ? "You declined, and you stopped your friend from running her file." :
+                         c.end==="home" ? "You declined, and told your friend to run her file at home." :
+                                          "You declined, and told your friend to go ahead at the office." ) :
       c.end==="stop" ? "You went along until the file, and refused the file." :
       c.end==="home" ? "You agreed to open her file on your own computer." :
       "You agreed to open her file on your work laptop.");
@@ -531,16 +531,16 @@ GJS = r'''<script>
              }]]);
       });
     }
-    /* The reader said no. The same recruiter wrote to a colleague, who said yes
-       and now asks the reader what to do. This is how it went at the real
-       company too: the offer reached several people. */
+    /* The reader said no. The same recruiter also wrote to a friend who works at
+       another company in the same field. He said yes, and asks the reader for a
+       second opinion in a private messenger. */
     function colleague(){
       add("sys","Laura does not write again");
       var chat=document.getElementById("chat");
       setTimeout(function(){
         chat.classList.add("dimmed");
         var n=document.createElement("div"); n.className="ntf";
-        n.innerHTML='<div class="ava col">DR</div><div><small>Three days later · Team chat, at work</small><b>Daniel Reed</b><span>Hey, quick question. A recruiter called Laura Mitchell…</span></div><button type="button">Open</button>';
+        n.innerHTML='<div class="ava col">DR</div><div><small>Three days later · a private message</small><b>Daniel Reed</b><span>Hey! Need a second opinion on something…</span></div><button type="button">Open</button>';
         chat.appendChild(n);
         n.querySelector("button").addEventListener("click",function(){ n.remove(); chat.classList.remove("dimmed"); open(); });
       },900);
@@ -549,25 +549,25 @@ GJS = r'''<script>
       var chat=document.getElementById("chat");
       who="Daniel"; box.innerHTML=""; chat.classList.add("team"); last=null; clock=[16,40];
       WHO.her={n:"Daniel Reed",i:"DR",c:"dr"};
-      document.getElementById("chat-h").innerHTML='<div class="ava col">DR</div><div><b>Daniel Reed</b><span><i class="live"></i>Active now · your colleague, same team</span></div><span class="tag2">Team chat</span>';
+      document.getElementById("chat-h").innerHTML='<div class="ava col">DR</div><div><b>Daniel Reed</b><span><i class="live"></i>Active now · a friend, you used to work together</span></div><span class="tag2">Messenger</span>';
       add("sys","Thursday");
-      her(['Hey, quick question. A recruiter called Laura Mitchell wrote to me on Monday. Did she write to you too?<br><button type="button" class="plink" data-vp="1">Her profile: Laura Mitchell ↗</button>',
-           "The role sounds great, 40% more than here. I’ve already had a video call with their hiring manager.",
-           'Now she’s sent a skills task, it takes 20 minutes. I was going to run it now, on this laptop. Any reason not to?<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>'],function(){
-        think(["It is his job hunt, not my business.","She sent me the same offer. Does he know that?"]);
-        ask([["No, go ahead, it’s only a test task.", function(){
+      her(['Hey! Need a second opinion on something. A recruiter called Laura Mitchell wrote to me on Monday about a senior role.<br><button type="button" class="plink" data-vp="1">Her profile: Laura Mitchell ↗</button>',
+           "I’ve already had a video call with their hiring manager, it went well. 40% more than I get now.",
+           'Now she’s sent a skills task, 20 minutes. I’m at the office and was going to run it now, on this laptop. Looks fine to you?<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>'],function(){
+        think(["Laura Mitchell. The same one who wrote to me.","His job, his laptop. Is it my business?"]);
+        ask([["Looks fine to me, go ahead.", function(){
                 her("Great, doing it now 👍",function(){
-                  finish("work","You said no for yourself and yes for Daniel. The job does not exist, and the file is the reason she wrote to both of you. She never had to ask for his work laptop: it was the one on his desk. Opened there, the file copies saved passwords and the sessions in which he is already signed in to the company’s systems. She needed one person in the team to open it, and it did not matter which."+CLUES,false);
+                  finish("work","You said no for yourself and yes for Daniel. The job does not exist, and the file is the reason she wrote to both of you. She never had to ask for his office laptop: it was the one on his desk. Run there, the file copies saved passwords and the sessions in which he is already signed in to his company’s systems."+CLUES,false);
                 });
              }],
-             ["Do it at home instead, on your own computer.", function(){
-                her("Good idea, I’ll do it tonight at home.",function(){
-                  finish("home","His own computer is safer for your employer and still not safe for Daniel: the file copies saved passwords from whichever computer opens it, and at home that means his email and his bank. The job does not exist. The sign was the file itself: a real employer tests you in a call or on its own site, and does not send a program to run."+CLUES,false);
+             ["I’d do it at home, not on the office laptop.", function(){
+                her("Good point, I’ll do it tonight at home.",function(){
+                  finish("home","Keeping it off the office laptop protected Daniel’s employer. It did not protect Daniel: the file copies saved passwords from whichever computer runs it, and at home that means his email and his bank. The job does not exist. The sign was the file itself: a real employer tests you on a call or on its own site, and does not send a program to run."+CLUES,false);
                 });
              }],
-             ["Don’t open it. She wrote to me too, let’s tell security.", function(){
-                her("Oh. To you too? OK, I’m not touching it. Forwarding her messages to security now.",function(){
-                  finish("stop","You declined for yourself and stopped it for Daniel. Daniel did not know she had written to you as well, and you did not know she had sent him a file. That is the reason to mention a file like this to your security team even when you said no yourself: the next person she writes to may say yes."+CLUES,true);
+             ["Don’t run it. She wrote to me too. Ask her for a call instead.", function(){
+                her("Wait, she wrote to you too? OK, I’m not touching it. I’ll ask her to do it on a call.",function(){
+                  finish("stop","You declined for yourself and stopped it for Daniel. He did not know she had written to you as well. The same recruiter with the same offer for two people in one field is how these campaigns run: at the real company you are about to hear of, several people received it, and one of them said yes."+CLUES,true);
                 });
              }]]);
       });
@@ -608,63 +608,82 @@ GJS = r'''<script>
     s1();
   })();
 
-  /* ---------- the same chat, three requests ---------- */
+  /* ---------- the same chat, three requests ----------
+     Built when the step opens, because it depends on the first step: a reader
+     who talked to Laura goes back to Laura; a reader who declined goes back to
+     the friend who asked for a second opinion. */
   (function(){
     var box=document.getElementById("msgs2"); if(!box) return;
-    var dec=box.closest(".dec"), reps=document.getElementById("reps2"), real=document.getElementById("realc");
-    var Q=[
-     {b:"Ask for an email from her company address", q:"Could you send the details from your Norbridge email address?",
-      real:"Of course. Sending it now from my work address.", fake:"Our mail is being moved to a new system this week. Let’s keep it here for now 🙂"},
-     {b:"Ask to do the task without installing anything", q:"Could I do the task in a shared document or on a call, without installing anything?",
-      real:"Sure. I’ll send a link to an online editor, or we can do it live.", fake:"Sorry, the client uses its own test app and it has to be installed. That’s their process, I can’t change it."},
-     {b:"Say you will call her office to confirm", q:"I’ll call your office on the number from your website, to confirm the role.",
-      real:"Please do. Ask for me by name.", fake:"I work remotely, so there’s no office line. And the client is deciding tomorrow."}
-    ];
-    var sent=[], last=null, mins=28, busy=false;
-    function add(cls,html){
-      var d=document.createElement("div");
-      if(cls==="sys"){ d.className="msg sys"; d.textContent=html; last=null; }
-      else{
-        var me=cls==="me"; mins+=1;
-        d.className="msg "+(me?"me":"her")+(last===cls?" cont":"");
-        d.innerHTML='<div class="av">'+(me?"You":"LM")+'</div><div class="hd">'+(me?"You":"Laura Mitchell")+'<time>10:'+mins+'</time></div><div class="tx">'+html+'</div>';
-        last=cls;
+    var dec=box.closest(".dec"), sec=dec.closest("section"), reps=document.getElementById("reps2"), real=document.getElementById("realc"), built=false;
+    var REAL=["Of course. Sending it now from my work address.","Sure. I’ll send a link to an online editor, or we can do it live.","Please do. Ask for me by name."];
+    var LAURA={ who:"Laura", name:"Laura Mitchell", ini:"LM", cls:"her",
+      pre:[["sys","Two days later · after a 30-minute video call"],["her","Great news, the team really liked you!"],
+           ["her",'One last step before the offer: a short skills task. I’m attaching it.<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>'],
+           ["her","It should take about 20 minutes. The client would love to have it by tomorrow, so the sooner the better 🙂"]],
+      Q:[{b:"Ask for an email from her company address", q:"Could you send the details from your Norbridge email address?", a:"Our mail is being moved to a new system this week. Let’s keep it here for now 🙂"},
+         {b:"Ask to do the task without installing anything", q:"Could I do the task in a shared document or on a call, without installing anything?", a:"Sorry, the client uses its own test app and it has to be installed. That’s their process, I can’t change it."},
+         {b:"Say you will call her office to confirm", q:"I’ll call your office on the number from your website, to confirm the role.", a:"I work remotely, so there’s no office line. And the client is deciding tomorrow."}],
+      fb:"Laura said no three times, each time with a polite reason, and a real recruiter said yes three times. None of the three requests proves that a recruiter is real, and a careful fake can pass the first with an address that looks almost right. Together they take away what she needs: a private channel, a deadline, and a program on your computer. The second one she cannot get around, because the file is her whole plan." };
+    var DAN={ who:"Daniel", name:"Daniel Reed", ini:"DR", cls:"dr", team:true,
+      bk:"The same chat, one step back", lede:"Back to the chat with Daniel, before he runs the file.",
+      q:"This time, tell him what to ask her first. Send each of the three suggestions under the chat. Laura’s answer comes back through Daniel, and what a real recruiter says to the same request appears on the right.",
+      pre:[["sys","Thursday"],["her",'Now she’s sent a skills task, 20 minutes. I’m at the office and was going to run it now, on this laptop. Looks fine to you?<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>']],
+      Q:[{b:"Tell him to ask for an email from her company address", s:"An email from her company address", q:"Before you run it, ask her to send the details from her company email address.", a:"Asked. She says their mail is being moved to a new system this week, and to keep it in the chat."},
+         {b:"Tell him to ask for the task without installing anything", s:"The task without installing anything", q:"Ask her if you can do the task in a shared document or on a call, without installing anything.", a:"She says the client uses its own test app and it has to be installed. That’s their process, apparently."},
+         {b:"Tell him to say he will call her office", s:"A call to her office to confirm", q:"Tell her you’ll call her office on the number from their website, to confirm the role.", a:"She says she works remotely, so there’s no office line. And that the client decides tomorrow."}],
+      fb:"Laura said no to Daniel three times, each time with a polite reason, and a real recruiter said yes three times. None of the three requests proves that a recruiter is real, and a careful fake can pass the first with an address that looks almost right. Together they take away what she needs: a private channel, a deadline, and a program on his computer. The second one she cannot get around, because the file is her whole plan." };
+    function build(){
+      if(built) return; built=true;
+      var e=window.__expo||{}, T=(e.chat && e.chat.first==="no") ? DAN : LAURA, Q=T.Q;
+      if(T.team){
+        document.getElementById("chat2").classList.add("team");
+        document.querySelector("#chat2 .chat-h").innerHTML='<div class="ava col">DR</div><div><b>Daniel Reed</b><span><i class="live"></i>Active now · a friend, you used to work together</span></div><span class="tag2">Messenger</span>';
+        dec.querySelector(".bk").textContent=T.bk; dec.querySelector(".lede").textContent=T.lede; dec.querySelector(".q").textContent=T.q;
       }
-      box.appendChild(d); box.scrollTop=box.scrollHeight;
-    }
-    function paintReal(){
-      real.innerHTML=Q.map(function(q,i){
-        return sent.indexOf(i)<0 ? '<div class="rrq">'+q.b+': not asked yet</div>' : '<div class="rrq on"><small>'+q.b+'</small>“'+q.real+'”</div>';
-      }).join("");
-    }
-    function paintReps(){
-      reps.innerHTML='<div class="reps-h">'+(sent.length?"Your next request":"Your request")+'</div>';
-      Q.forEach(function(q,i){
-        if(sent.indexOf(i)>=0) return;
-        var b=document.createElement("button"); b.type="button"; b.className="rep"; b.textContent=q.b;
-        b.addEventListener("click",function(){
-          if(busy || dec.classList.contains("done")) return;
-          busy=true; sent.push(i); reps.classList.add("off"); add("me",q.q);
-          var t=document.createElement("div"); t.className="typing"; t.textContent="Laura is typing…"; box.appendChild(t); box.scrollTop=box.scrollHeight;
-          setTimeout(function(){
-            t.remove(); add("her",q.fake); paintReal(); busy=false;
-            if(sent.length<Q.length){ reps.classList.remove("off"); paintReps(); setTimeout(function(){ box.scrollTop=box.scrollHeight; },60); }
-            else setTimeout(function(){
-              var hid=document.getElementById("c-ok");
-              hid.dataset.fb="Laura said no three times, each time with a polite reason, and a real recruiter said yes three times. None of the three requests proves that a recruiter is real, and a careful fake can pass the first with an address that looks almost right. Together they take away what she needs: a private channel, a deadline, and a program on your computer. The second one she cannot get around, because the file is her whole plan.";
-              hid.click();
-              [80,600].forEach(function(ms){ setTimeout(function(){ box.scrollTop=box.scrollHeight; },ms); });
-            },900);
-          },1100);
+      var sent=[], last=null, mins=T.team?44:28, hr=T.team?16:10, busy=false;
+      function add(cls,html){
+        var d=document.createElement("div");
+        if(cls==="sys"){ d.className="msg sys"; d.textContent=html; last=null; }
+        else{
+          var me=cls==="me"; mins+=1;
+          d.className="msg "+(me?"me":T.cls)+(last===cls?" cont":"");
+          d.innerHTML='<div class="av">'+(me?"You":T.ini)+'</div><div class="hd">'+(me?"You":T.name)+'<time>'+hr+':'+mins+'</time></div><div class="tx">'+html+'</div>';
+          last=cls;
+        }
+        box.appendChild(d); box.scrollTop=box.scrollHeight;
+      }
+      function paintReal(){
+        real.innerHTML=Q.map(function(q,i){
+          var lab=q.s||q.b;
+          return sent.indexOf(i)<0 ? '<div class="rrq">'+lab+': not asked yet</div>' : '<div class="rrq on"><small>'+lab+'</small>“'+REAL[i]+'”</div>';
+        }).join("");
+      }
+      function paintReps(){
+        reps.innerHTML='<div class="reps-h">'+(T.team ? (sent.length?"Your next suggestion":"Your suggestion") : (sent.length?"Your next request":"Your request"))+'</div>';
+        Q.forEach(function(q,i){
+          if(sent.indexOf(i)>=0) return;
+          var b=document.createElement("button"); b.type="button"; b.className="rep"; b.textContent=q.b;
+          b.addEventListener("click",function(){
+            if(busy || dec.classList.contains("done")) return;
+            busy=true; sent.push(i); reps.classList.add("off"); add("me",q.q);
+            var t=document.createElement("div"); t.className="typing"; t.textContent=T.who+" is typing…"; box.appendChild(t); box.scrollTop=box.scrollHeight;
+            setTimeout(function(){
+              t.remove(); add("her",q.a); paintReal(); busy=false;
+              if(sent.length<Q.length){ reps.classList.remove("off"); paintReps(); setTimeout(function(){ box.scrollTop=box.scrollHeight; },60); }
+              else setTimeout(function(){
+                var hid=document.getElementById("c-ok"); hid.dataset.fb=T.fb; hid.click();
+                [80,600].forEach(function(ms){ setTimeout(function(){ box.scrollTop=box.scrollHeight; },ms); });
+              },900);
+            },T.team?1500:1100);
+          });
+          reps.appendChild(b);
         });
-        reps.appendChild(b);
-      });
+      }
+      T.pre.forEach(function(m){ add(m[0],m[1]); });
+      paintReal(); paintReps();
     }
-    add("sys","Two days later · after a 30-minute video call");
-    add("her","Great news, the team really liked you!");
-    add("her",'One last step before the offer: a short skills task. I’m attaching it.<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>');
-    add("her","It should take about 20 minutes. The client would love to have it by tomorrow, so the sooner the better 🙂");
-    paintReal(); paintReps();
+    if(sec.classList.contains("on")) build();
+    else new MutationObserver(function(){ if(sec.classList.contains("on")) build(); }).observe(sec,{attributes:true,attributeFilter:["class"]});
   })();
 })();
 </script>
