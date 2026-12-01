@@ -2158,7 +2158,17 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
 .dlg button{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:600;display:block;width:100%;padding:9px;border:0;border-top:1px solid #E2E7EA;background:none;color:#2F6FB0}
 .dlg button:hover{background:#F1F5F8}
 .dlg .cnt{font-size:10.5px;color:#8A979E;margin-top:6px}
-.dim{position:absolute;inset:0;background:rgba(18,24,28,.42)}
+.dim{position:absolute;inset:0;background:rgba(18,24,28,.42);animation:c8fade .25s ease both}
+.dlg{animation:c8pop .28s cubic-bezier(.2,.8,.3,1) both}
+@keyframes c8fade{from{opacity:0}to{opacity:1}}
+@keyframes c8pop{from{opacity:0;transform:translateY(-46%) scale(.94)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+.dlg button.picked{background:#E3EEF9;font-weight:700}
+.appscr b{font-size:15.5px;font-weight:700;color:var(--ink)}
+.appscr .dots{display:flex;gap:5px;margin-top:4px}
+.appscr .dots i{width:6px;height:6px;border-radius:50%;background:#B4C0C6}
+.appscr .dots i.cur{background:#2F7FD6}
+.appscr .said{font-size:12px;color:#5C6A72;min-height:1.4em}
+@media(prefers-reduced-motion:reduce){ .dim,.dlg{animation:none} }
 .side{background:rgba(237,239,236,.06);border:1px solid var(--ln);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column}
 .side-h{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);margin-bottom:9px}
 .side .wait{font-size:16px;line-height:1.5;color:var(--tm);margin:auto 0;max-width:460px}
@@ -3812,15 +3822,15 @@ html.staged .redo{margin-top:14px;padding-top:12px}
     var phs=document.getElementById("phs"), gate=document.getElementById("gate"); if(!phs) return;
     var BAR='<div class="phbar"><span>10:42</span><span>5G &middot; 81%</span></div>';
     var P=[
-     {k:"camera", label:"Camera", h:"Allow QuickScan to take pictures and record video?", p:"QuickScan uses the camera to scan your documents.", need:true,
+     {k:"camera", st:"Scan with your camera", sd:"Point the phone at a page and QuickScan does the rest.", label:"Camera", h:"Allow QuickScan to take pictures and record video?", p:"QuickScan uses the camera to scan your documents.", need:true,
       got:"Needed. A scanner cannot scan a page without the camera.", no:"Denied, so the app could not scan the page. This is the one request it really needed."},
-     {k:"photos", label:"All photos", word:"all your photos", h:"Allow QuickScan to access all photos on this phone?", p:"QuickScan can import pictures you already have and turn them into PDFs.",
+     {k:"photos", st:"Import from your gallery", sd:"Turn pictures you already have into PDFs.", label:"All photos", word:"all your photos", h:"Allow QuickScan to access all photos on this phone?", p:"QuickScan can import pictures you already have and turn them into PDFs.",
       got:"It can read all 1,948 photos, not only scans: the whiteboard from Tuesday’s meeting, a picture of your passport.", no:"Denied. The page was scanned anyway."},
-     {k:"contacts", label:"Contacts", word:"your contacts", h:"Allow QuickScan to access your contacts?", p:"Share your scans with friends and colleagues in one tap.",
+     {k:"contacts", st:"Share in one tap", sd:"Send a scan straight to a colleague.", label:"Contacts", word:"your contacts", h:"Allow QuickScan to access your contacts?", p:"Share your scans with friends and colleagues in one tap.",
       got:"It can copy all 312 contacts: names, mobile numbers and work emails of your colleagues and clients.", no:"Denied. The page was scanned anyway."},
-     {k:"location", label:"Location", word:"your location", h:"Allow QuickScan to access this phone’s location?", p:"QuickScan adds the place to every scan so that you can find it later.",
+     {k:"location", st:"Find scans by place", sd:"Every scan remembers where it was made.", label:"Location", word:"your location", h:"Allow QuickScan to access this phone’s location?", p:"QuickScan adds the place to every scan so that you can find it later.",
       got:"It can see where the phone is: your home at night, your office by day, the client you visited on Thursday.", no:"Denied. The page was scanned anyway."},
-     {k:"mic", label:"Microphone", word:"the microphone", h:"Allow QuickScan to record audio?", p:"Add a voice note to any scan.",
+     {k:"mic", st:"Add a voice note", sd:"Say what the document is, instead of typing.", label:"Microphone", word:"the microphone", h:"Allow QuickScan to record audio?", p:"Add a voice note to any scan.",
       got:"It can record sound while the app is open, including the meeting you are sitting in when you scan.", no:"Denied. The page was scanned anyway."}
     ];
     var ans={}, i=0;
@@ -3831,14 +3841,33 @@ html.staged .redo{margin-top:14px;padding-top:12px}
         '<button type="button" class="pbtn" id="instbtn">Install</button></div>';
       document.getElementById("instbtn").addEventListener("click",function(){ ask(); });
     }
-    function ask(){
+    var busy=false;
+    function slide(said){
       var q=P[i];
-      phs.innerHTML=BAR+'<div class="appscr"><div class="aic">'+SCAN+'</div><p>QuickScan PDF</p></div><div class="dim"></div>'+
-        '<div class="dlg"><div class="aic sm">'+SCAN+'</div><h5>'+q.h+'</h5><p>'+q.p+'</p>'+
-        '<button type="button" data-a="1">Allow</button><button type="button" data-a="0">Don’t allow</button><div class="cnt">'+(i+1)+' of '+P.length+'</div></div>';
-      phs.querySelectorAll(".dlg button").forEach(function(b){
-        b.addEventListener("click",function(){ ans[q.k]=b.dataset.a==="1"; i++; if(i<P.length) ask(); else done(); });
-      });
+      phs.innerHTML=BAR+'<div class="appscr"><div class="aic">'+SCAN+'</div><b>'+q.st+'</b><p>'+q.sd+'</p>'+
+        '<div class="dots">'+P.map(function(x,n){ return '<i'+(n===i?' class="cur"':'')+'></i>'; }).join("")+'</div><div class="said">'+(said||"")+'</div></div>';
+    }
+    function ask(said){
+      var q=P[i];
+      slide(said);
+      setTimeout(function(){
+        var d=document.createElement("div"); d.className="dim"; phs.appendChild(d);
+        var g=document.createElement("div"); g.className="dlg";
+        g.innerHTML='<div class="aic sm">'+SCAN+'</div><h5>'+q.h+'</h5><p>'+q.p+'</p>'+
+          '<button type="button" data-a="1">Allow</button><button type="button" data-a="0">Don’t allow</button><div class="cnt">'+(i+1)+' of '+P.length+'</div>';
+        phs.appendChild(g);
+        g.querySelectorAll("button").forEach(function(b){
+          b.addEventListener("click",function(){
+            if(busy) return; busy=true;
+            var yes=b.dataset.a==="1"; ans[q.k]=yes; b.classList.add("picked");
+            setTimeout(function(){
+              busy=false; i++;
+              var note=q.label+(yes?" allowed":" not allowed");
+              if(i<P.length) ask(note); else done();
+            },420);
+          });
+        });
+      },1300);
     }
     function done(){
       var cam=ans.camera;
