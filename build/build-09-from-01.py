@@ -276,7 +276,7 @@ GATE = r'''<!-- ENTRANCE -->
 s = cut(s, '<!-- ENTRANCE -->', '<!-- 2: hers', GATE)
 
 s = one(s, 'I am Edda. You answer each question first, and then I show you what the same situation led to at a real American company.',
-        'I am Edda. Laura Mitchell was invented. After the next question I tell you about recruiters who were real, and what one answer to them cost a company in Estonia.')
+        'I am Edda, and I keep the record of cases that really happened. Laura Mitchell was invented for this course. The recruiters in my story were real: they wrote to the engineers of a payments company in Estonia with an offer like hers, and one engineer answered. I tell it on the next page.')
 
 STEPS = r'''<!-- 1 -->
   <section class="scene step two edda" data-stage="Why you" data-mood="rgba(78,124,168,.17)">
@@ -395,8 +395,8 @@ YOURS = r'''window.__showYours=function(){
     var c=EXP.chat||{end:"work"}, p=EXP.prof||"title";
     row("y-chat", c.end==="stop" ? "held" : c.end==="home" ? "unsure" : "open",
       c.fomo ? ( c.end==="stop" ? "You declined, then wanted back in, and chose to ask Laura first before opening her file." :
-                 c.end==="home" ? "You declined, then took the file from your friend to open at home." :
-                                  "You declined, then ran the file your friend forwarded, on your work laptop." ) :
+                 c.end==="home" ? "You declined, then asked your friend for the file and opened it at home." :
+                                  "You declined, then asked your friend for the file and ran it on your work laptop." ) :
       c.first==="no" ? ( c.end==="stop" ? "You declined, and suggested your friend ask her for a call before running her file." :
                          c.end==="home" ? "You declined, and told your friend to run her file at home." :
                                           "You declined, and told your friend to go ahead at the office." ) :
@@ -435,7 +435,7 @@ TALE = r'''var TALE={
 s = cut(s, 'var TALE={', 'var introSlot=', TALE)
 
 PROMPTS = r'''var PROMPTS=[
-   "Meet Edda, your guide",
+   "Has this happened at a real company?",
    "Why did she write to you?",
    "Go back and ask her three things",
    "See your summary"
@@ -493,13 +493,17 @@ GJS = r'''<script>
         }, 650+Math.min(900,list[n].length*9));
       })();
     }
-    function ask(opts){
+    function ask(opts,head){
       reps.classList.remove("off");
       setTimeout(function(){ box.scrollTop = firstAsk ? 0 : box.scrollHeight; firstAsk=false; },60);
-      reps.innerHTML='<div class="reps-h">Your reply</div>';
+      reps.innerHTML='<div class="reps-h">'+(head||"Your reply")+'</div>';
       opts.forEach(function(o){
         var b=document.createElement("button"); b.type="button"; b.className="rep"; b.textContent=o[0];
-        b.addEventListener("click",function(){ reps.classList.add("off"); think(null); add("me",o[0]); setTimeout(o[1],450); });
+        b.addEventListener("click",function(){
+          reps.classList.add("off"); think(null); add("me",o[2]||o[0]);
+          if(o[3]) setTimeout(function(){ add("sys",o[3]); },350);
+          setTimeout(o[1], o[3]?1100:450);
+        });
         reps.appendChild(b);
       });
     }
@@ -577,26 +581,21 @@ GJS = r'''<script>
                        }]]);
                 });
              }],
-             ["Wait, she wrote to me too, and I said no. Can you send me that task?", function(){
+             ["Nice! Out of curiosity, can you forward me the task? I’d like to see what they ask.", function(){
                 rec.fomo=true;
-                her(["Ha! Regretting it already? 🙂",
-                     'Here you go. Do it quickly, she wants it by tomorrow. Maybe we’ll end up colleagues again!<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>'],function(){
-                  think(["Just a quick look. Twenty minutes.","If it goes well, I write to Laura again."]);
-                  ask([["Thanks! I’ll open it right now.", function(){
-                          her("Good luck 👍",function(){
-                            finish("work","You said no to Laura, and then ran her file anyway, on the laptop in front of you, because a friend forwarded it and a good salary was going to somebody else. The job does not exist. Run on your work laptop, the file copies saved passwords and the sessions in which you are already signed in to your company’s systems. Daniel is about to run his copy too."+CLUES,false);
-                          });
-                       }],
-                       ["Thanks, I’ll look at it tonight at home.", function(){
-                          her("Sure. Tell me how it goes!",function(){
-                            finish("home","A file does not become safer because a friend forwarded it: it is still Laura’s file. At home it stays away from your employer, and it still copies saved passwords from the computer that runs it, which there means your email and your bank. The job does not exist, for you or for Daniel."+CLUES,false);
-                          });
-                       }],
-                       ["Thanks. I’ll write to Laura first and ask her a couple of things.", function(){
-                          her("Sure. Tell her I said hi 🙂",function(){
-                            finish("stop","You wanted back in, and that is a normal thing to want: the offer was good, and now a friend might get it. What you did not do is run her file to get there. A file forwarded by a friend is still her file, and asking her first costs you nothing."+CLUES,true);
-                          });
-                       }]]);
+                her(["Sure, here you go 🙂 Tell me if it looks hard.",
+                     '<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>'],function(){
+                  think(["No need to tell him she wrote to me too.","A quick look. If it is easy, I write to Laura again."]);
+                  function act(label,line,then){ return [label,then,"Thanks! 🙂",line]; }
+                  ask([act("Say thanks, and open the file right now","You open the file on the laptop in front of you",function(){
+                          finish("work","You said no to Laura, and then ran her file anyway, on the laptop in front of you, because it came from a friend and a good salary was going to somebody else. The job does not exist. Run on your work laptop, the file copies saved passwords and the sessions in which you are already signed in to your company’s systems. Daniel is about to run his copy too."+CLUES,false);
+                       }),
+                       act("Say thanks, and open it tonight at home","That evening you open the file on your own computer",function(){
+                          finish("home","A file does not become safer because a friend forwarded it: it is still Laura’s file. At home it stays away from your employer, and it still copies saved passwords from the computer that runs it, which there means your email and your bank. The job does not exist, for you or for Daniel."+CLUES,false);
+                       }),
+                       act("Say thanks, and write to Laura before opening it","You leave the file closed and open the chat with Laura",function(){
+                          finish("stop","You wanted back in, and that is a normal thing to want: the offer was good, and now a friend might get it. What you did not do is run her file to get there. A file forwarded by a friend is still her file, and asking her first costs you nothing."+CLUES,true);
+                       })],"What you do next");
                 });
              }]]);
       });
@@ -664,7 +663,7 @@ GJS = r'''<script>
     var BACK={ who:"Laura", name:"Laura Mitchell", ini:"LM", cls:"her", Q:LAURA.Q, fb:LAURA.fb,
       bk:"Before you open the file", lede:"You write to Laura again, before you open the file Daniel sent.",
       q:"Send her each of the three requests under the chat. Her answer appears in the chat, and what a real recruiter says to the same request appears on the right.",
-      pre:[["sys","Thursday"],["me","Hi Laura, is the role still open? A friend showed me the skills task."],
+      pre:[["sys","Thursday"],["me","Hi Laura, I\u2019ve thought about it again. Is the role still open?"],
            ["her","Of course! So glad you changed your mind 🙂"],
            ["her",'Here is the task, it takes about 20 minutes. The client would love to have it by tomorrow.<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>']] };
     function build(){
