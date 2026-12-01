@@ -95,7 +95,7 @@ CSS = r'''
 #gate.done .ctx{display:none}
 .mp-b p:nth-child(2){margin-bottom:8px}
 .mp-b p.sig{color:var(--ink-m)}
-html.staged .ctx{margin-bottom:12px}
+html.staged .ctx{margin-bottom:8px}
 html.staged .mpane{padding:10px 18px !important}
 html.staged .mp-f{padding-bottom:6px !important;margin-bottom:7px !important}
 html.staged .mbar{margin-top:7px !important;padding:5px 10px !important}
@@ -146,8 +146,8 @@ html.staged #gate .sub{font-size:17px;line-height:1.4;margin-bottom:10px}
 html.staged #gate .tag{display:none}
 html.staged .vnote{display:none}
 html.staged .brd-do{font-size:15px;margin-bottom:12px}
-html.staged .mpane{min-height:250px;padding:12px 18px}
-html.staged .mrow{padding:5px 14px 5px}
+html.staged .mpane{min-height:236px;padding:12px 18px}
+html.staged .mrow{padding:4px 14px 4px}
 html.staged .mrow span{font-size:12px}
 html.staged .mlh{padding:8px 14px 6px}
 html.staged .mp-s{font-size:16px;margin-bottom:6px}
