@@ -51,6 +51,7 @@ CSS = r'''
 /* part 1: the found laptop */
 .found{display:grid;gap:16px}
 .found>*{min-width:0}
+.found .lap{align-self:start}
 .win{min-width:0;overflow-wrap:anywhere}
 .knowbtn{margin-top:12px}
 @media(max-width:560px){ .desk{grid-template-columns:1fr !important} .dock{grid-template-columns:repeat(3,1fr);gap:5px} .app{font-size:12px;padding:7px 6px;gap:4px} .app svg{display:none} }
@@ -82,7 +83,9 @@ CSS = r'''
 .seen ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .seen li{font-size:15px;line-height:1.4;color:var(--tn);padding-left:20px;position:relative}
 .seen li::before{content:"";position:absolute;left:2px;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--gd)}
-.seen .none{color:var(--tf);font-size:14.5px}
+.seen li.todo2{color:var(--tf)} .seen li.todo2::before{background:none;border:1.5px solid var(--tf);width:7px;height:7px}
+.seen li b{color:var(--tw);font-weight:500}
+.seen li small{display:block;font-size:13px;color:#E7C06F;margin-top:1px}
 .knowbtn{appearance:none;cursor:pointer;font:inherit;font-size:15.5px;margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;
  padding:12px 16px;border-radius:11px;border:1px solid rgba(52,183,125,.55);background:rgba(52,183,125,.16);color:var(--tw)}
 .knowbtn i{font-style:normal;color:var(--ac)}
@@ -225,13 +228,13 @@ BODY = r'''<!-- ENTRANCE -->
   <section class="gate step" id="gate" data-mood="rgba(78,124,168,.15)">
       <div class="tag">Laptop security</div>
       <h1>Somebody left a laptop on the train.</h1>
-      <p class="sub">It is on the seat next to you, the train is empty, and there is no name on it. You want to give it back, so you have to find out whose it is. Look inside until you know.</p>
+      <p class="sub">It is on the seat next to you, the train is empty, and there is no name on it. To give it back you need three things: the owner&rsquo;s name, the company, and a phone number. Look inside until you have all three.</p>
       <div class="found">
         <div class="lap"><div class="scr shut" id="scr"><button type="button" class="lid" id="lid">Open the lid</button></div></div>
         <div class="seen">
-          <div class="seen-h">What you have seen so far</div>
-          <ul id="seenlist"><li class="none">Nothing yet. The laptop is closed.</li></ul>
-          <button type="button" class="knowbtn" id="knowbtn" hidden><span>I have the owner&rsquo;s name</span><i>&rarr;</i></button>
+          <div class="seen-h">What you need to give it back</div>
+          <ul id="seenlist"></ul>
+          <button type="button" class="knowbtn" id="knowbtn" hidden><span>I have all three</span><i>&rarr;</i></button>
         </div>
       </div>
       <div class="vnote">An invented example. Ana Ribeiro and Kestrel Freight are not real.</div>
@@ -341,21 +344,22 @@ GJS = r'''<script>
     var scr=document.getElementById("scr"), list=document.getElementById("seenlist"), know=document.getElementById("knowbtn"),
         gate=document.getElementById("gate"); if(!scr) return;
     var APPS={
-      mail:{name:"Mail", saw:"Her name and her work email address: Ana Ribeiro, Kestrel Freight",
-        html:'<h4>Inbox &middot; <mark>Ana Ribeiro</mark> &lt;ana.ribeiro@kestrelfreight.example&gt;</h4><ul><li><b>Payroll</b> &middot; November run approved, 214 employees</li><li><b>Morrow &amp; Lind</b> &middot; Re: contract renewal, our final price</li><li><b>Your bank</b> &middot; A new device signed in to your account</li></ul>'},
-      docs:{name:"Documents", saw:"A payroll file with every salary in her company, and a scan of her passport",
-        html:'<h4>Documents &middot; 3 recent files</h4><ul><li><b>Payroll-November.xlsx</b> &middot; 214 names, salaries, bank accounts</li><li><b>Customers-full-list.xlsx</b> &middot; contacts and contract prices</li><li><b>Passport-scan-<mark>Ana-Ribeiro</mark>.pdf</b></li></ul>'},
-      web:{name:"Browser", saw:"Her bank, her email and the HR portal, each one click from being signed in",
-        html:'<h4>Browser &middot; saved sign-ins for <mark>ana.ribeiro</mark></h4><ul><li><b>Bank</b> &middot; password saved, sign in with one click</li><li><b>Work email</b> &middot; already signed in</li><li><b>HR portal</b> &middot; password saved, sign in with one click</li></ul>'}
+      docs:{name:"Documents", need:"The owner\u2019s name", got:"Ana Ribeiro", also:"From a scan of her passport. Next to it: a payroll file with 214 salaries.",
+        html:'<h4>Documents &middot; 3 recent files</h4><ul><li><b>Passport-scan-<mark>Ana-Ribeiro</mark>.pdf</b></li><li><b>Payroll-November.xlsx</b> &middot; 214 names, salaries, bank accounts</li><li><b>Customers-full-list.xlsx</b> &middot; contacts and contract prices</li></ul>'},
+      mail:{name:"Mail", need:"The company", got:"Kestrel Freight", also:"From her work inbox. Next to it: a contract price and a bank alert.",
+        html:'<h4>Inbox &middot; a.ribeiro@<mark>kestrelfreight</mark>.example</h4><ul><li><b>Payroll</b> &middot; November run approved, 214 employees</li><li><b>Morrow &amp; Lind</b> &middot; Re: contract renewal, our final price</li><li><b>Your bank</b> &middot; A new device signed in to your account</li></ul>'},
+      web:{name:"Browser", need:"A phone number", got:"555 0142", also:"From her HR profile, already signed in. Next to it: a saved bank password.",
+        html:'<h4>Browser &middot; open tabs and saved sign-ins</h4><ul><li><b>HR portal</b> &middot; signed in &middot; My profile &middot; mobile <mark>555 0142</mark></li><li><b>Bank</b> &middot; password saved, sign in with one click</li><li><b>Work email</b> &middot; already signed in</li></ul>'}
     };
     var seen=[], opened=false;
     function paintSeen(){
-      var h="";
-      if(opened) h+="<li>The lid opened straight onto the desktop. No password was asked.</li>";
-      seen.forEach(function(k){ h+="<li>"+APPS[k].saw+".</li>"; });
-      list.innerHTML=h||'<li class="none">Nothing yet. The laptop is closed.</li>';
-      know.hidden=!seen.length;
+      list.innerHTML=["docs","mail","web"].map(function(k){
+        var a=APPS[k];
+        return seen.indexOf(k)<0 ? '<li class="todo2">'+a.need+'</li>' : '<li><b>'+a.need+': '+a.got+'</b><small>'+a.also+'</small></li>';
+      }).join("");
+      know.hidden=seen.length<3;
     }
+    paintSeen();
     function show(k){
       if(gate.classList.contains("done")) return;
       if(seen.indexOf(k)<0) seen.push(k);
@@ -367,16 +371,14 @@ GJS = r'''<script>
       opened=true; scr.classList.remove("shut");
       scr.innerHTML='<div class="desk"><div class="dock">'+["mail","docs","web"].map(function(k){
         return '<button type="button" class="app" data-a="'+k+'">'+ic(k)+APPS[k].name+'</button>'; }).join("")+
-        '</div><div class="win" style="display:flex;flex-direction:column"><p class="hello">The desktop is open. Nothing asked you for a password. Open something to find out whose laptop this is.</p></div></div>';
+        '</div><div class="win" style="display:flex;flex-direction:column"><p class="hello">The desktop is open. Nothing asked you for a password. Open each of the three to find what you need.</p></div></div>';
       scr.querySelectorAll(".app").forEach(function(a){ a.addEventListener("click",function(){ show(a.dataset.a); }); });
       paintSeen();
     });
     know.addEventListener("click",function(){
       if(gate.classList.contains("done")) return;
       E.found={seen:seen.slice()};
-      var rest=["mail","docs","web"].filter(function(k){ return seen.indexOf(k)<0; });
-      var fb="The owner is called Ana Ribeiro, and you learned that "+(seen.length===1?"with the first thing you opened":"within a minute")+". You only wanted to give it back. On the way you could read her email, a payroll file with 214 people's salaries and bank accounts, and sign in to her bank, because nothing on this laptop asked who you were.";
-      if(rest.length) fb+=" You did not open "+(rest.length===2?"the other two":"the "+APPS[rest[0]].name.toLowerCase())+", and "+(rest.length===2?"they were":"it was")+" just as open.";
+      var fb="You have what you need: Ana Ribeiro, Kestrel Freight, 555 0142. To get those three things you went through her passport scan, her work inbox and her HR profile. Next to them were a payroll file with 214 people\u2019s salaries and bank accounts, and a saved password to her bank. You only wanted to give the laptop back, and nothing on it asked who you were.";
       var hid=document.getElementById("g-ok"); hid.dataset.fb=fb; hid.click();
     });
   })();
