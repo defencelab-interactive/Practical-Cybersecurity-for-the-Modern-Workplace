@@ -41,7 +41,7 @@ Each course follows a consistent structure: story → content with interactive e
 
 | # | Course | Hook | AI Buddy | Time |
 |---|---|---|---|---|
-| 7 | **Laptop Security Settings** | An unlocked laptop left for 90 seconds led to a $2.3M ransomware attack. Three settings prevent this. | — | ~6 min |
+| 7 | **Laptop Security: What a Lost Laptop Gives Away** | The reader finds a laptop on a train and looks inside to return it; then the laptop is theirs and somebody else finds it (two switches: screen lock, disk encryption); then three checks on their real laptop (Windows or Mac) and a personal report. No narrator, invented example. | — | ~6 min |
 | 8 | **Phone Security Settings** | Your phone holds more access than your laptop — email, bank, authenticator, contacts. Is it secured? | — | ~6 min |
 
 ### 🌐 Online Presence
@@ -225,7 +225,7 @@ No two courses open the same way. Spot types built to date:
 | 3 | Audit your own desk right now | `audit` |
 | 4 | One forum password, then the cascade | narrative + `quiz` |
 | 6 | Two emails, one is fake | `compare` |
-| 7 | Three things people believe | `myths` |
+| 7 | A found laptop on a train | simulation, then checks on the reader's own laptop |
 | 8 | Which would hurt more to lose | `weigh` |
 | 9 | Guess how much the post gives away | `estimate` |
 | 10 | Sort six things into fine / not mine | `sort` |
@@ -865,7 +865,7 @@ a scene-2 checklist that assembles the learner's personal action plan.
 | Course 5 | MFA: The Second Step | — | **Dropped.** Course 4 covers passwords and the second step in one pass; splitting them would mean either removing MFA from Course 4 or repeating it. |
 | Course 6 | Phishing Emails: Telling a Real Message From a Fake | `courses/06-the-447-email.html` | Rebuilt 1 Dec 2026 as an inbox of six emails, then reading an address, then the reader's own mail app. No narrator. ~6 min |
 | Byte 1b | Security Tools Worth Knowing About | `bytes/01b-security-toolkit.html` | Built |
-| Course 7 | Laptop Security Settings | `courses/07-laptop-security.html` | Built as *Laptop Security: Updates, Extensions and Public WiFi*, opens with a myth-buster. ~5 min |
+| Course 7 | Laptop Security: What a Lost Laptop Gives Away | `courses/07-laptop-security.html` | Rebuilt: found laptop, then yours, then three checks on the real laptop. ~6 min |
 | Course 8 | Phone Security Settings | `courses/08-phone-security.html` | Built as *Phone Security: Permissions, Charging and a Lost Phone*, opens by weighing laptop against phone. ~5 min |
 | Course 9 | Social Media: What You're Really Sharing | `courses/09-online-presence.html` | Built as *What You Post About Work, and Who Is Reading It*, opens by estimating how much one post gives away. ~5 min |
 | Byte 2a | Who to Check With Before You Act | `bytes/02a-verification-card.html` | Built — adapts to org size; `ORG` block at the top lets a client pre-fill their own details |
@@ -887,7 +887,7 @@ learning path use the same opening.
 | 3 | Self-audit — look at the room you are in |
 | 4 | Story — the domino effect |
 | 6 | Challenge / cold open — two emails, pick the fake |
-| 7 | Myth-buster — three beliefs about laptops, true or false |
+| 7 | A laptop found on a train: look inside to return it |
 | 8 | Weigh two options — laptop or phone, which costs you more |
 | 9 | Estimate — guess how many useful details one post holds, then see them |
 
