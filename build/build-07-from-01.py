@@ -9,7 +9,7 @@ Three parts, none of them a quiz:
   3. Three checks on their real laptop while the course waits, and a report.
 No narrator. The person and the company in the example are invented.
 """
-import sys
+import sys, os
 REPO = '/home/claude/defencelab-interactive/practical-cybersecurity-for-the-modern-workplace/'
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'preview/07-laptop-security.html'
 s = open(REPO + 'courses/01-security-basics.html').read()
@@ -621,3 +621,4 @@ assert s.rstrip().endswith('</body></html>')
 s = s.rstrip()[:-len('</body></html>')] + GJS + '\n'
 open(REPO + OUT, 'w').write(s)
 print('written', OUT, len(s))
+import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'covers.py'), REPO + OUT], check=True)

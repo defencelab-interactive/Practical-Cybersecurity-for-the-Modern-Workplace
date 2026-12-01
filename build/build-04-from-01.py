@@ -10,7 +10,7 @@ real case for her to tell, and a reader who starts here would not know her.
 The header, the progress bar, XP, the stage for the LMS and the step engine are
 course 1's. Each board hands its result to the engine through a hidden option.
 """
-import sys
+import sys, os
 REPO = '/home/claude/defencelab-interactive/practical-cybersecurity-for-the-modern-workplace/'
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'preview/04-passwords-mfa.html'
 s = open(REPO + 'courses/01-security-basics.html').read()
@@ -519,3 +519,4 @@ assert s.rstrip().endswith('</body></html>')
 s = s.rstrip()[:-len('</body></html>')] + GJS + '\n'
 open(REPO + OUT, 'w').write(s)
 print('written', OUT, len(s))
+import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'covers.py'), REPO + OUT], check=True)

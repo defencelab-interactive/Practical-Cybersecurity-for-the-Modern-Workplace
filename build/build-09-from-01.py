@@ -633,7 +633,7 @@ GJS = r'''<script>
              }]]);
       });
     }
-    s1();
+    if(window.__coverUp) document.addEventListener("dl:start",function(){ setTimeout(s1,700); },{once:true}); else s1();
   })();
 
   /* ---------- the same chat, three requests ----------
@@ -726,3 +726,4 @@ assert s.rstrip().endswith('</body></html>')
 s = s.rstrip()[:-len('</body></html>')] + GJS + '\n'
 open(REPO + OUT, 'w').write(s)
 print('written', OUT, len(s))
+import subprocess; subprocess.run([sys.executable, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'covers.py'), REPO + OUT], check=True)
