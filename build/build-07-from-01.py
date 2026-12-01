@@ -231,7 +231,7 @@ BODY = r'''<!-- ENTRANCE -->
         <div class="seen">
           <div class="seen-h">What you have seen so far</div>
           <ul id="seenlist"><li class="none">Nothing yet. The laptop is closed.</li></ul>
-          <button type="button" class="knowbtn" id="knowbtn" hidden><span>I know whose it is</span><i>&rarr;</i></button>
+          <button type="button" class="knowbtn" id="knowbtn" hidden><span>I have the owner&rsquo;s name</span><i>&rarr;</i></button>
         </div>
       </div>
       <div class="vnote">An invented example. Ana Ribeiro and Kestrel Freight are not real.</div>
@@ -250,7 +250,7 @@ BODY = r'''<!-- ENTRANCE -->
     <div class="dec" data-k="r2" data-noconf="1">
         <div class="beat"><i></i><span class="bk">Now it is yours</span></div>
         <p class="lede">Now imagine that the laptop on that seat is yours.</p>
-        <p class="q">You only wanted to give Ana's laptop back. The person who picks up yours wants what is on it. Set the two switches the way you think protects you, then press &ldquo;Leave it on the train&rdquo; and watch what he does.</p>
+        <p class="q">You only wanted to give that laptop back to its owner. The person who picks up yours wants what is on it. Set the two switches the way you think protects you, then press &ldquo;Leave it on the train&rdquo; and watch what he does.</p>
         <div class="swrow">
           <button type="button" class="sw" data-s="lock" aria-pressed="false"><span class="tg2"></span><div><b>The screen locks by itself</b><span>After a few minutes it asks for your password</span></div></button>
           <button type="button" class="sw" data-s="enc" aria-pressed="false"><span class="tg2"></span><div><b>The disk is encrypted</b><span>The files cannot be read without your sign-in</span></div></button>
@@ -260,7 +260,7 @@ BODY = r'''<!-- ENTRANCE -->
           <div class="mv" id="mv1"><small>His first move</small><b>He opens the lid</b><p>Not tried yet.</p></div>
           <div class="mv" id="mv2"><small>His second move</small><b>He takes the disk out and plugs it into his own computer</b><p>Not tried yet.</p></div>
         </div>
-        <div class="blog" id="log2" aria-live="polite">Both switches are off, the way Ana's laptop was. Change them or leave them, then let him try.</div>
+        <div class="blog" id="log2" aria-live="polite">Both switches are off, the way they were on the laptop you found. Change them or leave them, then let him try.</div>
         <div class="opts hid"><button type="button" class="opt" id="r-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button><button type="button" class="opt" id="r-no" tabindex="-1"><span class="mk"></span></button></div>
         <div class="pay">
           <span class="vt" id="r-vt">What stopped him</span>
@@ -375,7 +375,7 @@ GJS = r'''<script>
       if(gate.classList.contains("done")) return;
       E.found={seen:seen.slice()};
       var rest=["mail","docs","web"].filter(function(k){ return seen.indexOf(k)<0; });
-      var fb="It is Ana Ribeiro's, and you learned that "+(seen.length===1?"with the first thing you opened":"within a minute")+". You only wanted to give it back. On the way you could read her email, a payroll file with 214 people's salaries and bank accounts, and sign in to her bank, because nothing on this laptop asked who you were.";
+      var fb="The owner is called Ana Ribeiro, and you learned that "+(seen.length===1?"with the first thing you opened":"within a minute")+". You only wanted to give it back. On the way you could read her email, a payroll file with 214 people's salaries and bank accounts, and sign in to her bank, because nothing on this laptop asked who you were.";
       if(rest.length) fb+=" You did not open "+(rest.length===2?"the other two":"the "+APPS[rest[0]].name.toLowerCase())+", and "+(rest.length===2?"they were":"it was")+" just as open.";
       var hid=document.getElementById("g-ok"); hid.dataset.fb=fb; hid.click();
     });
@@ -421,7 +421,7 @@ GJS = r'''<script>
           var vt=document.getElementById("r-vt"); if(vt){ vt.textContent="Both switches, together"; vt.classList.remove("miss"); }
           return;
         }
-        log.innerHTML = (!on.lock && !on.enc) ? "<b>He has everything, exactly as you had Ana's.</b> Turn on what you think would have stopped him, and leave the laptop again."
+        log.innerHTML = (!on.lock && !on.enc) ? "<b>He has everything, exactly as you had on the laptop you found.</b> Turn on what you think would have stopped him, and leave the laptop again."
           : (on.lock && !on.enc) ? "<b>The password screen held him up for ten minutes.</b> Then he took the disk out, and the disk has no password screen. Change the switches and leave the laptop again."
           : "<b>Encryption did not help here, because the laptop was open.</b> It protects a laptop that is locked or switched off. Change the switches and leave the laptop again.";
       },3300);
