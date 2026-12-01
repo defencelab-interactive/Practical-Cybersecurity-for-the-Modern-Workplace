@@ -2195,7 +2195,8 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
 .showbtn[hidden]{display:none}
 .blog{font-size:16px;line-height:1.45;color:var(--tn);flex:1;min-width:240px;text-wrap:pretty}
 .blog b{color:var(--tw);font-weight:500}
-.dec.done .micbar{display:none}
+.dec.done .micbar,.dec.done #micnote{display:none}
+#micnote{margin-top:8px}
 
 /* part 3: your own phone */
 .own{display:grid;gap:14px}
@@ -2399,6 +2400,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
         <p class="lede">This is the list of apps allowed to use the microphone on one phone.</p>
         <p class="q">Four of the eight have no reason to listen. For each app, ask one thing: would its main job stop working without the microphone? Switch off the apps where the answer is no, then press &ldquo;Check the list&rdquo;.</p>
         <div class="mic" id="mic"></div>
+        <div class="vnote" id="micnote">An invented phone. The apps in this list are not real.</div>
         <div class="micbar">
           <button type="button" class="runbtn" id="checkbtn"><span>Check the list</span><i>&rarr;</i></button>
           <button type="button" class="showbtn" id="showbtn" hidden>Show me the four</button>
@@ -3926,7 +3928,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
     var dec=save.closest(".dec"), os=/iPhone|iPad|Mac/.test(navigator.platform||"")?"ios":"and";
     var STEPS={
       ios:["Open <em>Settings</em> on your iPhone.","Go to <em>Privacy &amp; Security</em>.","Tap <em>Microphone</em>. The apps with a green switch are the ones allowed."],
-      and:["Open <em>Settings</em> on your phone.","Go to <em>Security &amp; privacy</em>, then <em>Privacy</em>, then <em>Permission manager</em>. On some phones it is <em>Settings</em>, <em>Privacy</em>, <em>Permission manager</em>.","Tap <em>Microphone</em> and count the apps under <em>Allowed</em>."]};
+      and:["Open <em>Settings</em> on your phone.","Go to <em>Security &amp; privacy</em>, then <em>Privacy</em>, then <em>Permission manager</em>. If your phone has no such menu, type <em>Permission manager</em> into the search box at the top of Settings.","Tap <em>Microphone</em> and count the apps under <em>Allowed</em>."]};
     function fill(){
       var box=document.getElementById("osbox");
       box.innerHTML='<span class="ospick"><span>My phone is an</span><button type="button" data-o="ios"'+(os==="ios"?' class="cur"':'')+'>iPhone</button><button type="button" data-o="and"'+(os==="and"?' class="cur"':'')+'>Android</button></span>';
