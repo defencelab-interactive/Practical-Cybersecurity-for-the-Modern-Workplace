@@ -560,7 +560,7 @@ GJS = r'''<script>
       add("sys","Thursday");
       her(['Hey! Need a second opinion on something. A recruiter called Laura Mitchell wrote to me on Monday about a senior role.<br><button type="button" class="plink" data-vp="1">Her profile: Laura Mitchell ↗</button>',
            "I’ve already had a video call with their hiring manager, it went well. 40% more than I get now.",
-           'Now she’s sent a skills task, 20 minutes. I’m at the office and was going to run it now, on this laptop. Looks fine to you?<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>'],function(){
+           'Now she’s sent a skills task, a small app to install, 20 minutes. I’m at the office and was going to run it now, on this laptop. Looks fine to you?'],function(){
         think(["Laura Mitchell. The same one who wrote to me.","And I said no. Now he may get that salary."]);
         var RUN="The job does not exist, and the file is the reason she wrote to both of you. She never had to ask for his office laptop: it was the one on his desk. Run there, the file copies saved passwords and the sessions in which he is already signed in to his company’s systems.";
         var HOME="Keeping it off the office laptop protected Daniel’s employer. It did not protect Daniel: the file copies saved passwords from whichever computer runs it, and at home that means his email and his bank. The job does not exist. The sign was the file itself: a real employer tests you on a call or on its own site, and does not send a program to run.";
@@ -655,7 +655,7 @@ GJS = r'''<script>
     var DAN={ who:"Daniel", name:"Daniel Reed", ini:"DR", cls:"dr", team:true,
       bk:"The same chat, one step back", lede:"Back to the chat with Daniel, before he runs the file.",
       q:"This time, suggest what he could ask her first. Send each of the three suggestions under the chat. Laura’s answer comes back through Daniel, and what a real recruiter says to the same request appears on the right.",
-      pre:[["sys","Thursday"],["her",'Now she’s sent a skills task, 20 minutes. I’m at the office and was going to run it now, on this laptop. Looks fine to you?<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>']],
+      pre:[["sys","Thursday"],["her",'Now she’s sent a skills task, a small app to install, 20 minutes. I’m at the office and was going to run it now, on this laptop. Looks fine to you?']],
       Q:[{b:"Suggest he asks for an email from her company address", s:"An email from her company address", q:"Before you run it, maybe ask her to send the details from her company email address?", a:"Asked. She says their mail is being moved to a new system this week, and to keep it in the chat."},
          {b:"Suggest he asks to do the task without installing anything", s:"The task without installing anything", q:"Could you ask if you can do the task on a call or in a shared doc, without installing anything?", a:"She says the client uses its own test app and it has to be installed. That’s their process, apparently."},
          {b:"Suggest he says he will call her office", s:"A call to her office to confirm", q:"I’d tell her you’ll call their office on the number from the website, just to confirm the role.", a:"She says she works remotely, so there’s no office line. And that the client decides tomorrow."}],
