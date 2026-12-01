@@ -54,17 +54,34 @@ CSS = r'''
 /* the chat and her profile */
 .talk{display:grid;gap:16px;width:100%;align-self:stretch}
 .talk>*{min-width:0}
-.rcol{display:flex;flex-direction:column;gap:12px;min-width:0}
-.thk{display:grid;gap:7px;align-content:start;min-height:74px}
-.thk p{position:relative;justify-self:start;max-width:100%;font-size:14.5px;font-style:italic;line-height:1.35;color:var(--tw);background:rgba(237,239,236,.1);
- border:1px solid rgba(237,239,236,.28);border-radius:14px 14px 14px 4px;padding:7px 13px;animation:c9in .35s ease both}
-.thk p:nth-child(2){justify-self:end;border-radius:14px 14px 4px 14px}
-.thk-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)}
+.rcol{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.thk{display:grid;gap:16px;align-content:center;padding:0 6px 0 26px}
+.thk-h{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)}
+.thk p{position:relative;justify-self:start;max-width:340px;font-family:var(--disp,Georgia,serif);font-size:19px;font-style:italic;line-height:1.3;color:var(--tw);
+ background:rgba(217,169,75,.1);border:1.5px solid rgba(217,169,75,.5);border-radius:22px;padding:12px 18px;animation:c9in .4s ease both}
+.thk p::before,.thk p::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(217,169,75,.5);background:rgba(217,169,75,.1)}
+.thk p::before{width:11px;height:11px;left:-13px;bottom:4px}
+.thk p::after{width:6px;height:6px;left:-23px;bottom:-3px}
+.thk p:nth-of-type(2){margin-left:34px}
+.vp{appearance:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:600;margin-left:auto;flex:none;background:#fff;color:#1A4FA0;border:1.5px solid #9DB6DA;border-radius:18px;padding:5px 13px}
+.vp:hover{background:#EAF2FB}
+.prof{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 12px 26px rgba(0,0,0,.34);overflow:hidden;animation:c9in .3s ease both}
+.prof[hidden]{display:none}
+.prof-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 12px;background:#F1F4F5;border-bottom:1px solid #E3E7EA;font-size:12px;color:#5C6A72}
+.prof-bar button{appearance:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:600;background:none;border:0;color:#1A4FA0;padding:2px 0}
+.prof-ban{height:34px;background:linear-gradient(120deg,#7FA6C9,#B7C9D9)}
+.prof-top{display:flex;gap:12px;align-items:flex-end;padding:0 16px;margin-top:-20px}
+.prof-top .ava.lg{border:3px solid #fff}
+.prof .nm{display:block;font-size:17px;font-weight:700;margin-top:22px}
+.prof .ttl{font-size:13px;color:#3A474E;line-height:1.3}
+.prof .loc{font-size:12px;color:#7A878E} .prof .loc u{color:#1A4FA0;text-decoration:none}
+.prof .facts{padding:8px 10px 12px}
+#gate.done .prof-bar button,#gate.done .vp{display:none}
 #gate.done .thk{display:none}
 .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2EAD6B;margin-right:5px}
 .chat-h span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat-h>div:last-child{min-width:0}
-@media(max-width:899px){ .rcol{flex-direction:column-reverse} }
+@media(max-width:899px){ .thk{padding-left:22px;min-height:120px} .thk p{font-size:17px} }
 @media(max-width:899px){ .chat{height:420px} }
 @media(min-width:900px){ .talk{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:stretch} }
 .chat{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 12px 26px rgba(0,0,0,.34);display:flex;flex-direction:column;overflow:hidden;height:360px}
@@ -89,15 +106,10 @@ CSS = r'''
 .rep{appearance:none;cursor:pointer;font:inherit;font-size:14.5px;text-align:left;line-height:1.35;background:#fff;color:var(--ink);border:1.5px solid #C9D3D8;border-radius:18px;padding:8px 14px}
 .rep:hover{border-color:#1F6A41;background:#F1F8F4}
 .reps.off{display:none}
-.card{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 12px 26px rgba(0,0,0,.34);padding:14px 16px;display:flex;flex-direction:column;gap:9px}
-.card-top{display:flex;gap:12px;align-items:center}
-.card b.nm{display:block;font-size:17px;font-weight:700}
-.card .ttl{font-size:13px;color:#3A474E;line-height:1.35}
 .facts{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:13.5px}
 .facts li{padding:5px 9px;border-radius:8px;border:1.5px solid transparent;display:flex;justify-content:space-between;gap:10px}
 .facts li span{color:#5C6A72}
 .facts li b{font-weight:600;text-align:right}
-.card .seenh{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#7A878E}
 #gate.done .facts li.clue{border-color:#D9A94B;background:#FBF3DF}
 #gate.done .facts li.clue b::after{content:" \2190";color:#B5862A}
 
@@ -131,10 +143,9 @@ html.staged .gate h1{font-size:31px;margin-bottom:6px}
 html.staged .gate .tag{margin-bottom:6px}
 html.staged #gate .sub{font-size:16px;line-height:1.42;margin-bottom:10px}
 html.staged .chat{height:346px}
-html.staged .card{padding:11px 14px;gap:6px}
 html.staged .facts li{padding:3px 9px}
-html.staged .thk p{font-size:13.5px;padding:6px 12px}
-html.staged .thk{min-height:66px;gap:5px}
+html.staged .thk p{font-size:17.5px;padding:10px 16px}
+html.staged .prof .facts{padding:6px 10px 9px}
 html.staged .msg{font-size:13.5px;padding:7px 12px}
 html.staged .rep{font-size:13.5px;padding:6px 13px}
 html.staged .reps{padding:8px 12px;gap:5px}
@@ -142,7 +153,10 @@ html.staged .facts{font-size:13px}
 html.staged #gate.done .sub,html.staged #gate.done .tag{display:none}
 html.staged #gate.done h1{font-size:27px;margin-bottom:8px}
 html.staged #gate.done .chat{height:232px}
-html.staged #gate.done .card{padding:10px 14px;gap:6px}
+html.staged #gate.done .prof-ban,html.staged #gate.done .prof-bar,html.staged #gate.done .prof .loc{display:none}
+html.staged #gate.done .prof-top{margin-top:8px;align-items:center}
+html.staged #gate.done .prof .nm{margin-top:0}
+html.staged #gate.done .prof-top .ava.lg{width:42px;height:42px;font-size:15px}
 html.staged #gate.done .facts li{padding:3px 9px}
 html.staged .scene.brd .lede{font-size:25px;line-height:1.22;margin-bottom:8px}
 html.staged .scene.brd .q{font-size:16.5px;margin-bottom:12px}
@@ -167,21 +181,25 @@ GATE = r'''<!-- ENTRANCE -->
       <p class="sub">The message arrives on the professional network where your profile shows your employer and your job title. Answer her the way you would on an ordinary working day.</p>
       <div class="talk">
         <div class="chat">
-          <div class="chat-h" id="chat-h"><div class="ava">LM</div><div><b>Laura Mitchell</b><span><i class="live"></i>Active now &middot; Senior Talent Partner at Norbridge Digital</span></div></div>
+          <div class="chat-h" id="chat-h"><div class="ava">LM</div><div><b>Laura Mitchell</b><span><i class="live"></i>Active now &middot; Senior Talent Partner at Norbridge Digital</span></div><button type="button" class="vp" data-vp="1">View profile</button></div>
           <div class="msgs" id="msgs"></div>
           <div class="reps" id="reps"></div>
         </div>
-        <div class="rcol"><div class="card">
-          <div class="seenh">Her profile, as the network shows it</div>
-          <div class="card-top"><div class="ava lg">LM</div><div><b class="nm">Laura Mitchell</b><div class="ttl">Senior Talent Partner at Norbridge Digital<br>Connecting top talent with global fintech</div></div></div>
-          <ul class="facts">
-            <li class="clue"><span>Member since</span><b>7 weeks ago</b></li>
-            <li class="clue"><span>Connections</span><b>58</b></li>
-            <li class="clue"><span>Connections you share</span><b>None</b></li>
-            <li class="clue"><span>Norbridge Digital</span><b>23 followers</b></li>
-          </ul>
+        <div class="rcol" id="rcol">
+          <div class="thk" id="thk" aria-live="polite"></div>
+          <div class="prof" id="prof" hidden>
+            <div class="prof-bar"><span>Laura Mitchell &middot; profile</span><button type="button" id="profx">&larr; Back to the chat</button></div>
+            <div class="prof-ban"></div>
+            <div class="prof-top"><div class="ava lg">LM</div><div><b class="nm">Laura Mitchell</b><div class="ttl">Senior Talent Partner at Norbridge Digital</div><div class="loc">London area &middot; <u>Contact info</u></div></div></div>
+            <ul class="facts">
+              <li class="clue"><span>Joined the network</span><b>7 weeks ago</b></li>
+              <li class="clue"><span>Connections</span><b>58</b></li>
+              <li class="clue"><span>Mutual connections</span><b>None</b></li>
+              <li class="clue"><span>Experience</span><b>Norbridge Digital &middot; 12 years</b></li>
+              <li class="clue"><span>Norbridge Digital, company page</span><b>23 followers</b></li>
+            </ul>
+          </div>
         </div>
-        <div class="thk" id="thk" aria-live="polite"></div></div>
       </div>
       <div class="vnote">An invented example. Laura Mitchell, Daniel Reed and Norbridge Digital are not real.</div>
       <div class="opts hid" id="g-opts"><button type="button" class="opt" id="g-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button><button type="button" class="opt" id="g-no" tabindex="-1"><span class="mk"></span></button></div>
@@ -396,13 +414,25 @@ GJS = r'''<script>
       });
     }
     function finish(end,fb,ok){
-      rec.end=end; E.chat=rec;
+      rec.end=end; rec.looked=looked; E.chat=rec; fb=fb.replace(CLUES,clues()); showProf(true);
       reps.classList.add("off");
       var hid=document.getElementById(ok?"g-ok":"g-no"); hid.dataset.fb=fb; hid.click();
       var vt=document.getElementById("g-vt"); if(vt){ vt.textContent="Where this conversation was going"; vt.classList.remove("miss"); }
       [80,500,1200].forEach(function(ms){ setTimeout(function(){ box.scrollTop=box.scrollHeight; },ms); });
     }
-    var CLUES=" Her profile had the signs all along, and they are marked now: seven weeks old, 58 connections, none shared with you, a company page with 23 followers.";
+    var CLUES="§C§", looked=false;
+    var prof=document.getElementById("prof");
+    function showProf(on){ prof.hidden=!on; thk.style.display=on?"none":""; }
+    document.getElementById("chat-h").addEventListener("click",function(e){
+      if(!e.target.closest("[data-vp]") || gate.classList.contains("done")) return;
+      looked=true; showProf(prof.hidden);
+    });
+    document.getElementById("profx").addEventListener("click",function(){ showProf(false); });
+    function clues(){
+      return (looked ? " You opened her profile during the chat, so you had seen the signs that are marked there now: "
+                     : " You never opened her profile, and it was one click away in the header of the chat. It is open now, with the signs marked: ")
+        +"she joined the network seven weeks ago while claiming twelve years in the job, she has 58 connections and none in common with you, and her company’s page has 23 followers.";
+    }
     function s1(){
       add("sys","Today, 10:14");
       her(["Hi! Hope you don’t mind me reaching out directly 🙂",
@@ -424,7 +454,7 @@ GJS = r'''<script>
     function colleague(){
       add("sys","Laura does not write again");
       who="Daniel";
-      document.getElementById("chat-h").innerHTML='<div class="ava col">DR</div><div><b>Daniel Reed</b><span><i class="live"></i>Active now &middot; your colleague, same team</span></div>';
+      document.getElementById("chat-h").innerHTML='<div class="ava col">DR</div><div><b>Daniel Reed</b><span><i class="live"></i>Active now &middot; your colleague, same team</span></div><button type="button" class="vp" data-vp="1">Laura\u2019s profile</button>';
       add("sys","Three days later · a message from a colleague");
       her(["Hey, quick question. A recruiter called Laura Mitchell wrote to me on Monday. Did she write to you too?",
            "The role sounds great, 40% more than here. I’ve already had a video call with their hiring manager.",
