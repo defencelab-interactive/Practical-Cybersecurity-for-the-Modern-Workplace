@@ -188,9 +188,10 @@ html.staged .win.app-w{font-size:12px;padding:0}
  text-transform:uppercase;color:var(--ink-f);margin-bottom:9px;flex-wrap:wrap}
 .todo-h b{font-weight:500;color:#1F6A41;display:flex;align-items:center;gap:6px}
 .todo-h b::before{content:"";width:7px;height:7px;border-radius:50%;background:#2EAD6B;animation:qvpulse 1.8s ease-in-out infinite}
-.ospick{display:flex;gap:4px;align-items:center}
+.ospick{display:flex;gap:5px;align-items:center}
+.ospick>span{font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:600;margin-right:4px}
 .ospick button{appearance:none;cursor:pointer;font:inherit;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
- background:none;border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--ink-m)}
+ background:#fff;border:1.5px solid #B9C4BD;border-radius:20px;padding:6px 16px;color:var(--ink);font-size:11.5px;font-weight:600}
 .ospick button.cur{background:#1F6A41;border-color:#1F6A41;color:#fff}
 .todo ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:st}
 @media(min-width:900px){ .todo ol{grid-template-columns:repeat(3,1fr);gap:0} .todo li+li{border-left:1px solid var(--line);padding-left:18px;margin-left:18px} }
@@ -204,7 +205,8 @@ html.staged .win.app-w{font-size:12px;padding:0}
  border:1.5px solid var(--line);border-radius:11px;padding:11px 14px;transition:border-color .16s,background .16s}
 .rs:hover{border-color:var(--acd)}
 .rs.sel{border-color:var(--gd);background:#F9F1E2}
-.rs.lite{background:none;border:1px dashed var(--ln);color:var(--tm);font-size:14px;padding:8px 14px}
+.rs.lite{background:rgba(237,239,236,.1);border:1.5px solid rgba(237,239,236,.45);color:var(--tw);font-size:14.5px;padding:9px 16px}
+.rs.lite:hover{border-color:var(--ac);background:rgba(237,239,236,.16)}
 .dec.done .rs:not(.sel){display:none}
 .dec.done .rs.sel{pointer-events:none;min-height:0 !important;max-width:560px}
 .dec.done .res{grid-template-columns:1fr}
@@ -587,7 +589,7 @@ GJS = r'''<script>
       var head=f("os");
       if(c.noos) head.textContent="Do this now";
       else{
-        head.innerHTML='<span class="ospick"><button type="button" data-o="win"'+(os==="win"?' class="cur"':'')+'>Windows</button><button type="button" data-o="mac"'+(os==="mac"?' class="cur"':'')+'>Mac</button></span>';
+        head.innerHTML='<span class="ospick"><span>My laptop is a</span><button type="button" data-o="win"'+(os==="win"?' class="cur"':'')+'>Windows</button><button type="button" data-o="mac"'+(os==="mac"?' class="cur"':'')+'>Mac</button></span>';
         head.querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){ os=b.dataset.o; E.os=os; fill(); }); });
       }
       f("steps").innerHTML=c.steps[o].map(function(x){ return "<li><span>"+x+"</span></li>"; }).join("");
