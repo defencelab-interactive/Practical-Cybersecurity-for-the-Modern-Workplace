@@ -103,7 +103,7 @@
   }catch(e){}
 })();
 </script>
-<title>Defence Lab &middot; Social Media: A Job Offer From a Stranger</title>
+<title>Defence Lab &middot; Social Media: A Job Offer That Comes With a File</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Defence Lab course 1, scroll format.
@@ -2112,7 +2112,7 @@ body.eddaaway #roost{opacity:0}
 .askedda.gone{visibility:hidden}
 html.staged .askedda{font-size:17px;padding:12px 16px}
 
-/* ===== course 9: a job offer from a stranger ===== */
+/* ===== course 9: a job offer that comes with a file ===== */
 .opts.hid{display:none !important}
 #gate.on{display:flex;flex-direction:column}
 @media(min-width:1100px){ .scene.brd.on .dec{display:block} }
@@ -2163,22 +2163,57 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
 @media(max-width:899px){ .chat{height:420px} }
 @media(min-width:900px){ .talk{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:stretch} }
 .chat{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 12px 26px rgba(0,0,0,.34);display:flex;flex-direction:column;overflow:hidden;height:360px}
-.chat-h{display:flex;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid #E3E7EA;background:#F7F9FA}
+.chat-h{display:flex;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid #E3E7EA;background:#fff}
+.chat-h .ava{width:30px;height:30px;font-size:11px}
 .ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(140deg,#C98A6B,#8E5A7A);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;flex:none}
 .ava.lg{width:58px;height:58px;font-size:20px}
 .ava.col{background:linear-gradient(140deg,#4E7CA8,#2E8B6B)}
+.chat{position:relative}
+.chat.team .chat-h{background:#243B4A;border-bottom-color:#243B4A}
+.chat.team .chat-h b{color:#fff} .chat.team .chat-h span{color:#B9C8D2}
+.tag2{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#B9C8D2;margin-left:auto;flex:none}
+.note{position:absolute;left:14px;right:14px;top:74px;z-index:3;background:#243B4A;color:#fff;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.45);padding:11px 14px;
+ display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center;animation:c9drop .4s cubic-bezier(.2,.8,.3,1) both}
+@keyframes c9drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.note small{display:block;font-size:11px;color:#B9C8D2}
+.note b{display:block;font-size:14px;font-weight:700}
+.note span{display:block;font-size:13px;color:#E3EAEE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note>div{min-width:0}
+.note button{appearance:none;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;background:#fff;color:#243B4A;border:0;border-radius:18px;padding:8px 16px}
+.chat.dimmed .msgs{opacity:.35}
+.msg .plink{appearance:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;display:inline-block;margin-top:6px;background:#EAF2FB;color:#1A4FA0;border:1px solid #9DB6DA;border-radius:9px;padding:5px 10px}
+#gate.done .msg .plink{pointer-events:none}
 .chat-h b{display:block;font-size:14.5px;font-weight:700}
 .chat-h span{display:block;font-size:12px;color:#5C6A72}
-.msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-height:0;scroll-behavior:smooth}
-.msg{max-width:84%;font-size:14.5px;line-height:1.42;padding:9px 13px;border-radius:14px;animation:c9in .3s ease both}
-.msg.her{background:#EEF2F4;align-self:flex-start;border-bottom-left-radius:4px}
-.msg.me{background:#1F6A41;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.msg.sys{align-self:center;background:none;font-size:12px;color:#7A878E;padding:2px 0}
+.msgs{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:11px;min-height:0;scroll-behavior:smooth}
+.msg{display:grid;grid-template-columns:32px 1fr;column-gap:10px;font-size:14.5px;line-height:1.45;animation:c9in .3s ease both}
+.msg .av{grid-row:1/3;width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,#C98A6B,#8E5A7A);color:#fff;font-weight:700;font-size:11px;display:grid;place-items:center}
+.msg.me .av{background:#8A979E}
+.msg.dr .av{background:linear-gradient(140deg,#4E7CA8,#2E8B6B)}
+.msg .hd{font-size:13.5px;font-weight:700;color:var(--ink)}
+.msg .hd time{font-weight:400;color:#7A878E;font-size:12px;margin-left:6px}
+.msg .tx{grid-column:2}
+.msg.cont{margin-top:-4px}
+.msg.cont .av,.msg.cont .hd{display:none}
+.msg.sys{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7A878E}
+.msg.sys::before,.msg.sys::after{content:"";flex:1;height:1px;background:#E3E7EA}
+.cintro{display:grid;grid-template-columns:44px 1fr;column-gap:11px;align-items:start;padding:0 0 9px;border-bottom:1px solid #E3E7EA}
+.cintro>*{grid-column:2}
+.cintro>.ava{grid-column:1;grid-row:1/4}
+.cintro .ava{width:44px;height:44px;font-size:15px}
+.cintro b{font-size:15.5px;font-weight:700} .cintro b small{font-weight:400;color:#7A878E;font-size:12.5px}
+.cintro p{font-size:13px;line-height:1.3;color:#3A474E;margin:0 0 2px}
+.cintro button{justify-self:start}
+.cintro button{appearance:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;background:none;border:0;padding:0;color:#1A4FA0}
+.cintro button:hover{text-decoration:underline}
+.chat-h .wic{margin-left:auto;display:flex;gap:16px;color:#5C6A72;font-size:15px;flex:none;overflow:visible} .wic i{font-style:normal}
+.chat.team .wic{color:#B9C8D2}
+#gate.done .cintro button{display:none}
 .msg .file{display:flex;gap:8px;align-items:center;margin-top:7px;background:#fff;border:1px solid #D7DEE1;border-radius:9px;padding:6px 10px;font-size:13px;font-weight:600}
 .msg .file u{text-decoration:none;background:#B9772B;color:#fff;font-size:9px;font-weight:700;border-radius:3px;padding:3px 4px}
 @keyframes c9in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.typing{align-self:flex-start;font-size:12.5px;color:#7A878E;padding:2px 4px}
-.reps{border-top:1px solid #E3E7EA;padding:10px 12px;display:flex;flex-wrap:wrap;gap:7px;background:#F7F9FA}
+.typing{align-self:flex-start;font-size:12.5px;color:#7A878E;padding:0 0 0 42px}
+.reps{border-top:1px solid #E3E7EA;margin:0;padding:9px 12px 11px;display:flex;flex-wrap:wrap;gap:7px;background:#F4F2EE}
 .reps-h{flex:0 0 100%}
 .reps-h{font-size:11.5px;color:#5C6A72}
 .rep{appearance:none;cursor:pointer;font:inherit;font-size:14.5px;text-align:left;line-height:1.35;background:#fff;color:var(--ink);border:1.5px solid #C9D3D8;border-radius:18px;padding:8px 14px}
@@ -2224,7 +2259,7 @@ html.staged .chat{height:346px}
 html.staged .facts li{padding:3px 9px}
 html.staged .thk p{font-size:17.5px;padding:10px 16px}
 html.staged .prof .facts{padding:6px 10px 9px}
-html.staged .msg{font-size:13.5px;padding:7px 12px}
+html.staged .msg{font-size:13.5px}
 html.staged .rep{font-size:13.5px;padding:6px 13px}
 html.staged .reps{padding:8px 12px;gap:5px}
 html.staged .facts{font-size:13px}
@@ -2246,7 +2281,7 @@ html.staged .dec.done .sbar{display:none}
 html.staged .hit{min-height:84px;font-size:13px}
 html.staged .scene.brd .pay p,html.staged #g-pay p{font-size:15.5px}
 html.staged .scene.brd .pay,html.staged #g-pay{margin-top:10px}
-html.staged .recap{padding-top:18px}
+html.staged .recap{padding-top:12px}
 html.staged .redo{margin-top:14px;padding-top:12px}
 </style>
 </head><body>
@@ -2351,8 +2386,8 @@ html.staged .redo{margin-top:14px;padding-top:12px}
 <aside class="rail">
   <div class="mark">Defence<span>Lab</span></div>
   <div class="rk">Course &middot; General awareness</div>
-  <h2 class="rt">A job offer from a stranger</h2>
-  <p class="rd">A recruiter you have never met writes to you. Where the conversation leads, and how to check her in three minutes.</p>
+  <h2 class="rt">A job offer that comes with a file</h2>
+  <p class="rd">A recruiter writes to you with a good offer. Where the conversation leads, and how to check her in three minutes.</p>
   <div class="rsegs" id="rsegs"></div>
   <div class="rxp" id="rxp">0 XP</div>
   <div class="railowl" id="railowl"><div class="say" id="rail-say"></div></div>
@@ -2364,11 +2399,11 @@ html.staged .redo{margin-top:14px;padding-top:12px}
   <!-- 0. The reader answers a recruiter they have never met. -->
   <section class="gate step" id="gate" data-mood="rgba(78,124,168,.15)">
       <div class="tag">Social media</div>
-      <h1>A recruiter you have never met writes to you.</h1>
-      <p class="sub">The message arrives on the professional network where your profile shows your employer and your job title. Answer her the way you would on an ordinary working day.</p>
+      <h1>A recruiter writes to you with a good offer.</h1>
+      <p class="sub">Recruiters write to people they have never met every day, and most of them are real. This message arrives on the professional network where your profile shows your employer and your job title. Answer it the way you normally would.</p>
       <div class="talk">
-        <div class="chat">
-          <div class="chat-h" id="chat-h"><div class="ava">LM</div><div><b>Laura Mitchell</b><span><i class="live"></i>Active now &middot; Senior Talent Partner at Norbridge Digital</span></div><button type="button" class="vp" data-vp="1">View profile</button></div>
+        <div class="chat" id="chat">
+          <div class="chat-h" id="chat-h"><div class="ava">LM</div><div><b>Laura Mitchell</b></div><span class="wic" aria-hidden="true"><i>&middot;&middot;&middot;</i><i>&#8690;</i><i>&#10005;</i></span></div>
           <div class="msgs" id="msgs"></div>
           <div class="reps" id="reps"></div>
         </div>
@@ -2380,10 +2415,10 @@ html.staged .redo{margin-top:14px;padding-top:12px}
             <div class="prof-top"><div class="ava lg">LM</div><div><b class="nm">Laura Mitchell</b><div class="ttl">Senior Talent Partner at Norbridge Digital</div><div class="loc">London area &middot; <u>Contact info</u></div></div></div>
             <ul class="facts">
               <li class="clue"><span>Joined the network</span><b>7 weeks ago</b></li>
-              <li class="clue"><span>Connections</span><b>58</b></li>
-              <li class="clue"><span>Mutual connections</span><b>None</b></li>
+              <li><span>Connections</span><b>500+</b></li>
+              <li><span>Mutual connections</span><b>2</b></li>
               <li class="clue"><span>Experience</span><b>Norbridge Digital &middot; 12 years</b></li>
-              <li class="clue"><span>Norbridge Digital, company page</span><b>23 followers</b></li>
+              <li class="clue"><span>Posts and activity</span><b>Nothing posted yet</b></li>
             </ul>
           </div>
         </div>
@@ -2469,8 +2504,8 @@ html.staged .redo{margin-top:14px;padding-top:12px}
   <!-- 3. Three searches, run by the reader. -->
   <section class="scene step two brd" data-stage="Check her" data-mood="rgba(237,239,236,.05)">
     <div class="dec" data-k="chk" data-noconf="1">
-        <div class="beat"><i></i><span class="bk">Three minutes, before you answer</span></div>
-        <p class="lede">A recruiter can be checked before you reply, with three searches.</p>
+        <div class="beat"><i></i><span class="bk">Three minutes, before you open anything</span></div>
+        <p class="lede">Before you open anything a recruiter sends, she can be checked with three searches.</p>
         <p class="q">Run each of them on Laura Mitchell. Press a search to see what comes back.</p>
         <div class="srch">
           <div class="sbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span id="sq">Choose a search below</span></div>
@@ -2489,11 +2524,11 @@ html.staged .redo{margin-top:14px;padding-top:12px}
 
   <section class="recap step" data-mood="rgba(52,183,125,.14)">
     <div class="yours" id="yours" hidden>
-      <div class="yh">The next time a stranger offers you a job</div>
+      <div class="yh">The next time a recruiter writes to you first</div>
       <div class="yrow" id="y-chat"><span class="yl">Your answers to Laura</span><span class="yv">&mdash;</span></div>
       <div class="yrow" id="y-prof"><span class="yl">Your own profile</span><span class="yv">&mdash;</span></div>
-      <div class="yrow" id="y-todo"><span class="yl">Before you reply</span><span class="yv">&mdash;</span></div>
-      <div class="yrow" id="y-tell"><span class="yl">After any such message</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-todo"><span class="yl">Before you open a file</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-tell"><span class="yl">If she sends a file</span><span class="yv">&mdash;</span></div>
     </div>
 
     <div class="redo">
@@ -2845,7 +2880,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       p==="little" ? "It says little about your work, so she has to ask." :
       "No profile. The same offer can still come by email.");
     row("y-todo","", "Three searches: the company’s own careers page, her name outside the network, her photo.");
-    row("y-tell","", "Tell your security team, even if you only read it. Your colleagues are getting the same message.");
+    row("y-tell","", "Tell your security team that a recruiter sent a file for your work computer, even if you did not open it. A colleague may have the same file.");
     box.classList.remove("said"); void box.offsetWidth; box.classList.add("said");
   };
   var tpl=document.getElementById("bldg-tpl");
@@ -2993,7 +3028,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       get p(){
         var e=window.__expo||{}, p=e.prof;
         return [ p==="full" ? "Start with your own profile, because it takes five minutes: take the names of systems and tools out of the part a stranger can see. Your employer and your title can stay."
-                            : "Your profile needs no change today. Start with the habit instead: when a stranger offers you a job, run the three searches before you answer the first message.",
+                            : "Your profile needs no change today. Start with the habit instead: talking to a recruiter you do not know is fine, and the three searches come before you open anything she sends.",
                  "And one rule has no exceptions: a file from a recruiter is never opened on the computer you work on." ];
       }}
   };
@@ -3858,7 +3893,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
 })();
 </script>
 <script>
-/* Course 9: a job offer from a stranger. */
+/* Course 9: a job offer that comes with a file. */
 (function(){
   if(window.__SHELL) return;
   var E=window.__expo||{};
@@ -3867,7 +3902,25 @@ html.staged .redo{margin-top:14px;padding-top:12px}
   (function(){
     var box=document.getElementById("msgs"), reps=document.getElementById("reps"), gate=document.getElementById("gate"); if(!box) return;
     var rec={first:null,s2:null,end:null};
-    function add(cls,html){ var d=document.createElement("div"); d.className="msg "+cls; d.innerHTML=html; box.appendChild(d); box.scrollTop=box.scrollHeight; return d; }
+    var firstAsk=true;
+    var WHO={her:{n:"Laura Mitchell",i:"LM",c:"her"}, me:{n:"You",i:"You",c:"me"}}, last=null, clock=[10,14];
+    function tm(){ clock[1]+=1+Math.floor(Math.random()*2); if(clock[1]>59){clock[0]++;clock[1]-=60;} return clock[0]+":"+(clock[1]<10?"0":"")+clock[1]; }
+    function add(cls,html){
+      var d=document.createElement("div");
+      if(cls==="sys"){ d.className="msg sys"; d.textContent=html; last=null; }
+      else{
+        var w=WHO[cls];
+        d.className="msg "+w.c+(last===cls?" cont":"");
+        d.innerHTML='<div class="av">'+w.i+'</div><div class="hd">'+w.n+'<time>'+tm()+'</time></div><div class="tx">'+html+'</div>';
+        last=cls;
+      }
+      box.appendChild(d); box.scrollTop=box.scrollHeight; return d;
+    }
+    function intro(){
+      var d=document.createElement("div"); d.className="cintro";
+      d.innerHTML='<div class="ava">LM</div><b>Laura Mitchell <small>· 2nd</small></b><p>Senior Talent Partner at Norbridge Digital | Executive search for fintech</p><button type="button" data-vp="1">View profile</button>';
+      box.appendChild(d);
+    }
     var thk=document.getElementById("thk"), who="Laura";
     function think(a){
       thk.innerHTML="";
@@ -3889,7 +3942,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
     }
     function ask(opts){
       reps.classList.remove("off");
-      setTimeout(function(){ box.scrollTop=box.scrollHeight; },60);
+      setTimeout(function(){ box.scrollTop = firstAsk ? 0 : box.scrollHeight; firstAsk=false; },60);
       reps.innerHTML='<div class="reps-h">Your reply</div>';
       opts.forEach(function(o){
         var b=document.createElement("button"); b.type="button"; b.className="rep"; b.textContent=o[0];
@@ -3907,7 +3960,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
     var CLUES="§C§", looked=false;
     var prof=document.getElementById("prof");
     function showProf(on){ prof.hidden=!on; thk.style.display=on?"none":""; }
-    document.getElementById("chat-h").addEventListener("click",function(e){
+    document.getElementById("chat").addEventListener("click",function(e){
       if(!e.target.closest("[data-vp]") || gate.classList.contains("done")) return;
       looked=true; showProf(prof.hidden);
     });
@@ -3915,14 +3968,12 @@ html.staged .redo{margin-top:14px;padding-top:12px}
     function clues(){
       return (looked ? " You opened her profile during the chat, so you had seen the signs that are marked there now: "
                      : " You never opened her profile, and it was one click away in the header of the chat. It is open now, with the signs marked: ")
-        +"she joined the network seven weeks ago while claiming twelve years in the job, she has 58 connections and none in common with you, and her company’s page has 23 followers.";
+        +"she joined the network seven weeks ago while claiming twelve years in the job, and in all that time she has not posted anything. Her 500+ connections prove nothing, because people accept requests from strangers every day. And a message from a recruiter you do not know is ordinary. A file that has to be opened on your work computer is not.";
     }
     function s1(){
-      add("sys","Today, 10:14");
-      her(["Hi! Hope you don’t mind me reaching out directly 🙂",
-           "I’m recruiting for a client in fintech and your background looks like a very strong match. Senior role, fully remote, and the package is around 40% above market.",
-           "Would you be open to a quick chat this week?"],function(){
-        think(["40% more. Worth a look, at least.","I never applied anywhere. How did she find me?"]);
+      intro(); add("sys","Today");
+      her(["Hi! I recruit for Norbridge Digital. We’re hiring a senior specialist for a fintech client: fully remote, and the package is around 40% above market. Your background stood out — open to a quick chat this week?"],function(){
+        think(["40% more. Worth a look, at least.","Remote and 40% more, from someone I have never talked to?"]);
         ask([["Hi Laura, sure, tell me more.", s2],
              ["Thanks, but I’m not looking at the moment.", function(){
                 her("No worries at all! I’ll leave the door open. Have a great week 🙂",function(){
@@ -3937,13 +3988,25 @@ html.staged .redo{margin-top:14px;padding-top:12px}
        company too: the offer reached several people. */
     function colleague(){
       add("sys","Laura does not write again");
-      who="Daniel";
-      document.getElementById("chat-h").innerHTML='<div class="ava col">DR</div><div><b>Daniel Reed</b><span><i class="live"></i>Active now &middot; your colleague, same team</span></div><button type="button" class="vp" data-vp="1">Laura\u2019s profile</button>';
-      add("sys","Three days later · a message from a colleague");
-      her(["Hey, quick question. A recruiter called Laura Mitchell wrote to me on Monday. Did she write to you too?",
+      var chat=document.getElementById("chat");
+      setTimeout(function(){
+        chat.classList.add("dimmed");
+        var n=document.createElement("div"); n.className="note";
+        n.innerHTML='<div class="ava col">DR</div><div><small>Three days later · Team chat, at work</small><b>Daniel Reed</b><span>Hey, quick question. A recruiter called Laura Mitchell…</span></div><button type="button">Open</button>';
+        chat.appendChild(n);
+        n.querySelector("button").addEventListener("click",function(){ n.remove(); chat.classList.remove("dimmed"); open(); });
+      },900);
+    }
+    function open(){
+      var chat=document.getElementById("chat");
+      who="Daniel"; box.innerHTML=""; chat.classList.add("team"); last=null; clock=[16,40];
+      WHO.her={n:"Daniel Reed",i:"DR",c:"dr"};
+      document.getElementById("chat-h").innerHTML='<div class="ava col">DR</div><div><b>Daniel Reed</b><span><i class="live"></i>Active now · your colleague, same team</span></div><span class="tag2">Team chat</span>';
+      add("sys","Thursday");
+      her(['Hey, quick question. A recruiter called Laura Mitchell wrote to me on Monday. Did she write to you too?<br><button type="button" class="plink" data-vp="1">Her profile: Laura Mitchell ↗</button>',
            "The role sounds great, 40% more than here. I’ve already had a video call with their hiring manager.",
            'Now she’s sent a skills task and wants me to open it on my work laptop. Should I just do it?<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>'],function(){
-        think(["It is his job hunt, not my business.","She wrote to both of us in the same week."]);
+        think(["It is his job hunt, not my business.","She sent me the same offer. Does he know that?"]);
         ask([["Sure, it’s only a test task.", function(){
                 her("Great, doing it now 👍",function(){
                   finish("work","You said no for yourself and yes for Daniel. The job does not exist, and the file is the reason she wrote to both of you. Opened on his work laptop, it copies saved passwords and the sessions in which he is already signed in to the company’s systems. She needed one person in the team to open it, and it did not matter which."+CLUES,false);
@@ -3951,17 +4014,17 @@ html.staged .redo{margin-top:14px;padding-top:12px}
              }],
              ["Do it at home instead, on your own computer.", function(){
                 her("Good idea, I’ll do it tonight at home.",function(){
-                  finish("home","His own computer is safer for your employer and still not safe for Daniel: the file copies saved passwords from whichever computer opens it, and at home that means his email and his bank. The job does not exist. One recruiter writing to two people in the same team in the same week was the sign."+CLUES,false);
+                  finish("home","His own computer is safer for your employer and still not safe for Daniel: the file copies saved passwords from whichever computer opens it, and at home that means his email and his bank. The job does not exist. The sign was the file, and the request to open it on a work computer."+CLUES,false);
                 });
              }],
              ["Don’t open it. She wrote to me too, let’s tell security.", function(){
                 her("Oh. To you too? OK, I’m not touching it. Forwarding her messages to security now.",function(){
-                  finish("stop","You declined for yourself and stopped it for Daniel. One recruiter writing to two people in the same team in the same week is the strongest sign there is, and neither of you could see it alone. That is the reason to report a message like hers even when you only said no: the next person she writes to may say yes."+CLUES,true);
+                  finish("stop","You declined for yourself and stopped it for Daniel. Daniel did not know she had written to you as well, and you did not know she had sent him a file. That is the reason to mention a file like this to your security team even when you said no yourself: the next person she writes to may say yes."+CLUES,true);
                 });
              }]]);
       });
     }
-    function later(){ add("sys","Two days later · after a 30-minute video call with the hiring manager"); s3(); }
+    function later(){ add("sys","Two days later · after a 30-minute video call"); s3(); }
     function s2(){
       her(["Great, thank you!",
            "The hiring manager is travelling this week and it’s much easier for him on Telegram. Could you share your number, or add me there? I’ll send the job description today."],function(){
