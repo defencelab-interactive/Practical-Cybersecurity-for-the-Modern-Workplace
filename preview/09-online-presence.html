@@ -2241,7 +2241,12 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
 .qs button.vis::after{content:" \2713";color:#1F6A41}
 .hits{display:grid;gap:10px}
 @media(min-width:900px){ .hits{grid-template-columns:repeat(3,1fr)} }
-.hit{border:1px solid #E3E7EA;border-radius:10px;padding:10px 12px;min-height:96px;font-size:13.5px;line-height:1.42}
+.hit{border:1px solid #E3E7EA;border-radius:10px;padding:10px 12px;min-height:150px;font-size:13.5px;line-height:1.4}
+.hit .you{font-weight:600;color:var(--ink);margin-bottom:7px}
+.hit .ans{border-radius:8px;padding:6px 9px;margin-top:5px}
+.hit .ans i{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1px}
+.hit .ans.real{background:#EAF6EF} .hit .ans.real i{color:#1F6A41}
+.hit .ans.fake{background:#FBEDEC} .hit .ans.fake i{color:#B5372F}
 .hit small{display:block;font-size:11.5px;color:#1F6A41;margin-bottom:2px}
 .hit b{display:block;font-size:14.5px;color:#1A4FA0;font-weight:600;margin-bottom:3px}
 .hit.empty{border-style:dashed;color:#8A979E;display:grid;place-items:center;text-align:center}
@@ -2281,7 +2286,10 @@ html.staged .dec.done .lede{font-size:21px;margin-bottom:6px}
 html.staged .dec.done .hit{min-height:0;padding:7px 10px}
 html.staged .dec.done .srch{padding:10px 14px 12px}
 html.staged .dec.done .sbar{display:none}
-html.staged .hit{min-height:84px;font-size:13px}
+html.staged .hit{min-height:136px;font-size:13px;padding:8px 10px}
+html.staged .hit .ans{padding:5px 8px;margin-top:4px}
+html.staged .hit .you{margin-bottom:5px}
+html.staged .dec.done .qs{display:none}
 html.staged .scene.brd .pay p,html.staged #g-pay p{font-size:15.5px}
 html.staged .scene.brd .pay,html.staged #g-pay{margin-top:10px}
 html.staged .recap{padding-top:12px}
@@ -2467,19 +2475,19 @@ html.staged .redo{margin-top:14px;padding-top:12px}
   </section>
 
   <!-- 1 -->
-  <section class="scene step two edda" data-stage="Your own profile" data-mood="rgba(78,124,168,.17)">
+  <section class="scene step two edda" data-stage="Why you" data-mood="rgba(78,124,168,.17)">
     <div class="dec" data-k="s1" data-poll="1">
       <div class="colq">
-        <div class="beat"><i></i><span class="bk">Your own profile</span></div>
-        <p class="lede">She found you through your profile.</p>
-        <p class="sit">Think of the profile a stranger sees, without being connected to you.</p>
-        <p class="q">What does it say about your job?</p>
+        <div class="beat"><i></i><span class="bk">Why she wrote to you</span></div>
+        <p class="lede">She picked you for where you work.</p>
+        <p class="sit">Think of everything your work laptop is signed in to at this moment.</p>
+        <p class="q">Which of these would be worth the most to her?</p>
         <div class="pollnote">No right answer &middot; whichever is true for you</div>
         <div class="opts">
-        <button class="opt" data-c="full"><span class="mk"></span>My employer, my title and the systems I work with</button>
-        <button class="opt" data-c="title"><span class="mk"></span>My employer and my title, and nothing beyond that</button>
-        <button class="opt" data-c="little"><span class="mk"></span>My name and very little about where I work</button>
-        <button class="opt" data-c="none"><span class="mk"></span>I have no profile on any professional network</button>
+        <button class="opt" data-c="money"><span class="mk"></span>Payments, invoices or the company&rsquo;s bank</button>
+        <button class="opt" data-c="data"><span class="mk"></span>Personal data of customers or employees</button>
+        <button class="opt" data-c="tech"><span class="mk"></span>Source code, servers or admin access</button>
+        <button class="opt" data-c="mail"><span class="mk"></span>Only email and chat, nothing special</button>
       </div>
       </div>
       <div class="cola">
@@ -2495,7 +2503,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
             <rect x="38" y="110" width="190" height="7" rx="3" fill="#D2DACF"/>
             <rect x="38" y="124" width="150" height="7" rx="3" fill="#D2DACF"/>
           </svg>
-          <div class="vcap">Your profile, as a stranger sees it</div>
+          <div class="vcap">What your work laptop is signed in to</div>
         </div>
       </div>
       <div class="pay">
@@ -2505,22 +2513,21 @@ html.staged .redo{margin-top:14px;padding-top:12px}
     </div>
   </section>
 
-  <!-- 3. Three searches, run by the reader. -->
-  <section class="scene step two brd" data-stage="Check her" data-mood="rgba(237,239,236,.05)">
+  <!-- 3. Three requests a fake recruiter cannot meet, sent by the reader. -->
+  <section class="scene step two brd" data-stage="Ask her" data-mood="rgba(237,239,236,.05)">
     <div class="dec" data-k="chk" data-noconf="1">
-        <div class="beat"><i></i><span class="bk">Three minutes, before you open anything</span></div>
-        <p class="lede">Before you open anything a recruiter sends, she can be checked with three searches.</p>
-        <p class="q">Run each of them on Laura Mitchell. Press a search to see what comes back.</p>
+        <div class="beat"><i></i><span class="bk">Before you run anything she sends</span></div>
+        <p class="lede">A profile cannot show who is writing. How she answers three requests shows more.</p>
+        <p class="q">Send each one to Laura and compare her answer with what a real recruiter says. Press a request to send it.</p>
         <div class="srch">
-          <div class="sbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span id="sq">Choose a search below</span></div>
           <div class="qs" id="qs"></div>
           <div class="hits" id="hits"></div>
         </div>
-        <div class="vnote" id="snote">An invented example. The search results are written for this course.</div>
-        <button type="button" class="sdone" id="sdone" hidden><span>I have run all three</span><i>&rarr;</i></button>
+        <div class="vnote" id="snote">An invented example. Both sets of answers are written for this course.</div>
+        <button type="button" class="sdone" id="sdone" hidden><span>I have sent all three</span><i>&rarr;</i></button>
         <div class="opts hid"><button type="button" class="opt" id="c-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button></div>
         <div class="pay">
-          <span class="vt" id="c-vt">What the three searches are for</span>
+          <span class="vt" id="c-vt">What the three requests do</span>
           <p class="fb"></p>
         </div>
     </div>
@@ -2530,8 +2537,8 @@ html.staged .redo{margin-top:14px;padding-top:12px}
     <div class="yours" id="yours" hidden>
       <div class="yh">The next time a recruiter writes to you first</div>
       <div class="yrow" id="y-chat"><span class="yl">Your answers to Laura</span><span class="yv">&mdash;</span></div>
-      <div class="yrow" id="y-prof"><span class="yl">Your own profile</span><span class="yv">&mdash;</span></div>
-      <div class="yrow" id="y-todo"><span class="yl">Before you open a file</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-prof"><span class="yl">Your work laptop</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-todo"><span class="yl">Before you run a file</span><span class="yv">&mdash;</span></div>
       <div class="yrow" id="y-tell"><span class="yl">If she sends a file</span><span class="yv">&mdash;</span></div>
     </div>
 
@@ -2602,12 +2609,12 @@ html.staged .redo{margin-top:14px;padding-top:12px}
   function readPoll(k,label,opt){
     var c=opt && opt.dataset ? opt.dataset.c : null;
     if(k==="s1"){
-      EXP.prof=c||"title";
+      EXP.prof=c||"mail";
       var SAID={
-        full:["open","You said employer, title and systems. <b>That is the profile a fake recruiter searches for.</b> It tells her what you can reach, and which “test task” will sound natural to you."],
-        title:["unsure","You said employer and title. <b>That is enough to be found</b>, because she searches by company name. It does not tell her which systems you can reach, so she will ask."],
-        little:["held","You said very little. <b>Then she has to ask you what you work with</b>, and a recruiter who asks which systems you have access to is a warning by itself."],
-        none:["held","You said you have no profile. <b>The same offer also arrives by email and in messengers</b>, with the same salary and the same file at the end."]
+        money:["open","You said payments. <b>That is the shortest way to money.</b> From a laptop that is already signed in, she can read how payments are approved here and prepare one that looks like yours."],
+        data:["open","You said personal data. <b>It can be copied from a signed-in session in minutes.</b> After that the copy cannot be taken back, and the company may have to tell every person in the file."],
+        tech:["open","You said code, servers or admin access. <b>That is what the engineer in this story had.</b> The keys on his laptop were enough to move the company’s money."],
+        mail:["unsure","You said only email and chat. <b>That is enough to write to your colleagues as you</b>, from your real account, and they open what you send. From an ordinary laptop she moves on to the person who has what she wants."]
       };
       var m=document.getElementById("s1-mine"), v=SAID[EXP.prof];
       if(m && v){ m.innerHTML=v[1]; m.dataset.state=v[0]; }
@@ -2878,13 +2885,13 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       c.end==="stop" ? "You went along until the file, and refused the file." :
       c.end==="home" ? "You agreed to open her file on your own computer." :
       "You agreed to open her file on your work laptop.");
-    row("y-prof", p==="full"?"open":p==="title"?"unsure":"held",
-      p==="full" ? "It names the systems you work with. Take those out of the public part." :
-      p==="title" ? "Employer and title are public. That is normal, and it is how she finds you." :
-      p==="little" ? "It says little about your work, so she has to ask." :
-      "No profile. The same offer can still come by email.");
-    row("y-todo","", "Three searches: the company’s own careers page, her name outside the network, her photo.");
-    row("y-tell","", "Tell your security team that a recruiter sent you a file to run, even if you did not open it. A colleague may have the same file.");
+    row("y-prof", p==="mail"?"unsure":"open",
+      p==="money" ? "Signed in to payments. A file run on it starts there." :
+      p==="data" ? "Signed in to personal data. A file run on it starts there." :
+      p==="tech" ? "Holds code, keys or admin access. A file run on it starts there." :
+      "Signed in to email and chat: enough to write to colleagues as you.");
+    row("y-todo","", "Ask to do the task in a shared document or on a call, with no program to run.");
+    row("y-tell","", "Tell security that a recruiter sent you a file to run. A colleague may have the same one.");
     box.classList.remove("said"); void box.offsetWidth; box.classList.add("said");
   };
   var tpl=document.getElementById("bldg-tpl");
@@ -3031,9 +3038,9 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       c:[],
       get p(){
         var e=window.__expo||{}, p=e.prof;
-        return [ p==="full" ? "Start with your own profile, because it takes five minutes: take the names of systems and tools out of the part a stranger can see. Your employer and your title can stay."
-                            : "Your profile needs no change today. Start with the habit instead: talking to a recruiter you do not know is fine, and the three searches come before you open anything she sends.",
-                 "And one rule has no exceptions: a file from a recruiter is never opened on the computer you work on." ];
+        var what = p==="money" ? "payments" : p==="data" ? "personal data" : p==="tech" ? "code and keys" : "your email and chat";
+        return [ "Start with one sentence you can send any recruiter today: \u201CCould I do the task in a shared document or on a call?\u201D A real one agrees, and you lose nothing by asking.",
+                 "And one rule has no exceptions: a program from a recruiter does not run on the laptop that is signed in to "+what+"." ];
       }}
   };
   var introSlot=document.getElementById("introowl");
@@ -3638,8 +3645,8 @@ html.staged .redo{margin-top:14px;padding-top:12px}
 
   var PROMPTS=[
    "Meet Edda, your guide",
-   "Now look at your own profile",
-   "Check a recruiter in three minutes",
+   "Why did she write to you?",
+   "Ask her for three things",
    "See your summary"
   ];
   function show(i){
@@ -4062,23 +4069,24 @@ html.staged .redo{margin-top:14px;padding-top:12px}
     s1();
   })();
 
-  /* ---------- three searches ---------- */
+  /* ---------- three requests ---------- */
   (function(){
     var qs=document.getElementById("qs"); if(!qs) return;
-    var dec=qs.closest(".dec"), hits=document.getElementById("hits"), sq=document.getElementById("sq"), done=document.getElementById("sdone");
+    var dec=qs.closest(".dec"), hits=document.getElementById("hits"), done=document.getElementById("sdone");
     var Q=[
-     {b:"The company’s own careers page", q:"Norbridge Digital careers", u:"norbridge-digital.example › careers", t:"Careers at Norbridge Digital",
-      x:"“We have no open positions at the moment.” The senior remote role she described is <em>not listed anywhere</em> on the company’s own site."},
-     {b:"Her name, outside the network", q:"“Laura Mitchell” Norbridge recruiter", u:"Search results", t:"No results for this person",
-      x:"12 years in executive search, and <em>not one mention</em> outside her own profile: no conference, no article, no former employer."},
-     {b:"Her profile photo", q:"Search by image: profile photo", u:"stock-photos.example › business", t:"Smiling businesswoman in a modern office",
-      x:"The same picture is sold on a stock photo site, under a title that has <em>nothing to do with her name</em>."}
+     {b:"Ask for an email from her company address", q:"“Could you send the details from your Norbridge email address?”",
+      real:"Of course. Sending it now from my work address.", fake:"Our mail is being moved to a new system this week. Let’s keep it here for now."},
+     {b:"Ask to do the task without running a file", q:"“Could I do the task in a shared document or on a call, without running a file?”",
+      real:"Sure. I’ll send a link to an online editor, or we do it live.", fake:"Unfortunately the task only works as a program. It checks your setup."},
+     {b:"Say you will call her office to confirm", q:"“I’ll call your office on the number from your website, to confirm the role.”",
+      real:"Please do. Ask for me by name.", fake:"I work remotely, so there is no office line. And the client is deciding tomorrow."}
     ];
     var seen=[];
     qs.innerHTML=Q.map(function(q,i){ return '<button type="button" data-i="'+i+'">'+q.b+'</button>'; }).join("");
     function paint(){
       hits.innerHTML=Q.map(function(q,i){
-        return seen.indexOf(i)<0 ? '<div class="hit empty">Search '+(i+1)+' not run yet</div>' : '<div class="hit"><small>'+q.u+'</small><b>'+q.t+'</b>'+q.x+'</div>';
+        return seen.indexOf(i)<0 ? '<div class="hit empty">Request '+(i+1)+' not sent yet</div>'
+          : '<div class="hit"><div class="you">'+q.q+'</div><div class="ans real"><i>A real recruiter</i>'+q.real+'</div><div class="ans fake"><i>Laura</i>'+q.fake+'</div></div>';
       }).join("");
       done.hidden=seen.length<Q.length;
     }
@@ -4086,13 +4094,13 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       var b=e.target.closest("button"); if(!b || dec.classList.contains("done")) return;
       var i=+b.dataset.i; if(seen.indexOf(i)<0) seen.push(i);
       qs.querySelectorAll("button").forEach(function(x){ x.classList.toggle("cur",x===b); });
-      b.classList.add("vis"); sq.innerHTML="<b>"+Q[i].q+"</b>"; paint();
+      b.classList.add("vis"); paint();
     });
     paint();
     done.addEventListener("click",function(){
       if(dec.classList.contains("done")) return;
       var hid=document.getElementById("c-ok");
-      hid.dataset.fb="A real recruiter passes all three: the role is on the company’s site, her name turns up somewhere else, and her photo is only hers. Laura fails each one, and it took about three minutes to find out. Whatever the searches show, tell your security team about the message. At the company Edda described, the same offer went to several people, and one answer was enough.";
+      hid.dataset.fb="None of the three proves that a recruiter is real, and a careful fake can pass the first with an address that looks almost right. Together they take away what she needs: a private channel, a deadline, and a program running on your computer. The second one she cannot get around, because the file is her whole plan.";
       hid.click();
     });
   })();
