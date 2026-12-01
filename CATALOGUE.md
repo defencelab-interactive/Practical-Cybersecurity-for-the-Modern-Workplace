@@ -863,7 +863,7 @@ a scene-2 checklist that assembles the learner's personal action plan.
 | Course 3 | Your Desk and Screen: What Others Can Read and Photograph | `courses/03-physical-security.html` | Rebuilt 30 Nov 2026 on the course 1 base, narrowed to what can be read or photographed at a desk. ~5 min |
 | Course 4 | Reused Passwords: How One Leak Opens Your Other Accounts | `courses/04-passwords-mfa.html` | Rebuilt 30 Nov 2026 as one board of accounts played three times; MFA moved to course 1. No narrator. ~5 min |
 | Course 5 | MFA: The Second Step | — | **Dropped.** Course 4 covers passwords and the second step in one pass; splitting them would mean either removing MFA from Course 4 or repeating it. |
-| Course 6 | Why Phishing Works, and What Stops It | `courses/06-the-447-email.html` | Built, cold-open email pick. ~7 min base, ~8 with deep dives. Re-pointed 13 Nov around the evidence — see the naming and evidence notes above |
+| Course 6 | Phishing Emails: Telling a Real Message From a Fake | `courses/06-the-447-email.html` | Rebuilt 1 Dec 2026 as an inbox of six emails, then reading an address, then the reader's own mail app. No narrator. ~6 min |
 | Byte 1b | Security Tools Worth Knowing About | `bytes/01b-security-toolkit.html` | Built |
 | Course 7 | Laptop Security Settings | `courses/07-laptop-security.html` | Built as *Laptop Security: Updates, Extensions and Public WiFi*, opens with a myth-buster. ~5 min |
 | Course 8 | Phone Security Settings | `courses/08-phone-security.html` | Built as *Phone Security: Permissions, Charging and a Lost Phone*, opens by weighing laptop against phone. ~5 min |
