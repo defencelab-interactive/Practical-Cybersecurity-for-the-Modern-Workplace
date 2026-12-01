@@ -71,6 +71,7 @@ CSS = r'''
 .chat-h{display:flex;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid #E3E7EA;background:#F7F9FA}
 .ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(140deg,#C98A6B,#8E5A7A);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;flex:none}
 .ava.lg{width:58px;height:58px;font-size:20px}
+.ava.col{background:linear-gradient(140deg,#4E7CA8,#2E8B6B)}
 .chat-h b{display:block;font-size:14.5px;font-weight:700}
 .chat-h span{display:block;font-size:12px;color:#5C6A72}
 .msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-height:0;scroll-behavior:smooth}
@@ -166,7 +167,7 @@ GATE = r'''<!-- ENTRANCE -->
       <p class="sub">The message arrives on the professional network where your profile shows your employer and your job title. Answer her the way you would on an ordinary working day.</p>
       <div class="talk">
         <div class="chat">
-          <div class="chat-h"><div class="ava">LM</div><div><b>Laura Mitchell</b><span><i class="live"></i>Active now &middot; Senior Talent Partner at Norbridge Digital</span></div></div>
+          <div class="chat-h" id="chat-h"><div class="ava">LM</div><div><b>Laura Mitchell</b><span><i class="live"></i>Active now &middot; Senior Talent Partner at Norbridge Digital</span></div></div>
           <div class="msgs" id="msgs"></div>
           <div class="reps" id="reps"></div>
         </div>
@@ -182,7 +183,7 @@ GATE = r'''<!-- ENTRANCE -->
         </div>
         <div class="thk" id="thk" aria-live="polite"></div></div>
       </div>
-      <div class="vnote">An invented example. Laura Mitchell and Norbridge Digital are not real.</div>
+      <div class="vnote">An invented example. Laura Mitchell, Daniel Reed and Norbridge Digital are not real.</div>
       <div class="opts hid" id="g-opts"><button type="button" class="opt" id="g-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button><button type="button" class="opt" id="g-no" tabindex="-1"><span class="mk"></span></button></div>
       <div class="pay" id="g-pay">
         <span class="vt" id="g-vt">Where this conversation was going</span>
@@ -305,8 +306,10 @@ YOURS = r'''window.__showYours=function(){
       r.querySelector(".yv").textContent=text; r.hidden=false;
     }
     var c=EXP.chat||{end:"work"}, p=EXP.prof||"title";
-    row("y-chat", c.end==="no"||c.end==="stop" ? "held" : c.end==="home" ? "unsure" : "open",
-      c.end==="no" ? "You declined at the first message." :
+    row("y-chat", c.end==="stop" ? "held" : c.end==="home" ? "unsure" : "open",
+      c.first==="no" ? ( c.end==="stop" ? "You declined, and you stopped your colleague from opening her file." :
+                         c.end==="home" ? "You declined, and told your colleague to open her file at home." :
+                                          "You declined, and told your colleague to open her file at work." ) :
       c.end==="stop" ? "You went along until the file, and refused the file." :
       c.end==="home" ? "You agreed to open her file on your own computer." :
       "You agreed to open her file on your work laptop.");
@@ -361,9 +364,9 @@ GJS = r'''<script>
   /* ---------- the chat ---------- */
   (function(){
     var box=document.getElementById("msgs"), reps=document.getElementById("reps"), gate=document.getElementById("gate"); if(!box) return;
-    var rec={s2:null,end:null};
+    var rec={first:null,s2:null,end:null};
     function add(cls,html){ var d=document.createElement("div"); d.className="msg "+cls; d.innerHTML=html; box.appendChild(d); box.scrollTop=box.scrollHeight; return d; }
-    var thk=document.getElementById("thk");
+    var thk=document.getElementById("thk"), who="Laura";
     function think(a){
       thk.innerHTML="";
       if(!a) return;
@@ -375,7 +378,7 @@ GJS = r'''<script>
       reps.classList.add("off");
       var n=0;
       (function next(){
-        var t=document.createElement("div"); t.className="typing"; t.textContent="Laura is typing…"; box.appendChild(t); box.scrollTop=box.scrollHeight;
+        var t=document.createElement("div"); t.className="typing"; t.textContent=who+" is typing…"; box.appendChild(t); box.scrollTop=box.scrollHeight;
         setTimeout(function(){
           t.remove(); add("her",list[n]); n++;
           if(n<list.length) setTimeout(next,350); else if(then) then();
@@ -397,6 +400,7 @@ GJS = r'''<script>
       reps.classList.add("off");
       var hid=document.getElementById(ok?"g-ok":"g-no"); hid.dataset.fb=fb; hid.click();
       var vt=document.getElementById("g-vt"); if(vt){ vt.textContent="Where this conversation was going"; vt.classList.remove("miss"); }
+      [80,500,1200].forEach(function(ms){ setTimeout(function(){ box.scrollTop=box.scrollHeight; },ms); });
     }
     var CLUES=" Her profile had the signs all along, and they are marked now: seven weeks old, 58 connections, none shared with you, a company page with 23 followers.";
     function s1(){
@@ -408,8 +412,37 @@ GJS = r'''<script>
         ask([["Hi Laura, sure, tell me more.", s2],
              ["Thanks, but I’m not looking at the moment.", function(){
                 her("No worries at all! I’ll leave the door open. Have a great week 🙂",function(){
-                  add("sys","The conversation ends here");
-                  finish("no","You stopped at the first message, and she got nothing from you. For people who answer “tell me more”, the next steps are always the same: she asks to move to a private messenger, there is a short friendly interview, and then a file arrives that has to be opened “on the computer you use for work”. The job does not exist. The file is the reason she wrote."+CLUES,true);
+                  rec.first="no";
+                  setTimeout(colleague,900);
+                });
+             }]]);
+      });
+    }
+    /* The reader said no. The same recruiter wrote to a colleague, who said yes
+       and now asks the reader what to do. This is how it went at the real
+       company too: the offer reached several people. */
+    function colleague(){
+      add("sys","Laura does not write again");
+      who="Daniel";
+      document.getElementById("chat-h").innerHTML='<div class="ava col">DR</div><div><b>Daniel Reed</b><span><i class="live"></i>Active now &middot; your colleague, same team</span></div>';
+      add("sys","Three days later · a message from a colleague");
+      her(["Hey, quick question. A recruiter called Laura Mitchell wrote to me on Monday. Did she write to you too?",
+           "The role sounds great, 40% more than here. I’ve already had a video call with their hiring manager.",
+           'Now she’s sent a skills task and wants me to open it on my work laptop. Should I just do it?<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>'],function(){
+        think(["It is his job hunt, not my business.","She wrote to both of us in the same week."]);
+        ask([["Sure, it’s only a test task.", function(){
+                her("Great, doing it now 👍",function(){
+                  finish("work","You said no for yourself and yes for Daniel. The job does not exist, and the file is the reason she wrote to both of you. Opened on his work laptop, it copies saved passwords and the sessions in which he is already signed in to the company’s systems. She needed one person in the team to open it, and it did not matter which."+CLUES,false);
+                });
+             }],
+             ["Do it at home instead, on your own computer.", function(){
+                her("Good idea, I’ll do it tonight at home.",function(){
+                  finish("home","His own computer is safer for your employer and still not safe for Daniel: the file copies saved passwords from whichever computer opens it, and at home that means his email and his bank. The job does not exist. One recruiter writing to two people in the same team in the same week was the sign."+CLUES,false);
+                });
+             }],
+             ["Don’t open it. She wrote to me too, let’s tell security.", function(){
+                her("Oh. To you too? OK, I’m not touching it. Forwarding her messages to security now.",function(){
+                  finish("stop","You declined for yourself and stopped it for Daniel. One recruiter writing to two people in the same team in the same week is the strongest sign there is, and neither of you could see it alone. That is the reason to report a message like hers even when you only said no: the next person she writes to may say yes."+CLUES,true);
                 });
              }]]);
       });
