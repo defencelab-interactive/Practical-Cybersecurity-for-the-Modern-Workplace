@@ -2244,7 +2244,6 @@ html.staged .gate h1{font-size:31px;margin-bottom:6px}
 html.staged .gate .tag{margin-bottom:6px}
 html.staged #gate .sub{font-size:16px;line-height:1.42;margin-bottom:10px}
 html.staged .phs{min-height:318px}
-html.staged #gate.done .phs{min-height:190px}
 html.staged #gate.done .take li{font-size:13px;padding-top:4px;line-height:1.32}
 html.staged #gate.done .take{gap:4px}
 html.staged #gate.done .side{padding:10px 16px}
@@ -2259,6 +2258,12 @@ html.staged .mrw b{font-size:14.5px}
 html.staged .micbar{margin-top:10px}
 html.staged .blog{font-size:15px}
 html.staged .dec.done .q{display:none}
+html.staged .dec[data-k="p2"].done .lede{font-size:21px;margin-bottom:6px}
+html.staged .dec[data-k="p2"].done .mrw{padding:4px 0}
+html.staged .dec[data-k="p2"].done .beat{margin-bottom:4px}
+html.staged #gate.done .tag{display:none}
+html.staged #gate.done h1{font-size:27px;margin-bottom:8px}
+html.staged #gate.done .phs{min-height:176px}
 html.staged .chk-why{font-size:15.5px;line-height:1.45;margin-bottom:10px}
 html.staged .todo{padding:11px 16px 12px}
 html.staged .todo li{font-size:14px}
@@ -2407,8 +2412,8 @@ html.staged .redo{margin-top:14px;padding-top:12px}
   <section class="scene step two brd" data-stage="The microphone list" data-mood="rgba(224,87,79,.12)">
     <div class="dec" data-k="p2" data-noconf="1">
         <div class="beat"><i></i><span class="bk">Apps already on a phone</span></div>
-        <p class="lede">This is the list of apps allowed to use the microphone on one phone.</p>
-        <p class="q">Four of the eight have no reason to listen. For each app, ask one thing: would its main job stop working without the microphone? Switch off the apps where the answer is no, then press &ldquo;Check the list&rdquo;.</p>
+        <p class="lede">Every Allow you tap is kept in a list on the phone. This is one phone&rsquo;s list for the microphone.</p>
+        <p class="q">The owner tapped Allow for each of these eight apps at some point, the way you answered the scanner. Four of them have no reason to listen. For each app, ask: would its main job stop working without the microphone? Switch off the ones where the answer is no, then press &ldquo;Check the list&rdquo;.</p>
         <div class="mic" id="mic"></div>
         <div class="vnote" id="micnote">An invented phone. The apps in this list are not real.</div>
         <div class="micbar">
@@ -3552,7 +3557,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
   steps.forEach(function(el,j){ el.classList.toggle("on", j===0); });
 
   var PROMPTS=[
-   "Now look at apps already on a phone",
+   "See where those answers are kept",
    "Now open the list on your own phone",
    "See what you found"
   ];
@@ -3842,32 +3847,18 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       document.getElementById("instbtn").addEventListener("click",function(){ ask(); });
     }
     var busy=false;
-    function slide(said){
+    function ask(){
       var q=P[i];
-      phs.innerHTML=BAR+'<div class="appscr"><div class="aic">'+SCAN+'</div><b>'+q.st+'</b><p>'+q.sd+'</p>'+
-        '<div class="dots">'+P.map(function(x,n){ return '<i'+(n===i?' class="cur"':'')+'></i>'; }).join("")+'</div><div class="said">'+(said||"")+'</div></div>';
-    }
-    function ask(said){
-      var q=P[i];
-      slide(said);
-      setTimeout(function(){
-        var d=document.createElement("div"); d.className="dim"; phs.appendChild(d);
-        var g=document.createElement("div"); g.className="dlg";
-        g.innerHTML='<div class="aic sm">'+SCAN+'</div><h5>'+q.h+'</h5><p>'+q.p+'</p>'+
-          '<button type="button" data-a="1">Allow</button><button type="button" data-a="0">Don’t allow</button><div class="cnt">'+(i+1)+' of '+P.length+'</div>';
-        phs.appendChild(g);
-        g.querySelectorAll("button").forEach(function(b){
-          b.addEventListener("click",function(){
-            if(busy) return; busy=true;
-            var yes=b.dataset.a==="1"; ans[q.k]=yes; b.classList.add("picked");
-            setTimeout(function(){
-              busy=false; i++;
-              var note=q.label+(yes?" allowed":" not allowed");
-              if(i<P.length) ask(note); else done();
-            },420);
-          });
+      phs.innerHTML=BAR+'<div class="appscr"><div class="aic">'+SCAN+'</div><p>QuickScan PDF</p></div><div class="dim"></div>'+
+        '<div class="dlg"><div class="aic sm">'+SCAN+'</div><h5>'+q.h+'</h5><p>'+q.p+'</p>'+
+        '<button type="button" data-a="1">Allow</button><button type="button" data-a="0">Don’t allow</button><div class="cnt">'+(i+1)+' of '+P.length+'</div></div>';
+      phs.querySelectorAll(".dlg button").forEach(function(b){
+        b.addEventListener("click",function(){
+          if(busy) return; busy=true;
+          ans[q.k]=b.dataset.a==="1"; b.classList.add("picked");
+          setTimeout(function(){ busy=false; i++; if(i<P.length) ask(); else done(); },380);
         });
-      },1300);
+      });
     }
     function done(){
       var cam=ans.camera;
@@ -3884,11 +3875,11 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       var extra=P.filter(function(q){ return !q.need && ans[q.k]; }).map(function(q){ return q.word; });
       E.inst={extra:extra, camera:cam};
       function join(a){ return a.length<2 ? a.join("") : a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
-      var fb;
+      var fb, RULE=" So the rule for any app is short: allow what it needs for the job you installed it for, and refuse the rest. An answer you give stays in force until you change it yourself.";
       if(!extra.length) fb=(cam?"You gave the scanner the camera and nothing else, and it scanned the page.":"You refused everything, including the camera, so nothing was scanned. The camera was the one request a scanner needs.")+
-        " The other four requests each came with a friendly reason, and none of them was needed to turn a page into a PDF.";
+        " The other four requests each came with a friendly reason, and none of them was needed to turn a page into a PDF."+RULE;
       else fb="To scan a page, the app needed the camera. You also gave it "+join(extra)+", and it would have scanned the same page without "+(extra.length===1?"that":"any of those")+
-        ". Most people tap Allow here, because the question stands between them and the thing they came to do, and each request comes with a reasonable-sounding sentence.";
+        ". Most people tap Allow here, because the question stands between them and the thing they came to do."+RULE;
       var hid=document.getElementById(extra.length?"g-no":"g-ok"); hid.dataset.fb=fb; hid.click();
       var vt=document.getElementById("g-vt"); if(vt){ vt.textContent="What the scanner needed"; vt.classList.remove("miss"); }
     }
