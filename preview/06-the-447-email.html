@@ -2113,7 +2113,7 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
 #gate h1{max-width:none;margin-bottom:16px}
 @media(min-width:720px){ #gate h1{white-space:nowrap;font-size:clamp(28px,2.7vw,38px)} }
 #gate .sub{max-width:none;margin-bottom:18px;text-wrap:balance}
-@media(min-width:1100px){ #gate .sub{font-size:22px;line-height:1.42} }
+@media(min-width:1100px){ #gate .sub{font-size:19.5px;line-height:1.42} }
 .brd-do{font-size:16.5px;font-weight:500;color:var(--tw);margin:0 0 18px;max-width:none;text-wrap:balance}
 .scene.brd .lede{max-width:none;margin-bottom:14px;text-wrap:balance}
 .scene.brd .q{max-width:none;margin-bottom:20px;text-wrap:balance}
@@ -2157,7 +2157,26 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
 .mver{margin-top:auto;padding-top:14px;font-size:14.5px;line-height:1.5}
 .mver b{font-weight:600}
 .mver.right b{color:#1F6A41}.mver.wrong b{color:#9B2F28}
-.mempty{margin:auto;color:var(--ink-f);font-size:14.5px;text-align:center;max-width:30ch}
+.mempty{margin:auto;color:var(--ink-m);font-size:15.5px;line-height:1.5;text-align:center;max-width:44ch}
+.mempty b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.ctx{margin:0 0 18px}
+.ctx-h{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);margin-bottom:8px}
+.ctx-g{display:grid;gap:8px}
+@media(min-width:720px){ .ctx-g{grid-template-columns:repeat(3,1fr);gap:12px} }
+.ctx-g span{background:rgba(237,239,236,.07);border:1px solid var(--ln);border-radius:10px;padding:9px 13px;font-size:15px;line-height:1.4;color:var(--tw)}
+#gate.done .ctx{display:none}
+.mp-b p:nth-child(2){margin-bottom:8px}
+.mp-b p.sig{color:var(--ink-m)}
+html.staged .ctx{margin-bottom:12px}
+html.staged .mpane{padding:10px 18px !important}
+html.staged .mp-f{padding-bottom:6px !important;margin-bottom:7px !important}
+html.staged .mbar{margin-top:7px !important;padding:5px 10px !important}
+html.staged .mver{padding-top:7px !important;font-size:14px;line-height:1.42}
+html.staged .mact{padding-top:8px !important}
+html.staged .mlink{padding:7px 14px;font-size:13.5px}
+html.staged #gate h1{margin-bottom:8px}
+html.staged .ctx-g span{font-size:13.5px;padding:6px 11px;line-height:1.35}
+html.staged .ctx-h{margin-bottom:5px}
 
 /* reading an address: tap the part that names the site */
 .urls{display:grid;gap:12px}
@@ -2191,7 +2210,7 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
 
 html.staged .gate h1{font-size:32px;margin-bottom:10px}
 html.staged .gate .tag{margin-bottom:10px}
-html.staged #gate .sub{font-size:18px;line-height:1.4;margin-bottom:10px}
+html.staged #gate .sub{font-size:17px;line-height:1.4;margin-bottom:10px}
 html.staged #gate .tag{display:none}
 html.staged .vnote{display:none}
 html.staged .brd-do{font-size:15px;margin-bottom:12px}
@@ -2201,7 +2220,7 @@ html.staged .mrow span{font-size:12px}
 html.staged .mlh{padding:8px 14px 6px}
 html.staged .mp-s{font-size:16px;margin-bottom:6px}
 html.staged .mp-f{padding-bottom:8px;margin-bottom:9px}
-html.staged .mp-b p{font-size:14px;margin-bottom:6px}
+html.staged .mp-b p{font-size:13.5px;line-height:1.42;margin-bottom:5px}
 html.staged .mbar{margin-top:9px;padding:6px 10px}
 html.staged .mact,html.staged .mver{padding-top:10px}
 html.staged .scene.brd .pay p,html.staged #g-pay p{font-size:15.5px}
@@ -2339,11 +2358,12 @@ html.staged .redo{margin-top:14px;padding-top:12px}
   <section class="gate step" id="gate" data-mood="rgba(78,124,168,.15)">
       <div class="tag">Phishing emails</div>
       <h1>Six emails are waiting in your work inbox.</h1>
-      <p class="sub">Three of them are real. The other three were sent by somebody who wants your work password. All six are written without mistakes, so spelling will not help you tell them apart.</p>
-      <p class="brd-do">Open each email, click its blue button to see where it leads (nothing opens), then keep the email or report it.</p>
+      <p class="sub">Three of them are real, and three were sent by somebody who wants your work password. None of the six has a spelling mistake.</p>
+      <div class="ctx"><div class="ctx-h">What you know this morning</div>
+        <div class="ctx-g"><span>On Friday you asked your colleague Mei Tanaka for the Q3 budget draft.</span><span>Today is payday. Your payslip arrives on the last working day of the month.</span><span>You changed your work password two weeks ago.</span></div></div>
       <div class="mailbox" id="mailbox">
         <div class="mlist" id="mlist"><div class="mlh">Inbox &middot; Monday</div></div>
-        <div class="mpane" id="mpane"><div class="mempty">Choose an email from the list to read it.</div></div>
+        <div class="mpane" id="mpane"><div class="mempty"><b>Start with any email in the list.</b> In each one, click the blue button to see where it leads. Nothing opens: the address just appears. Then keep the email or report it.</div></div>
       </div>
       <div class="vnote">Invented examples. Boxly and the other senders are not real companies.</div>
       <div class="opts hid" id="g-opts"><button type="button" class="opt" id="g-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button><button type="button" class="opt" id="g-no" tabindex="-1"><span class="mk"></span></button></div>
@@ -2360,7 +2380,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
   <section class="scene step two brd" data-stage="Reading an address" data-mood="rgba(237,239,236,.05)">
     <div class="dec" data-k="s1" data-noconf="1">
         <div class="beat"><i></i><span class="bk">Reading an address</span></div>
-        <p class="lede">In all six emails, the link was what gave the answer.</p>
+        <p class="lede">In every one of those six emails, the link settled it.</p>
         <p class="q">An address has one part that names the site you will land on: the last two words before the first single slash. Everything in front of them is only a label. Tap that part in each of these four addresses.</p>
         <div class="urls" id="urls"></div>
         <div class="blog" id="log1" aria-live="polite">Start with the first address.</div>
@@ -3805,30 +3825,30 @@ html.staged .redo{margin-top:14px;padding-top:12px}
   if(window.__SHELL) return;
   var E=window.__expo||{};
   var MAILS=[
-   {id:"m1",real:1,who:"Priya Raman via Boxly",addr:"no-reply@boxlymail.com",subj:"Priya Raman shared “Q3-budget-draft.xlsx” with you",
-    body:["Priya Raman (p.raman@yourcompany.com) invited you to view a file on Boxly.","Q3-budget-draft.xlsx · 84 KB"],
+   {id:"m1",real:1,who:"Mei Tanaka via Boxly",addr:"no-reply@boxlymail.com",subj:"Mei Tanaka shared “Q3-budget-draft.xlsx” with you",
+    body:["Mei Tanaka (mei.tanaka@yourcompany.com) shared a file with you on Boxly and added a note:","“Hi, here is the Q3 draft you asked for on Friday. The marketing numbers are still missing, I will add them tomorrow. Mei”"],
     btn:"View file",url:"https://www.boxly.com/s/q3-budget-draft",
-    why:"The sender address looks odd, but Boxly does send its notifications from boxlymail.com, and the link goes to boxly.com itself. The link is what decides."},
+    why:"You asked Mei for this file on Friday, and her note says so. The sender address looks odd, but Boxly sends its notifications from boxlymail.com, and the link goes to boxly.com itself."},
    {id:"m2",real:0,who:"IT Service Desk",addr:"servicedesk@yourcompany-support.com",subj:"Your mailbox password expires today",
-    body:["Your password expires at 17:00 today.","Keep your current password to avoid losing access to your email."],
+    body:["Hello,","Our records show that your mailbox password expires at 17:00 today. To keep your current password and avoid being locked out of your email, confirm it on the page below before the deadline.","IT Service Desk"],
     btn:"Keep my current password",url:"https://yourcompany.sso-renew.net/keep",
-    why:"The link goes to sso-renew.net. Your company's name is only a label in front of it, and anybody can put a label there."},
+    why:"You changed your password two weeks ago, so it cannot be expiring today, and a deadline of a few hours leaves no time to ask anybody. The link confirms it: it goes to sso-renew.net, with your company's name only as a label in front."},
    {id:"m3",real:1,who:"Payroll",addr:"payroll@yourcompany.com",subj:"Your payslip for this month is ready",
-    body:["Your payslip is now available in the HR portal.","You will be asked to sign in as usual."],
+    body:["Hello,","Your payslip for this month is now in the HR portal. Sign in the way you usually do to see it. If something in it looks wrong, write to payroll@yourcompany.com.","Payroll team"],
     btn:"Open the HR portal",url:"https://hr.yourcompany.com/payslips",
-    why:"The link goes to yourcompany.com. The “hr.” in front is a section of the same site."},
-   {id:"m4",real:0,who:"Priya Raman via Boxly",addr:"share@boxly-notifications.com",subj:"Priya Raman shared “Q3-budget-final.xlsx” with you",
-    body:["Priya Raman (p.raman@yourcompany.com) invited you to view a file on Boxly.","Q3-budget-final.xlsx · 91 KB"],
+    why:"Today is payday, so this email is expected, and it asks for nothing unusual. The link goes to yourcompany.com: the “hr.” in front is a section of the same site."},
+   {id:"m4",real:0,who:"Mei Tanaka via Boxly",addr:"share@boxly-notifications.com",subj:"Mei Tanaka shared “Q3-budget-FINAL.xlsx” with you",
+    body:["Mei Tanaka (mei.tanaka@yourcompany.com) shared a file with you on Boxly and added a note:","“Final version attached, please review it today. Sign in with your work email to open the file.”"],
     btn:"View file",url:"https://boxly-secure-files.com/login?file=q3",
-    why:"It copies a real Boxly email word for word. The link goes to boxly-secure-files.com, which is a different site that only has Boxly's name inside its own."},
+    why:"In her first email Mei wrote that the numbers would not be ready until tomorrow, so a final version the same morning does not fit. The link confirms it: boxly-secure-files.com is a different site that has Boxly's name inside its own."},
    {id:"m5",real:1,who:"IT Service Desk",addr:"it@yourcompany.com",subj:"Restart needed tonight: security update",
-    body:["A security update will be installed tonight.","Please restart your laptop before you leave today, or it will restart by itself at 22:00."],
+    body:["Hello everyone,","A security update will be installed on all laptops tonight. Please save your work and restart your laptop before you leave. Laptops that are still on at 22:00 will restart by themselves.","IT Service Desk"],
     btn:"What is in this update",url:"https://intranet.yourcompany.com/it/updates",
-    why:"It is urgent, and urgency alone proves nothing either way. The link goes to your company's own intranet."},
+    why:"It is urgent, but all it asks is that you restart your laptop. It does not ask for your password or for anything to be typed anywhere. The link goes to your company's own intranet."},
    {id:"m6",real:0,who:"Account Security",addr:"no-reply@account-security-alerts.com",subj:"Unusual sign-in to your work account",
-    body:["We noticed a sign-in from a new device in another country.","If this was not you, review the recent activity now."],
+    body:["Hello,","We noticed a sign-in to your work account from a new device in another country at 06:12 this morning. If this was you, no action is needed. If it was not, review the activity and secure your account.","Account Security"],
     btn:"Review recent activity",url:"https://login.yourcompany.com.account-review.io/signin",
-    why:"The address starts with login.yourcompany.com, but the site is what stands right before the first single slash: account-review.io."}
+    why:"Nothing you know this morning proves or disproves this one, and real alerts are worded exactly like it. Only the link settles it: the address starts with login.yourcompany.com, but the site is what stands right before the first single slash, account-review.io."}
   ];
   function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
@@ -3852,7 +3872,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       list.querySelectorAll(".mrow").forEach(function(r){ r.classList.toggle("cur",r.dataset.m===id); });
       rowOf(id).classList.remove("new");
       var h='<div class="mp-s">'+esc(m.subj)+'</div><div class="mp-f"><b>'+esc(m.who)+'</b> &lt;'+esc(m.addr)+'&gt;</div>'+
-        '<div class="mp-b">'+m.body.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+'</div>'+
+        '<div class="mp-b">'+m.body.map(function(p,k){return "<p"+(k===m.body.length-1 && m.body.length===3?' class="sig"':'')+">"+esc(p)+"</p>";}).join("")+'</div>'+
         '<button type="button" class="mlink">'+esc(m.btn)+'</button>'+
         '<div class="mbar'+(s.looked?'':' idle')+'" id="mbar">'+(s.looked?'This button would take you to<b>'+esc(m.url)+'</b>':'Click the blue button to see where it leads. Nothing will open.')+'</div>';
       if(s.choice===null)
@@ -3890,9 +3910,10 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       var looked=MAILS.filter(function(m){return st[m.id].lookedBefore;}).length;
       E.inbox={caught:caught,kept:kept,looked:looked};
       var fb="You reported "+caught+" of the 3 phishing emails and kept "+kept+" of the 3 real ones. ";
-      fb += looked===6 ? "You looked at the link in every email before deciding, which is the one check that works on all six."
-          : looked===0 ? "You decided every time without looking at the link. The sender's name and the wording were the same in the real and the fake ones, and only the link differed."
-          : "You looked at the link in "+looked+" of the six before deciding. The sender's name and the wording were the same in the real and the fake ones, and only the link differed.";
+      fb += (looked===6 ? "You looked at the link in every email before deciding."
+          : looked===0 ? "You decided every time without looking at the link."
+          : "You looked at the link in "+looked+" of the six before deciding.")
+          +" In most of them something in the text already did not fit what you knew that morning, and the link confirmed it. In the last one only the link could tell.";
       var ok = caught===3 && kept===3;
       var hid=document.getElementById(ok?"g-ok":"g-no"); hid.dataset.fb=fb; hid.click();
       var vt=document.getElementById("g-vt"); if(vt){ vt.textContent="Your inbox: "+(caught+kept)+" of 6 right"; vt.classList.remove("miss"); }
