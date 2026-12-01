@@ -167,7 +167,10 @@ html.staged .win.app-w{font-size:12px;padding:0}
 .mv.kept{border-color:rgba(52,183,125,.7);background:rgba(52,183,125,.1)} .mv.kept p{color:#A7E3C4}
 .blog{margin-top:14px;font-size:16.5px;line-height:1.5;color:var(--tn);min-height:1.5em;text-wrap:pretty}
 .blog b{color:var(--tw);font-weight:500}
-.dec.done .blog{display:none}
+.dec.done .blog,.dec.done .showbtn{display:none}
+.showbtn{appearance:none;cursor:pointer;font:inherit;font-size:14.5px;margin-top:10px;padding:8px 16px;border-radius:10px;border:1px dashed var(--ln);background:none;color:var(--tn)}
+.showbtn:hover{border-color:var(--ac);color:var(--tw)}
+.showbtn[hidden]{display:none}
 
 /* part 3: the checks */
 .trk{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
@@ -309,6 +312,7 @@ BODY = r'''<!-- ENTRANCE -->
           <div class="mv" id="mv2"><small>His second move</small><b>He takes the disk out and plugs it into his own computer</b><p>Not tried yet.</p></div>
         </div>
         <div class="blog" id="log2" aria-live="polite">Both switches are off, the way they were on the laptop you found. Change them or leave them, then let him try.</div>
+        <button type="button" class="showbtn" id="showbtn" hidden>Show me what stops him</button>
         <div class="opts hid"><button type="button" class="opt" id="r-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button><button type="button" class="opt" id="r-no" tabindex="-1"><span class="mk"></span></button></div>
         <div class="pay">
           <span class="vt" id="r-vt">What stopped him</span>
@@ -454,9 +458,17 @@ GJS = r'''<script>
       });
     });
     function setMv(m,cls,t){ m.className="mv "+cls; m.querySelector("p").textContent=t; }
-    btn.addEventListener("click",function(){
+    var showb=document.getElementById("showbtn"), shown=false;
+    showb.addEventListener("click",function(){
       if(busy || dec.classList.contains("done")) return;
-      busy=true; btn.disabled=true; tries++;
+      shown=true; on.lock=on.enc=true;
+      dec.querySelectorAll(".sw").forEach(function(sw){ sw.classList.add("on"); sw.setAttribute("aria-pressed","true"); });
+      run();
+    });
+    btn.addEventListener("click",function(){ run(); });
+    function run(){
+      if(busy || dec.classList.contains("done")) return;
+      busy=true; btn.disabled=true; showb.hidden=true; if(!shown) tries++;
       [m1,m2].forEach(function(m){ m.className="mv"; m.querySelector("p").textContent="…"; });
       log.textContent="He picks the laptop up from the seat and takes it home.";
       setTimeout(function(){
@@ -474,8 +486,8 @@ GJS = r'''<script>
         busy=false; btn.disabled=false;
         if(on.lock && on.enc){
           E.mine={tries:tries};
-          var hid=document.getElementById(tries===1?"r-ok":"r-no");
-          hid.dataset.fb="With both on he has a laptop he can sell, and nothing of yours. The two switches stop two different moves: the lock stops the lid, and encryption stops the disk. Either one alone leaves the other way in."+(tries>1?" It took you "+tries+" tries to see that, which is how most people learn it.":"");
+          var hid=document.getElementById((tries===1&&!shown)?"r-ok":"r-no");
+          hid.dataset.fb=(shown?"The course switched both on for you. ":"")+"With both on he has a laptop he can sell, and nothing of yours. The two switches stop two different moves: the lock stops the lid, and encryption stops the disk. Either one alone leaves the other way in."+((tries>1&&!shown)?" It took you "+tries+" tries to see that, which is how most people learn it.":"");
           hid.click();
           var vt=document.getElementById("r-vt"); if(vt){ vt.textContent="Both switches, together"; vt.classList.remove("miss"); }
           return;
@@ -483,8 +495,9 @@ GJS = r'''<script>
         log.innerHTML = (!on.lock && !on.enc) ? "<b>He has everything, exactly as you had on the laptop you found.</b> Turn on what you think would have stopped him, and leave the laptop again."
           : (on.lock && !on.enc) ? "<b>The password screen held him up for ten minutes.</b> Then he took the disk out, and the disk has no password screen. Change the switches and leave the laptop again."
           : "<b>Encryption did not help here, because the laptop was open.</b> It protects a laptop that is locked or switched off. Change the switches and leave the laptop again.";
+        showb.hidden=false;
       },3300);
-    });
+    }
   })();
 
   /* ---------- part 3 ---------- */
