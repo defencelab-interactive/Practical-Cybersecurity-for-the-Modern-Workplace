@@ -2116,7 +2116,7 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
 @media(min-width:1100px){ #gate .sub{font-size:19.5px;line-height:1.42} }
 .brd-do{font-size:16.5px;font-weight:500;color:var(--tw);margin:0 0 18px;max-width:none;text-wrap:balance}
 .scene.brd .lede{max-width:none;margin-bottom:14px;text-wrap:balance}
-.scene.brd .q{max-width:none;margin-bottom:20px;text-wrap:balance}
+.scene.brd .q{max-width:none;margin-bottom:20px;text-wrap:pretty}
 .scene.brd .pay,#g-pay{margin-top:20px}
 .scene.brd .pay p,#g-pay p{font-size:16.5px;max-width:none;text-wrap:balance}
 #gate.done .brd-do,.scene.brd.told .q{display:none}
@@ -2190,6 +2190,10 @@ html.staged .ctx-h{margin-bottom:5px}
 .url.done button:not(.ok){color:#8A938E}
 .url em{font-style:normal;font-size:13.5px;color:var(--ink-m);margin-left:auto;padding-left:14px}
 .url.done em{color:#1F6A41}
+.url.warn em{color:#9B5A12;font-weight:500}
+.url button.was{background:#FBEBEA;border-color:#E9B4AF;color:#9B2F28}
+.url.eg{background:#EEF3EF}
+.url em{text-align:right}
 @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .blog{margin-top:18px;font-size:16.5px;line-height:1.5;color:var(--tn);min-height:1.6em;max-width:none;text-wrap:balance}
 .blog b{color:var(--tw);font-weight:500}
@@ -2380,10 +2384,10 @@ html.staged .redo{margin-top:14px;padding-top:12px}
   <section class="scene step two brd" data-stage="Reading an address" data-mood="rgba(237,239,236,.05)">
     <div class="dec" data-k="s1" data-noconf="1">
         <div class="beat"><i></i><span class="bk">Reading an address</span></div>
-        <p class="lede">In every one of those six emails, the link settled it.</p>
-        <p class="q">An address has one part that names the site you will land on: the last two words before the first single slash. Everything in front of them is only a label. Tap that part in each of these four addresses.</p>
+        <p class="lede">Now practise the one check that worked on all six emails.</p>
+        <p class="q">Every web address has one short part that says which site it really opens. It is the name with its ending, like boxly.com in the example, and it stands just before the first single slash. Anything written in front of it can be made up by anybody. In the three addresses under the example, tap the part that names the real site.</p>
         <div class="urls" id="urls"></div>
-        <div class="blog" id="log1" aria-live="polite">Start with the first address.</div>
+        <div class="blog" id="log1" aria-live="polite"></div>
         <div class="opts hid"><button type="button" class="opt" id="u-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button><button type="button" class="opt" id="u-no" tabindex="-1"><span class="mk"></span></button></div>
         <div class="pay">
           <span class="vt" id="u-vt">How to read any link</span>
@@ -3929,34 +3933,50 @@ html.staged .redo{margin-top:14px;padding-top:12px}
       [["https://",0],["hr.",0],["yourcompany.com",1],["/payslips",0]],
       [["https://",0],["login.yourcompany.com.",0],["account-review.io",1],["/signin",0]]
     ];
-    var misses=0, done=0;
-    URLS.forEach(function(parts){
-      var row=document.createElement("div"); row.className="url";
+    var misses=0, done=0, TODO=URLS.length-1;
+    URLS.forEach(function(parts,n){
+      var row=document.createElement("div"); row.className="url"; var wrong=0;
+      var em=document.createElement("em");
+      function solve(b,p,shown){
+        b.classList.add("ok"); row.classList.add("done"); row.classList.remove("warn");
+        em.textContent=(shown?"The site is ":"Right: this link goes to ")+p[0];
+      }
       parts.forEach(function(p){
-        var b=document.createElement("button"); b.type="button"; b.textContent=p[0];
+        var b=document.createElement("button"); b.type="button"; b.textContent=p[0]; if(p[1]) b.dataset.ok="1";
         b.addEventListener("click",function(){
           if(row.classList.contains("done")) return;
           if(p[1]){
-            b.classList.add("ok"); row.classList.add("done"); done++;
-            row.querySelector("em").textContent="This link goes to "+p[0];
-            log.innerHTML = done<URLS.length ? "<b>Right.</b> Now the next address." : "";
-            if(done===URLS.length) finish();
-          }else{
-            misses++; b.classList.remove("no"); void b.offsetWidth; b.classList.add("no");
-            log.innerHTML = /^\//.test(p[0]) ? "<b>That is a page inside the site.</b> Look to the left of the first single slash."
-              : /https/.test(p[0]) ? "<b>That part is the same in every address.</b> Look further right, just before the first single slash."
-              : "<b>That is a label in front of the site name.</b> Anybody can put any words there. Look at the last two words before the first single slash.";
+            solve(b,p,false); done++;
+            if(done===TODO) finish();
+            return;
           }
+          misses++; wrong++;
+          b.classList.remove("no"); void b.offsetWidth; b.classList.add("no","was");
+          row.classList.add("warn");
+          if(wrong>=2){
+            var ok=row.querySelector('button[data-ok]');
+            solve(ok,[ok.textContent,1],true); done++;
+            if(done===TODO) finish();
+            return;
+          }
+          em.textContent = /^\//.test(p[0]) ? "Not this part: it is a page inside the site. Look left of the slash."
+            : /https/.test(p[0]) ? "Not this part: every address starts like this. Look further right."
+            : "Not this part: it is a label in front of the site. Try the part after it.";
         });
         row.appendChild(b);
       });
-      var em=document.createElement("em"); em.textContent="Tap the site"; row.appendChild(em);
+      row.appendChild(em);
+      if(n===0){
+        row.classList.add("eg");
+        var ok=row.querySelector('button[data-ok]'); ok.classList.add("ok"); row.classList.add("done");
+        em.textContent="Example: this link goes to boxly.com";
+      }else em.textContent="Tap the part that names the site";
       host.appendChild(row);
     });
     function finish(){
       E.urls={misses:misses};
       var hid=document.getElementById(misses===0?"u-ok":"u-no");
-      hid.dataset.fb="The site is always the last two words before the first single slash. A company's name anywhere else in the address, in front of those words or after the slash, tells you nothing about where the link goes."+(misses?" You found all four, with "+misses+(misses===1?" wrong tap":" wrong taps")+" on the way.":"");
+      hid.dataset.fb="The site is always the name with its ending that stands just before the first single slash. A company's name anywhere else in the address, in front of that part or after the slash, tells you nothing about where the link goes.";
       setTimeout(function(){
         hid.click();
         var vt=document.getElementById("u-vt"); if(vt){ vt.textContent="How to read any link"; vt.classList.remove("miss"); }
