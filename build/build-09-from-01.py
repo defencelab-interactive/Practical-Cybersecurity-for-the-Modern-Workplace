@@ -77,6 +77,9 @@ CSS = r'''
 .prof .loc{font-size:12px;color:#7A878E} .prof .loc u{color:#1A4FA0;text-decoration:none}
 .prof .facts{padding:8px 10px 12px}
 #gate.done .prof-bar button,#gate.done .vp{display:none}
+.prof-cap{display:none;font-size:13px;line-height:1.4;color:#3A474E;border-top:1px solid #E3E7EA;margin:0 14px;padding:8px 0 12px}
+#gate.done .prof-cap{display:block}
+#gate.done .prof .facts li:not(.clue){display:none}
 #gate.done .thk{display:none}
 .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2EAD6B;margin-right:5px}
 .chat-h span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -187,7 +190,7 @@ html.staged .reps{padding:8px 12px;gap:5px}
 html.staged .facts{font-size:13px}
 html.staged #gate.done .sub,html.staged #gate.done .tag{display:none}
 html.staged #gate.done h1{font-size:27px;margin-bottom:8px}
-html.staged #gate.done .chat{height:232px}
+html.staged #gate.done .chat{height:204px}
 html.staged #gate.done .prof-ban,html.staged #gate.done .prof-bar,html.staged #gate.done .prof .loc{display:none}
 html.staged #gate.done .prof-top{margin-top:8px;align-items:center}
 html.staged #gate.done .prof .nm{margin-top:0}
@@ -233,6 +236,7 @@ GATE = r'''<!-- ENTRANCE -->
               <li class="clue"><span>Experience</span><b>Norbridge Digital &middot; 12 years</b></li>
               <li><span>Posts and activity</span><b>14 posts about hiring</b></li>
             </ul>
+            <p class="prof-cap">It looks ordinary, and a fake profile would too: 500+ connections and a row of posts take a few weeks to collect. The marked detail proves little by itself. Who is writing shows in what she asks you to do.</p>
           </div>
         </div>
       </div>
@@ -372,7 +376,7 @@ YOURS = r'''window.__showYours=function(){
       p==="little" ? "It says little about your work, so she has to ask." :
       "No profile. The same offer can still come by email.");
     row("y-todo","", "Three searches: the company’s own careers page, her name outside the network, her photo.");
-    row("y-tell","", "Tell your security team that a recruiter sent a file for your work computer, even if you did not open it. A colleague may have the same file.");
+    row("y-tell","", "Tell your security team that a recruiter sent you a file to run, even if you did not open it. A colleague may have the same file.");
     box.classList.remove("said"); void box.offsetWidth; box.classList.add("said");
   };
   '''
@@ -482,8 +486,7 @@ GJS = r'''<script>
     });
     document.getElementById("profx").addEventListener("click",function(){ showProf(false); });
     function clues(){
-      return (looked ? " You opened her profile during the chat. " : " Her profile is open now. ")
-        +"It looks ordinary, and a fake one would too: 500+ connections and a row of posts take a few weeks to collect. The one detail worth a second look is marked, twelve years in the job on an account that is seven weeks old, and even that proves little. A profile cannot tell you who is writing. What she asks for can: to leave the network, and to open a file on your work computer.";
+      return looked ? "" : " Her profile is open on the right now; you did not look at it during the chat.";
     }
     function s1(){
       intro(); add("sys","Today");
@@ -520,16 +523,16 @@ GJS = r'''<script>
       add("sys","Thursday");
       her(['Hey, quick question. A recruiter called Laura Mitchell wrote to me on Monday. Did she write to you too?<br><button type="button" class="plink" data-vp="1">Her profile: Laura Mitchell ↗</button>',
            "The role sounds great, 40% more than here. I’ve already had a video call with their hiring manager.",
-           'Now she’s sent a skills task and wants me to open it on my work laptop. Should I just do it?<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>'],function(){
+           'Now she’s sent a skills task, it takes 20 minutes. I was going to run it now, on this laptop. Any reason not to?<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>'],function(){
         think(["It is his job hunt, not my business.","She sent me the same offer. Does he know that?"]);
-        ask([["Sure, it’s only a test task.", function(){
+        ask([["No, go ahead, it’s only a test task.", function(){
                 her("Great, doing it now 👍",function(){
-                  finish("work","You said no for yourself and yes for Daniel. The job does not exist, and the file is the reason she wrote to both of you. Opened on his work laptop, it copies saved passwords and the sessions in which he is already signed in to the company’s systems. She needed one person in the team to open it, and it did not matter which."+CLUES,false);
+                  finish("work","You said no for yourself and yes for Daniel. The job does not exist, and the file is the reason she wrote to both of you. She never had to ask for his work laptop: it was the one on his desk. Opened there, the file copies saved passwords and the sessions in which he is already signed in to the company’s systems. She needed one person in the team to open it, and it did not matter which."+CLUES,false);
                 });
              }],
              ["Do it at home instead, on your own computer.", function(){
                 her("Good idea, I’ll do it tonight at home.",function(){
-                  finish("home","His own computer is safer for your employer and still not safe for Daniel: the file copies saved passwords from whichever computer opens it, and at home that means his email and his bank. The job does not exist. The sign was the file, and the request to open it on a work computer."+CLUES,false);
+                  finish("home","His own computer is safer for your employer and still not safe for Daniel: the file copies saved passwords from whichever computer opens it, and at home that means his email and his bank. The job does not exist. The sign was the file itself: a real employer tests you in a call or on its own site, and does not send a program to run."+CLUES,false);
                 });
              }],
              ["Don’t open it. She wrote to me too, let’s tell security.", function(){
@@ -551,20 +554,20 @@ GJS = r'''<script>
     function s3(){
       her(["Great news, the team really liked you!",
            'One last step before the offer: a short skills task. I’m attaching it.<div class="file"><u>ZIP</u>Norbridge-skills-task.zip</div>',
-           "Please open it on the computer you use for work, so your setup matches ours. It should take about 20 minutes. The client would love to have it by tomorrow."],function(){
-        think(["Twenty minutes, and the offer is mine.","Why does it have to be my work computer?"]);
+           "It should take about 20 minutes. The client would love to have it by tomorrow, so the sooner the better \uD83D\uDE42"],function(){
+        think(["Twenty minutes, and the offer is mine.","My work laptop is open in front of me. Or tonight, at home?"]);
         var moved = rec.s2==="moved" ? " Moving to a private messenger also took the conversation away from the network, where a fake profile can be reported and removed." : "";
-        ask([["OK, I’ll do it tonight on my work laptop.", function(){
+        ask([["OK, I’ll do it right now, between meetings.", function(){
                 her("Perfect, thank you! Message me when it’s done 🙂",function(){
-                  finish("work","The job does not exist, and the file is the reason she wrote. Opened on your work laptop, it copies what is stored there: saved passwords, and the sessions in which you are already signed in to the company’s systems. Nothing looks wrong on the screen while it does that."+moved+CLUES,false);
+                  finish("work","The job does not exist, and the file is the reason she wrote. She never had to ask for your work laptop: the task came in working hours, and that was the laptop in front of you. Opened there, the file copies saved passwords and the sessions in which you are already signed in to the company’s systems. The protection on a company laptop stops many such files and not all of them, because this kind is prepared for one company at a time."+moved+CLUES,false);
                 });
              }],
-             ["I’ll do it at home, on my own computer.", function(){
-                her("If at all possible, please use the work one. The task depends on the setup.",function(){
-                  finish("home","She insists on the work computer because that is the one she came for. Your own computer is safer for your employer, and still not safe for you: the file copies saved passwords from whichever computer opens it, and at home that means your email and your bank. The job does not exist."+moved+CLUES,false);
+             ["Thanks, I’ll do it tonight at home, on my own computer.", function(){
+                her("Sure, tonight is fine. Message me when it\u2019s done!",function(){
+                  finish("home","Keeping it off your work laptop protected your employer, and that instinct was right. It did not protect you: the file copies saved passwords from whichever computer runs it, and at home that means your email and your bank. The job does not exist."+moved+CLUES,false);
                 });
              }],
-             ["I don’t open files from a company I haven’t checked.", function(){
+             ["Before I run a file, I’d like to check a few things first.", function(){
                 her("I understand, but the client is deciding tomorrow and I’d hate for you to miss out.",function(){
                   add("sys","She does not write again");
                   finish("stop","You refused the one step she needed. A real employer can wait a day and does not mind being checked; the pressure appeared only when you said no. Until that message you had given her an interview and your interest, and neither of those opens anything at your company."+moved+CLUES, true);
