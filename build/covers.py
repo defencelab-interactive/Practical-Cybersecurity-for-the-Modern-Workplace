@@ -40,7 +40,7 @@ COURSES = {
             tease='You will rewrite a message so that the AI tool still does the job, and nothing confidential leaves with it.',
             acc='#8E7DF0'),
  '11': dict(n=11, mins=6, topic='Handling Data', head='What Else Is Inside the File You Send',
-            tease='You will learn two quick checks that show what a spreadsheet or a document still holds before you send it.',
+            tease='You will learn three quick checks that show what a spreadsheet or a document still holds before you send it.',
             acc='#3FBF7F'),
 }
 

@@ -2286,6 +2286,73 @@ html.staged .done .x11-t{font-size:11.5px}
 html.staged .done .x11-h{display:flex}
 html.staged .done .x11-f{display:none}
 html.staged .done .x11-sheet{font-size:12.5px;padding:8px 12px}
+
+/* two screens side by side */
+.duo{display:grid;gap:14px;width:100%}
+@media(min-width:900px){ .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch} }
+.duo-c{display:flex;flex-direction:column;min-width:0}
+.done .duo{align-items:start}
+.duo-c>.x11{flex:1}
+.duo-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);margin-bottom:7px}
+.duo-r{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.duo-r>.x11{flex:0 1 auto}
+.duo-n{font-size:14.5px;line-height:1.42;color:var(--tm);text-wrap:pretty}
+.duo-n.bad{color:#F2B8B3}.duo-n.good{color:#9FE0BF}
+.x11-msg{background:rgba(237,239,236,.07);border:1px solid var(--ln);border-radius:14px 14px 14px 4px;padding:13px 16px}
+.x11-msg .who{display:flex;gap:9px;align-items:center;margin-bottom:7px}
+.x11-msg .who u{text-decoration:none;width:28px;height:28px;border-radius:50%;background:#3B6E8F;color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.x11-msg .who b{font-size:14.5px;color:var(--tw)}
+.x11-msg .who span{font-size:12px;color:var(--tf)}
+.x11-msg p{font-size:16px;line-height:1.45;color:var(--tw);margin:0 0 6px}
+.x11-msg p:last-child{margin-bottom:0}
+.x11-t th span{display:block;padding:4px 6px}
+.x11-t th.nar,.x11-t td.nar{width:14px;min-width:14px;padding:0}
+.x11-t td.pv{background:#EAF3EC;padding:0}
+.x11-t td.pvh{background:#CFE5D5;font-weight:700}
+.x11-t td.pvt{font-weight:700;border-top:2px solid #1D7044}
+.x11-t td.b{font-weight:700}
+.x11-t td.pv button{appearance:none;font:inherit;line-height:inherit;color:inherit;background:none;border:0;width:100%;display:block;text-align:left;padding:4px 8px;margin:0;cursor:pointer}
+.x11-t td.pv button i{font-style:normal;font-size:9px;color:#51616A}
+.x11-t td.pv button:hover{background:#D7E9DD}
+.x11-t i.bar{display:inline-block;width:52px;height:8px;border-radius:4px;background:#C98F8A;vertical-align:middle}
+.x11-menu button:disabled{color:#9AA7AE;cursor:default;background:none}
+.x11-how{display:flex;gap:6px;flex-wrap:wrap;padding:7px 10px;background:#FFF4F3;border-bottom:1px solid #F0CFCB}
+.x11-how button{appearance:none;font:inherit;font-size:12px;color:#7E241D;background:#fff;border:1px solid #E3B4AF;border-radius:20px;padding:3px 10px;cursor:pointer}
+.x11-how button.on{background:#B03A31;border-color:#B03A31;color:#fff}
+.x11-how button:disabled{cursor:default}
+.x11-dlg{position:absolute;inset:0;z-index:7;background:rgba(20,28,32,.45);display:grid;place-items:center;padding:14px}
+.x11-dlg[hidden]{display:none}
+.x11-dbox{background:#fff;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);padding:14px 16px;width:min(100%,420px);display:grid;gap:8px}
+.x11-dbox>b{font-size:14.5px}
+.x11-dbox .row{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:13px;border-top:1px solid #E3E7EA;padding-top:7px}
+.x11-dbox .row span{font-weight:600;color:#26323A}
+.x11-dbox .row em{font-style:normal;color:#51616A}
+.x11-dbox .row.bad em{color:#B03A31}
+.x11-dbox .row button,.x11-dbox .x11-act{appearance:none;font:inherit;color:#26323A;font-size:12.5px;background:#fff;border:1px solid #B9C5CB;border-radius:7px;padding:4px 10px;cursor:pointer}
+.x11-dbox .x11-act{justify-self:end}
+.x11-show{appearance:none;font:inherit;font-size:14.5px;color:var(--tw);background:rgba(237,239,236,.08);border:1px solid var(--ln);border-radius:10px;padding:9px 14px;cursor:pointer;align-self:flex-start}
+.x11-show:hover{background:rgba(237,239,236,.14)}
+.x11>.x11-pg{flex:1}
+.x11-pgw{flex:1;display:flex}
+.x11-pgw>.x11-pg{flex:1}
+.x11.locked .x11-f{display:none}
+html.staged .x11-t td.pv{padding:0}
+html.staged .x11-t td.pv button{padding:3px 7px}
+html.staged .x11-t th span{padding:3px 5px}
+html.staged #gate.done h1,html.staged #gate.done .vnote,html.staged .dec.done .vnote{display:none}
+html.staged .done .x11-h{padding:5px 12px}
+html.staged .done .x11-how{padding:5px 8px;gap:4px}
+html.staged .done .x11-how button{font-size:11px;padding:2px 8px}
+html.staged .done .x11-tabs{min-height:24px}
+html.staged .done .x11-tab{padding:2px 10px;font-size:11.5px}
+html.staged .x11-seg button,html.staged .x11-act{font-size:11.5px;padding:3px 8px}
+html.staged .x11-rb{gap:6px}
+html.staged .x11-msg p{font-size:14.5px}
+html.staged .duo-n{font-size:13px}
+html.staged .duo-l{margin-bottom:5px}
+html.staged .x11-msg{padding:10px 14px}
+html.staged .done .duo-n{font-size:12.5px;line-height:1.35}
+html.staged .recap .yrow .yv{font-size:15px;line-height:1.38}
 </style>
 </head><body>
 <!--COVER:START--><style>
@@ -2404,7 +2471,7 @@ html.staged .cv-art{width:min(100%,470px)}
  .cv-h{font-size:clamp(27px,7.4vw,38px);margin-bottom:14px} .cv-t{font-size:16.5px;margin-bottom:20px} .cv-go{width:100%;justify-content:space-between;padding:15px 22px}
 }
 @media(prefers-reduced-motion:reduce){ #cover *,#cover *::before{animation:none !important} .cv-h [data-w] span{opacity:1;transform:none} }
-</style><div id="cover" style="--cva:#3FBF7F" role="dialog" aria-label="Handling Data: What Else Is Inside the File You Send"><div class="cv-bg"><i></i><i></i><i></i></div><div class="cv-stars"></div><div class="cv-txt"><div class="cv-k"><b>Defence<span>Lab</span></b></div><h1 class="cv-h"><span class="cv-tp" data-w>Handling Data:</span> <span data-w>What Else Is Inside the File You Send</span></h1><p class="cv-t">You will learn two quick checks that show what a spreadsheet or a document still holds before you send it.</p><button type="button" class="cv-go"><span>Start the course</span><i>&rarr;</i></button><div class="cv-m">About 6 minutes</div></div><div class="cv-art" aria-hidden="true"><svg viewBox="0 0 520 520" role="presentation">
+</style><div id="cover" style="--cva:#3FBF7F" role="dialog" aria-label="Handling Data: What Else Is Inside the File You Send"><div class="cv-bg"><i></i><i></i><i></i></div><div class="cv-stars"></div><div class="cv-txt"><div class="cv-k"><b>Defence<span>Lab</span></b></div><h1 class="cv-h"><span class="cv-tp" data-w>Handling Data:</span> <span data-w>What Else Is Inside the File You Send</span></h1><p class="cv-t">You will learn three quick checks that show what a spreadsheet or a document still holds before you send it.</p><button type="button" class="cv-go"><span>Start the course</span><i>&rarr;</i></button><div class="cv-m">About 6 minutes</div></div><div class="cv-art" aria-hidden="true"><svg viewBox="0 0 520 520" role="presentation">
  <g class="o cvfloat">
   <rect x="60" y="96" width="400" height="320" rx="22" class="card"/>
   <rect x="60" y="96" width="400" height="44" rx="22" class="accf"/><rect x="60" y="120" width="400" height="20" class="accf"/>
@@ -2560,20 +2627,27 @@ html.staged .cv-art{width:min(100%,470px)}
 <main>
 
   <!-- ENTRANCE -->
-  <!-- 0. A spreadsheet for a hotel. -->
+  <!-- 0. A file somebody else made. -->
   <section class="gate step" id="gate" data-mood="rgba(52,140,96,.15)">
-      <div class="tag">Handling data &middot; part 1, a spreadsheet</div>
-      <h1>A hotel asks you for the list of who is coming on Friday.</h1>
-      <p class="sub">Your team has a training day at the Marlow Park Hotel. The hotel needs each person's name for the badges and their lunch choice. You made this file from the company staff list. Get it ready, then send it.</p>
-      <div class="pw" id="sh1">
-        <div class="x11">
-          <div class="x11-h"><u>X</u><b data-ttl>Training day.xlsx</b><button type="button" class="x11-undo" data-undo disabled>&#8630; Undo</button></div>
-          <div class="x11-g" data-g></div>
-          <div class="x11-tabs" data-tabs></div>
-          <div class="x11-f"><small>To: Claire Dawson, Marlow Park Hotel</small><button type="button" class="sendb" data-send>Send the file <span>&rarr;</span></button></div>
-          <div class="x11-menu" data-menu></div>
+      <div class="tag">Handling data &middot; a file somebody else made</div>
+      <h1>A colleague asks you to send his file to a hotel.</h1>
+      <p class="sub">Ben Foster organised Friday's training day at the Marlow Park Hotel. He is leaving for the airport and asks you to send the list. Do with the file what you would do at work, then press Send.</p>
+      <div class="duo" id="sh1">
+        <div class="duo-c">
+          <div class="duo-l">Your screen</div>
+          <div class="x11" data-win>
+            <div class="x11-h"><u>X</u><b>Training day.xlsx</b><button type="button" class="x11-undo" data-file>File &#9662;</button><button type="button" class="x11-undo" data-undo disabled style="margin-left:0">&#8630; Undo</button></div>
+            <div class="x11-g" data-g></div>
+            <div class="x11-tabs" data-tabs></div>
+            <div class="x11-f"><small>To: Claire Dawson, Marlow Park Hotel</small><button type="button" class="sendb" data-send>Send the file <span>&rarr;</span></button></div>
+            <div class="x11-menu" data-menu></div>
+            <div class="x11-dlg" data-dlg hidden></div>
+          </div>
         </div>
-        <div class="side10" id="side1"></div>
+        <div class="duo-c">
+          <div class="duo-l" data-rl>Message from Ben Foster</div>
+          <div class="duo-r" data-right></div>
+        </div>
       </div>
       <div class="vnote">An invented example. The hotel, the company and the people are not real.</div>
       <div class="opts hid" id="g-opts"><button type="button" class="opt" id="g-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button><button type="button" class="opt" id="g-no" tabindex="-1"><span class="mk"></span></button></div>
@@ -2584,89 +2658,58 @@ html.staged .cv-art{width:min(100%,470px)}
       </div>
   </section>
 
-<!-- 2: hers, and the only page in the course that is entirely hers -->
-  <section class="greet step" id="greet">
-    <div class="introwrap">
-      <div class="introsky">
-        <svg class="moon" viewBox="0 0 220 220" aria-hidden="true">
-          <defs>
-            <radialGradient id="moonglow" cx="50%" cy="50%" r="50%">
-              <stop offset="34%" stop-color="rgba(232,237,230,.30)"/>
-              <stop offset="66%" stop-color="rgba(232,237,230,.09)"/>
-              <stop offset="100%" stop-color="rgba(232,237,230,0)"/>
-            </radialGradient>
-          </defs>
-          <circle cx="110" cy="110" r="108" fill="url(#moonglow)"/>
-          <circle cx="110" cy="110" r="52" fill="#E8EDE6" opacity=".92"/>
-          <circle cx="124" cy="95" r="8" fill="#D2DACF" opacity=".55"/>
-          <circle cx="95" cy="124" r="11" fill="#D2DACF" opacity=".42"/>
-          <circle cx="118" cy="130" r="5.5" fill="#D2DACF" opacity=".5"/>
-          <circle cx="99" cy="97" r="4" fill="#D2DACF" opacity=".35"/>
-        </svg>
-        <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i>
-        <i class="star s4"></i><i class="star s5"></i>
-        <div class="introowl" id="introowl"></div>
-      </div>
-      <div class="introsay">
-        <div class="who">Edda</div>
-        <p>I am Edda. You have just sent a file to someone outside your company, and seen what she could open in it. On the next pages I tell you about a police service that published a spreadsheet like yours: what was still inside it, and what that cost the people named in it.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 1 -->
-  <section class="scene step two edda" data-stage="Your own habit" data-mood="rgba(52,140,96,.17)">
-    <div class="dec" data-k="s1" data-poll="1">
-      <div class="colq">
-        <div class="beat"><i></i><span class="bk">Your own habit</span></div>
-        <p class="lede">Most files that leave a company were made from another file.</p>
-        <p class="sit">Think of the last time you sent a spreadsheet or a document to someone outside your company.</p>
-        <p class="q">What did you do with the file before you sent it?</p>
-        <div class="pollnote">No right answer &middot; whichever is true for you</div>
-        <div class="opts">
-        <button class="opt" data-c="asis"><span class="mk"></span>I sent the file I had been working in, as it was</button>
-        <button class="opt" data-c="clean"><span class="mk"></span>I hid or deleted the parts they did not need</button>
-        <button class="opt" data-c="newf"><span class="mk"></span>I copied what they needed into a new, empty file</button>
-        <button class="opt" data-c="never"><span class="mk"></span>I do not send files to people outside my company</button>
-      </div>
-      </div>
-      <div class="cola">
-        <div class="qv vcard" aria-hidden="true">
-          <svg viewBox="0 0 300 150" role="presentation">
-            <rect x="30" y="12" width="240" height="126" rx="10" fill="#FCFCFB" stroke="#C8CEC9"/>
-            <rect x="30" y="12" width="240" height="22" rx="10" fill="#1D7044"/><rect x="30" y="24" width="240" height="10" fill="#1D7044"/>
-            <g stroke="#DDE3E6"><path d="M30 56h240M30 76h240M30 96h240M110 34v82M190 34v82"/></g>
-            <g fill="#9AA7AE"><rect x="42" y="42" width="50" height="7" rx="3"/><rect x="122" y="42" width="44" height="7" rx="3"/><rect x="202" y="42" width="52" height="7" rx="3"/><rect x="42" y="62" width="40" height="7" rx="3"/><rect x="122" y="62" width="54" height="7" rx="3"/><rect x="202" y="62" width="36" height="7" rx="3"/><rect x="42" y="82" width="56" height="7" rx="3"/><rect x="122" y="82" width="38" height="7" rx="3"/><rect x="202" y="82" width="48" height="7" rx="3"/></g>
-            <rect x="30" y="116" width="240" height="22" fill="#F1F4F5"/><rect x="30" y="128" width="240" height="10" rx="10" fill="#F1F4F5"/>
-            <rect x="40" y="116" width="58" height="18" fill="#fff" stroke="#1D7044"/><rect x="50" y="122" width="38" height="6" rx="3" fill="#1D7044"/>
-            <rect x="102" y="116" width="58" height="18" fill="none" stroke="#C8CEC9" stroke-dasharray="4 3"/><text x="131" y="129" text-anchor="middle" font-size="10" fill="#7A878E">?</text>
-          </svg>
-          <div class="vcap">A file before it leaves the company</div>
+  <!-- 1. The real case, done by hand. -->
+  <section class="scene step two brd" data-stage="A real case" data-mood="rgba(224,87,79,.10)">
+    <div class="dec" data-k="case" data-noconf="1">
+        <div class="beat"><i></i><span class="bk">A real case</span></div>
+        <p class="lede">A police service published a file like Ben's on a public website.</p>
+        <p class="q">The Police Service of Northern Ireland was asked how many officers it has at each rank. Its staff built the answer in a spreadsheet and published the file. Check it yourself.</p>
+        <div class="duo" id="ps1">
+          <div class="duo-c">
+            <div class="duo-l">The published file</div>
+            <div class="x11" data-win>
+              <div class="x11-h"><u>X</u><b>Officers by rank.xlsx</b></div>
+              <div class="x11-g" data-g></div>
+              <div class="x11-tabs" data-tabs></div>
+              <div class="x11-menu" data-menu></div>
+            </div>
+          </div>
+          <div class="duo-c">
+            <div class="duo-l" data-rl>What is known</div>
+            <div class="duo-r" data-right></div>
+          </div>
         </div>
-      </div>
-      <div class="pay">
-        <span class="vt note">What that means for you</span>
-        <p class="mine" id="s1-mine"></p>
-      </div>
+        <div class="vnote">The case is real. The window is a reconstruction, and the numbers in it are invented.</div>
+        <div class="opts hid"><button type="button" class="opt" id="case-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button><button type="button" class="opt" id="case-no" tabindex="-1"><span class="mk"></span></button></div>
+        <div class="pay">
+          <span class="vt" id="case-vt">How it was missed</span>
+          <p class="fb"></p>
+        </div>
     </div>
   </section>
 
-  <!-- 3. A proposal for a client. Nothing is marked. -->
+  <!-- 2. A proposal for a client. Nothing is marked. -->
   <section class="scene step two brd" data-stage="A proposal for a client" data-mood="rgba(43,87,154,.12)">
     <div class="dec" data-k="f2" data-noconf="1">
-        <div class="beat"><i></i><span class="bk">Part 2 &middot; nothing is marked</span></div>
-        <p class="lede">Now a document. On the screen it looks finished.</p>
-        <p class="q">A client asked for your proposal as a Word file, so that her office can comment on it. Your manager Owen Clarke edited it yesterday. Check the file the way you think is right, then send it.</p>
-      <div class="pw" id="dc1">
-        <div class="x11">
-          <div class="x11-h"><u class="w">W</u><b data-ttl>Proposal - Northgate Dental.docx</b></div>
-          <div class="x11-rt" data-rt><button type="button" class="on" data-tab="home">Home</button><button type="button" data-tab="ins">Insert</button><button type="button" data-tab="rev">Review</button></div>
-          <div class="x11-rb" data-rb></div>
-          <div class="x11-pg" data-pg></div>
-          <div class="x11-f"><small>To: Helen Ward, Northgate Dental</small><button type="button" class="sendb" data-send>Send the file <span>&rarr;</span></button></div>
+        <div class="beat"><i></i><span class="bk">Now a document</span></div>
+        <p class="lede">A client asks for your proposal as a Word file.</p>
+        <p class="q">Your manager Owen Clarke edited it yesterday, and on the screen it looks finished. Check it your way, then press Send.</p>
+        <div class="duo" id="dc1">
+          <div class="duo-c">
+            <div class="duo-l">Your screen</div>
+            <div class="x11" data-win>
+              <div class="x11-h"><u class="w">W</u><b>Proposal - Northgate Dental.docx</b></div>
+              <div class="x11-rt" data-rt><button type="button" class="on" data-tab="home">Home</button><button type="button" data-tab="ins">Insert</button><button type="button" data-tab="rev">Review</button></div>
+              <div class="x11-rb" data-rb></div>
+              <div class="x11-pgw" data-pg></div>
+              <div class="x11-f"><small>To: Helen Ward, Northgate Dental</small><button type="button" class="sendb" data-send>Send the file <span>&rarr;</span></button></div>
+            </div>
+          </div>
+          <div class="duo-c">
+            <div class="duo-l" data-rl>Message from Helen Ward</div>
+            <div class="duo-r" data-right></div>
+          </div>
         </div>
-        <div class="side10" id="side2"></div>
-      </div>
         <div class="vnote">An invented example. Northgate Dental, Helen Ward and Owen Clarke are not real.</div>
         <div class="opts hid"><button type="button" class="opt" id="f2-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button><button type="button" class="opt" id="f2-no" tabindex="-1"><span class="mk"></span></button></div>
         <div class="pay">
@@ -2679,10 +2722,11 @@ html.staged .cv-art{width:min(100%,470px)}
   <section class="recap step" data-mood="rgba(52,183,125,.14)">
     <div class="yours" id="yours" hidden>
       <div class="yh">Before a file leaves your company</div>
-      <div class="yrow" id="y-f1"><span class="yl">The list for the hotel</span><span class="yv">&mdash;</span></div>
-      <div class="yrow" id="y-habit"><span class="yl">How you send files</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-f1"><span class="yl">Ben's file for the hotel</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-case"><span class="yl">The police file</span><span class="yv">&mdash;</span></div>
       <div class="yrow" id="y-f2"><span class="yl">The proposal for the client</span><span class="yv">&mdash;</span></div>
-      <div class="yrow" id="y-do"><span class="yl">How to check a file</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-do"><span class="yl">Three checks before you send</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-new"><span class="yl">The surest way</span><span class="yv">&mdash;</span></div>
     </div>
 
     <div class="redo">
@@ -2735,7 +2779,7 @@ html.staged .cv-art{width:min(100%,470px)}
      asked for, and how long it would run before anybody noticed. The list at
      the end is the lever: ticking an item does not change today, it changes
      what today would look like once it is done. */
-  var EXP={ work:"unknown", dwell:null, plan:{}, f1:null, f2:null, habit:null };
+  var EXP={ work:"unknown", dwell:null, plan:{}, f1:null, f2:null, psni:null };
   window.__eddaAsked=true;
   /* Each of these finishes the sentence the label starts, because the chip
      is read as one line and not as a label with a reading beside it. */
@@ -2749,19 +2793,31 @@ html.staged .cv-art{width:min(100%,470px)}
   /* the poll answers carry their meaning in their own text, so the reading
      is taken from which option was picked rather than from a second list
      that could drift away from it */
-  function readPoll(k,label,opt){
-    var c=opt && opt.dataset ? opt.dataset.c : null;
+  function readPoll(k,label){
     if(k==="s1"){
-      EXP.habit=c||"asis";
-      var SAID={
-        asis:["open","You said you sent the file you had been working in. <b>A working file usually holds more than the part you were asked for:</b> other sheets, earlier text, notes from colleagues."],
-        clean:["unsure","You said you hid or deleted the extra parts. <b>Deleting takes them out of the file. Hiding does not:</b> the person who receives the file can show them again."],
-        newf:["held","You said you copied what they needed into a new file. <b>A new file holds only what you put into it,</b> so there is nothing left in it to find."],
-        never:["held","You said you do not send files outside. <b>The same applies inside the company:</b> a file sent to another team or saved in a shared folder also carries its hidden parts."]
-      };
-      var m=document.getElementById("s1-mine"), v=SAID[EXP.habit];
-      if(m && v){ m.innerHTML=v[1]; m.dataset.state=v[0]; }
+      /* saying you do not know is not the same as saying the door is open,
+         and reporting it as open would be putting words in their mouth */
+      var said;
+      if(/code or a tap/i.test(label)){
+        EXP.work="held";
+        said="You said the page asks for a code or a tap after your password. So <b>a stolen password is not enough</b> to open your work account.";
+      } else if(/fingerprint/i.test(label)){
+        EXP.work="held";
+        said="You said the page asks for your fingerprint or your face after your password. So <b>a stolen password is not enough</b> to open your work account.";
+      } else if(/not sure/i.test(label)){
+        EXP.work="unsure";
+        said="You said you would have to check. Until you do, assume that <b>your password alone may be enough</b> to open your work account.";
+      } else {
+        EXP.work="open";
+        said="You said the page asked for nothing after your password. So right now, <b>anyone who has your password can open your work account</b>.";
+      }
+      var m=document.getElementById("s1-mine");
+      if(m){ m.innerHTML=said; m.dataset.state=EXP.work; }
+      /* the chip arrives a moment later, carrying the same words, so it is
+         recognised rather than explained */
+      setTimeout(paintExposure, 1500);
     }
+    if(k==="s2"){ EXP.dwell=label; }
   }
   window.__expo=EXP;
   var xpEl={set textContent(v){
@@ -2885,7 +2941,7 @@ html.staged .cv-art{width:min(100%,470px)}
         }
         if(poll){
           opt.classList.add("pick","sel"); opt.querySelector(".mk").textContent="✓";
-          readPoll(dec.dataset.k, (opt.textContent||"").replace(/[\u2713\u2715]/g,"").trim(), opt);
+          readPoll(dec.dataset.k, (opt.textContent||"").replace(/[\u2713\u2715]/g,"").trim());
         }else{
           opts.forEach(function(o){
             if(o.dataset.ok==="1"){o.classList.add("ok");o.querySelector(".mk").textContent="✓";}
@@ -3021,19 +3077,14 @@ html.staged .cv-art{width:min(100%,470px)}
       r.querySelector(".yv").textContent=text; r.hidden=false;
     }
     function list(a){ return a.length<2 ? a.join("") : a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
-    var a=EXP.f1||{left:[],hid:0}, b=EXP.f2||{left:[]}, h=EXP.habit||"asis";
+    var a=EXP.f1||{left:[]}, b=EXP.f2||{left:[]}, c=EXP.psni||{found:false};
     row("y-f1", a.left.length?"open":"held", a.left.length
-      ? "Sent with "+(a.left.length===1?"one thing":a.left.length+" things")+" the hotel did not ask for"+(a.hid?". What you hid, the hotel could show again.":".")
-      : "Sent with the names and the lunch choices, and nothing else.");
-    row("y-habit", h==="asis"?"open":h==="clean"?"unsure":"held",
-      h==="asis" ? "You send the file you worked in. It usually holds more than you were asked for." :
-      h==="clean" ? "You hide or delete the extra parts. Only deleting takes them out of the file." :
-      h==="newf" ? "You copy what is needed into a new file. Nothing else can travel with it." :
-      "You do not send files outside. Files shared inside the company carry hidden parts too.");
-    row("y-f2", b.left.length?"open":"held", b.left.length
-      ? "Sent with "+list(b.left)+" still in the file."
-      : "Sent with the final text only.");
-    row("y-do","", "Spreadsheet: right-click a sheet tab. If Unhide can be pressed, there is a hidden sheet. Word document: open Review and switch the view to All Markup.");
+      ? "Sent with "+list(a.left)+" still inside."
+      : (a.newf ? "You sent a new file with the visible cells only." : "Sent with the names and the lunch count, and nothing else."));
+    row("y-case", c.found?"held":"unsure", c.found ? "You found the hidden sheet yourself." : "The course showed you the hidden sheet.");
+    row("y-f2", b.left.length?"open":"held", b.left.length ? "Sent with "+list(b.left)+" still in the file." : "Sent with the final text only.");
+    row("y-do","", "Spreadsheet: right-click a sheet tab and look for Unhide. Summary table: double-click its total. Word document: open Review, then All Markup.");
+    row("y-new","", "Paste only what was asked for into a new, empty file. On Windows, Word and Excel can check a file for you: File, Info, Check for Issues, Inspect Document.");
     box.classList.remove("said"); void box.offsetWidth; box.classList.add("said");
   };
   var tpl=document.getElementById("bldg-tpl");
@@ -3169,22 +3220,7 @@ html.staged .cv-art{width:min(100%,470px)}
      the settings and the situations alone again, and hears from her once at
      the end. The page itself carries that: it is not split into two sides
      unless there are two voices on it. */
-  var TALE={
-   /* She does not name the year. Facts: FACT-CHECK, PSNI rows. */
-   2:{w:"The same kind of file, published",
-      c:["What was still in the file?","What did it cost?"],
-      p:["The <b>Police Service of Northern Ireland</b> was asked a public question: how many officers it has at each rank. Staff exported the data from the HR system into a spreadsheet, and built the answer on new sheets in the same file.",
-         "Before the file went out, they deleted the working sheets they could see. The sheet with the original export was still in the file, and nobody who checked it noticed. It listed the surname, initials, rank and role of all 9,483 officers and staff, and the file was published on a public website.",
-         "It was online for about three hours. Police officers there can be attacked for the job they do, and the service assumed that armed groups had the list. One officer left for a lower-paid job outside the police, and another spent over £1,000 on cameras and lighting at home. The regulator fined the service £750,000."]},
-   4:{w:"Where to start today",
-      c:[],
-      get p(){
-        var e=window.__expo||{}, h=e.habit;
-        return [ h==="newf" ? "You already copy what is needed into a new file. Keep doing it: a new file holds only what you put into it."
-               : "The surest way takes about a minute. Open an empty file and copy in only what the other person asked for. A new file holds only what you put into it.",
-                 "On Windows, Word and Excel can also check a file for you: open File, then Info, then Check for Issues, then Inspect Document." ];
-      }}
-  };
+  var TALE={};
   var introSlot=document.getElementById("introowl");
   if(introSlot){
     var ib=makeOwl("",0,true);
@@ -3786,8 +3822,7 @@ html.staged .cv-art{width:min(100%,470px)}
   steps.forEach(function(el,j){ el.classList.toggle("on", j===0); });
 
   var PROMPTS=[
-   "Has this happened at a real organisation?",
-   "What do you do before you send a file?",
+   "Has this happened for real?",
    "Now a document for a client",
    "See your summary"
   ];
@@ -4054,147 +4089,205 @@ html.staged .cv-art{width:min(100%,470px)}
   function $(id){ return document.getElementById(id); }
   function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
   function join(a){ return a.length<2 ? a.join("") : a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
-  function finish(ok,no,vt,clean,fb){
+  function finish(ok,no,vt,clean,fb,label){
     var hid=$(clean?ok:no); hid.dataset.fb=fb; hid.click();
-    var v=$(vt); if(v){ v.textContent=clean?"What you kept back":"What went with the file"; v.classList.remove("miss"); }
+    var v=$(vt); if(v){ v.textContent=label; v.classList.remove("miss"); }
+  }
+  var L="ABCDEFG";
+  /* a plain sheet: first row is the header row */
+  function grid(rows,o){
+    o=o||{};
+    var h='<table class="x11-t"><tr><th class="rn"></th>'+rows[0].map(function(c,i){ return '<th'+(o.lk?' class="lk"':'')+'><span>'+L[i]+"</span></th>"; }).join("")+"</tr>";
+    rows.forEach(function(r,ri){ h+='<tr'+(ri?"":' class="hd"')+'><td class="rn">'+(ri+1)+"</td>"+r.map(function(c){ return "<td"+(o.lk?' class="lk"':'')+">"+(c==="#"?'<i class="bar"></i>':esc(c))+"</td>"; }).join("")+"</tr>"; });
+    if(o.more) h+='<tr><td class="rn">'+(rows.length+1)+'</td><td class="more'+(o.lk?" lk":"")+'" colspan="'+rows[0].length+'">'+o.more+"</td></tr>";
+    return h+"</table>";
+  }
+  function menuAt(win,menu,anchor,items,up){
+    menu.innerHTML=items.map(function(it){ return '<button type="button" data-do="'+it[0]+'"'+(it[2]?" disabled":"")+">"+it[1]+"</button>"; }).join("");
+    menu.classList.add("on");
+    var a=anchor.getBoundingClientRect(), w=win.getBoundingClientRect();
+    menu.style.left=Math.max(6,Math.min(a.left-w.left, w.width-menu.offsetWidth-6))+"px";
+    menu.style.top=Math.max(4,(up ? a.top-w.top-menu.offsetHeight-4 : a.bottom-w.top+2))+"px";
   }
 
-  /* ---------- part 1: the spreadsheet ---------- */
+  var PEOPLE=[["Amy Carter","Vegetarian"],["Ben Foster","Standard"],["Chloe Marsh","Standard"],["David Nolan","Vegan"],["Emma Price","No fish"],["Frank Sutton","Standard"]];
+  var PIV=[["Standard","3"],["Vegetarian","1"],["Vegan","1"],["No fish","1"],["Total","6"]];
+  var FULL=[["Name","Job title","Salary","Home address","Lunch"],
+    ["Amy Carter","Account manager","£41,500","14 Mill Lane","Vegetarian"],
+    ["Ben Foster","Head of sales","£68,000","3 Station Road","Standard"],
+    ["Chloe Marsh","Sales assistant","£27,300","27 Elm Close","Standard"],
+    ["David Nolan","Account manager","£44,000","8 Church Street","Vegan"],
+    ["Emma Price","Designer","£38,200","51 Park Avenue","No fish"],
+    ["Frank Sutton","Warehouse lead","£35,900","6 Bridge Court","Standard"]];
+  function friday(pivot,live){
+    var h='<table class="x11-t"><tr><th class="rn"></th>'+[0,1,2,3,4].map(function(i){ return "<th"+(i===2?' class="nar"':"")+"><span>"+L[i]+"</span></th>"; }).join("")+"</tr>";
+    for(var r=0;r<7;r++){
+      var p = r===0 ? ["Lunch","People"] : (PIV[r-1]||["",""]);
+      var pc = pivot ? (r===0?"pv pvh":(r===5?"pv pvt":"pv")) : (r===0||r===5?"b":"");
+      var cell=function(t){ if(!t) return "<td></td>"; return '<td class="'+pc+'">'+(pivot&&live?'<button type="button" data-pv="1">'+esc(t)+(r===0&&t==="Lunch"?" <i>&#9662;</i>":"")+"</button>":esc(t))+"</td>"; };
+      h+='<tr'+(r?"":' class="hd"')+'><td class="rn">'+(r+1)+"</td><td>"+(r?esc(PEOPLE[r-1][0]):"Name")+"</td><td>"+(r?esc(PEOPLE[r-1][1]):"Lunch")+'</td><td class="nar"></td>'+cell(p[0])+cell(p[1])+"</tr>";
+    }
+    return h+"</table>";
+  }
+
+  /* ---------- 0: Ben's file ---------- */
   (function(){
     var root=$("sh1"); if(!root) return;
-    var win=root.querySelector(".x11"), g=root.querySelector("[data-g]"), tabs=root.querySelector("[data-tabs]"),
-        menu=root.querySelector("[data-menu]"), undo=root.querySelector("[data-undo]"), side=$("side1"), ttl=root.querySelector("[data-ttl]");
-    var COLS=[
-      {k:"name",h:"Name",need:1,what:"the names"},
-      {k:"lunch",h:"Lunch",need:1,what:"the lunch choices"},
-      {k:"mobile",h:"Mobile",name:"Personal mobile numbers",short:"personal mobile numbers"},
-      {k:"addr",h:"Home address",name:"Home addresses",short:"home addresses"},
-      {k:"dob",h:"Date of birth",name:"Dates of birth",short:"dates of birth"}];
-    var ROWS=[
-      ["Amy Carter","Vegetarian","07700 900142","14 Mill Lane","12 Mar 1988"],
-      ["Ben Foster","Standard","07700 900387","3 Station Road","30 Sep 1979"],
-      ["Chloe Marsh","Standard","07700 900615","27 Elm Close","4 Jan 1994"],
-      ["David Nolan","Vegan","07700 900058","8 Church Street","19 Jul 1985"],
-      ["Emma Price","No fish","07700 900931","51 Park Avenue","23 Nov 1991"],
-      ["Frank Sutton","Standard","07700 900274","6 Bridge Court","7 May 1972"]];
-    var STAFF=[["Name","Job title","Salary","Date of birth"],
-      ["Amy Carter","Account manager","£41,500","12 Mar 1988"],
-      ["Ben Foster","Head of sales","£68,000","30 Sep 1979"],
-      ["Chloe Marsh","Sales assistant","£27,300","4 Jan 1994"],
-      ["David Nolan","Account manager","£44,000","19 Jul 1985"],
-      ["Emma Price","Designer","£38,200","23 Nov 1991"]];
-    var st={name:"show",lunch:"show",mobile:"show",addr:"show",dob:"show",s2:"show"}, tab="fri", hist=[], locked=false;
-    var L="ABCDEFG";
-    function closeMenu(){ menu.classList.remove("on"); menu.innerHTML=""; root.querySelectorAll("th.open").forEach(function(t){ t.classList.remove("open"); }); }
-    function set(k,v){ hist.push([k,st[k]]); st[k]=v; if(k==="s2" && v!=="show") tab="fri"; closeMenu(); draw(); }
-    function drawFri(){
-      var h='<table class="x11-t"><tr><th class="rn"></th>', n=0, vis=[];
-      COLS.forEach(function(c,i){
-        if(st[c.k]==="del") return;
-        var letter=L[n++];
-        if(st[c.k]==="hid" && !locked){ h+='<th class="gap"><button type="button" data-un="'+c.k+'" title="Column '+letter+' is hidden. Press to show it again" aria-label="Column '+letter+' is hidden. Press to show it again">&#8942;</button></th>'; vis.push([i,"gap"]); return; }
-        var lk = locked && !c.need;
-        h+='<th data-k="'+c.k+'"'+(lk?' class="lk"':'')+'><button type="button" data-col="'+c.k+'" aria-label="Column '+letter+', '+c.h+'">'+letter+' <i>&#9662;</i></button>'+(lk && st[c.k]==="hid"?"<small>was hidden</small>":"")+'</th>';
-        vis.push([i, lk?"lk":""]);
-      });
-      h+="</tr>";
-      [COLS.map(function(c){ return c.h; })].concat(ROWS).forEach(function(r,ri){
-        h+='<tr'+(ri?"":' class="hd"')+'><td class="rn">'+(ri+1)+"</td>";
-        vis.forEach(function(v){ h+= v[1]==="gap" ? '<td class="gapc"></td>' : '<td'+(v[1]?' class="lk"':'')+'>'+esc(r[v[0]])+"</td>"; });
-        h+="</tr>";
-      });
-      g.innerHTML=h+"</table>";
-    }
-    function drawStaff(){
-      var h='<table class="x11-t"><tr><th class="rn"></th>';
-      STAFF[0].forEach(function(c,i){ h+='<th><button type="button" disabled style="cursor:default">'+L[i]+"</button></th>"; });
-      h+="</tr>";
-      STAFF.forEach(function(r,ri){ h+='<tr'+(ri?"":' class="hd"')+'><td class="rn">'+(ri+1)+"</td>"+r.map(function(c){ return "<td>"+esc(c)+"</td>"; }).join("")+"</tr>"; });
-      h+='<tr><td class="rn">7</td><td class="more" colspan="4">and 37 more rows, one for each person in the company</td></tr>';
-      g.innerHTML=h+"</table>";
-    }
+    var win=root.querySelector("[data-win]"), g=win.querySelector("[data-g]"), tabs=win.querySelector("[data-tabs]"), menu=win.querySelector("[data-menu]"),
+        dlg=win.querySelector("[data-dlg]"), undo=win.querySelector("[data-undo]"), right=root.querySelector("[data-right]"), rl=root.querySelector("[data-rl]");
+    var st={s2:"hid", pivot:true, detail:false, newf:false}, tab="fri", hist=[], locked=false;
+    function snap(){ hist.push(JSON.stringify([st,tab])); }
+    function closeMenu(){ menu.classList.remove("on"); menu.innerHTML=""; }
     function draw(){
-      if(tab==="s2" && !locked) drawStaff(); else drawFri();
+      if(tab==="s2") g.innerHTML=grid(FULL,{more:"and 36 more rows, one for each person in the company"});
+      else if(tab==="det") g.innerHTML=grid(FULL);
+      else g.innerHTML=friday(st.pivot && !st.newf, true);
       var t='<button type="button" class="x11-tab'+(tab==="fri"?" on":"")+'" data-t="fri">Friday</button>';
-      if(locked){ if(st.s2!=="del") t+='<button type="button" class="x11-tab lk" disabled>Staff list'+(st.s2==="hid"?" (was hidden)":"")+"</button>"; }
-      else if(st.s2==="show") t+='<button type="button" class="x11-tab'+(tab==="s2"?" on":"")+'" data-t="s2">Staff list</button><button type="button" class="x11-car" data-sheet="s2" aria-label="Options for the sheet Staff list">&#9662;</button>';
+      if(!st.newf){
+        if(st.s2==="show") t+='<button type="button" class="x11-tab'+(tab==="s2"?" on":"")+'" data-t="s2">HR export</button>';
+        if(st.detail) t+='<button type="button" class="x11-tab'+(tab==="det"?" on":"")+'" data-t="det">Sheet2</button>';
+      }
       tabs.innerHTML=t;
       undo.disabled=!hist.length;
-      if(!locked) side.innerHTML='<div class="side10-h">Part 1 · a spreadsheet</div><p>The file has two sheets. Open both with the tabs at the bottom.</p><p>Press a column letter, or the arrow next to a sheet tab, to hide or delete it. Undo brings back your last step.</p>';
+      win.querySelector(".x11-h b").textContent=st.newf?"Book1.xlsx":"Training day.xlsx";
     }
-    function openMenu(anchor,items,up){
-      closeMenu();
-      menu.innerHTML=items.map(function(it){ return '<button type="button" data-do="'+it[0]+'">'+it[1]+"</button>"; }).join("");
-      menu.classList.add("on");
-      var a=anchor.getBoundingClientRect(), w=win.getBoundingClientRect();
-      var left=Math.min(a.left-w.left, w.width-menu.offsetWidth-6);
-      menu.style.left=Math.max(6,left)+"px";
-      menu.style.top=(up ? a.top-w.top-menu.offsetHeight-4 : a.bottom-w.top+2)+"px";
-      var th=anchor.closest("th"); if(th) th.classList.add("open");
-      var f=menu.querySelector("button"); if(f) f.focus();
+    function message(){
+      right.innerHTML='<div class="x11-msg"><div class="who"><u>BF</u><b>Ben Foster</b><span>16:42</span></div>'
+        +'<p>Could you send the training day file to Claire at the hotel for me? I have to leave for the airport.</p><p>It is ready: the names for the badges and the lunch count for the kitchen. Thank you!</p></div>'
+        +'<p class="duo-n">Ben’s file is open on the left. The window works like a real spreadsheet: the sheet tab, the cells and the File menu can all be pressed.</p>';
     }
+    function tabMenu(b){
+      var k=b.dataset.t, items=[];
+      if(k==="fri") items=[["unhide","Unhide…",st.s2!=="hid"],["x","Rename"],["x","Delete",true]];
+      else items=[["hide:"+k,"Hide"],["del:"+k,"Delete"]];
+      menuAt(win,menu,b,items,true);
+    }
+    function inspect(){
+      var hidn=st.s2==="hid", piv=st.pivot;
+      dlg.hidden=false;
+      dlg.innerHTML='<div class="x11-dbox"><b>Document Inspector</b>'
+        +'<div class="row'+(hidn?" bad":"")+'"><span>Hidden worksheets</span><em>'+(hidn?"1 found":"none found")+"</em>"+(hidn?'<button type="button" data-do="del:s2">Remove all</button>':"")+"</div>"
+        +'<div class="row'+(piv?" bad":"")+'"><span>PivotTables</span><em>'+(piv?"1 found. It may hold data that is not shown on the sheet. Cannot be removed here.":"none found")+"</em></div>"
+        +'<div class="row"><span>Comments</span><em>none found</em></div>'
+        +'<button type="button" class="x11-act" data-do="closedlg">Close</button></div>';
+    }
+    function act(d){
+      var p=d.split(":");
+      if(d==="x"){ closeMenu(); return; }
+      if(d==="closedlg"){ dlg.hidden=true; return; }
+      if(d==="inspect"){ closeMenu(); inspect(); return; }
+      snap();
+      if(d==="unhide"){ st.s2="show"; tab="s2"; }
+      else if(p[0]==="hide"){ if(p[1]==="s2") st.s2="hid"; tab="fri"; }
+      else if(p[0]==="del"){ if(p[1]==="s2") st.s2="del"; else st.detail=false; tab="fri"; }
+      else if(d==="details"){ st.detail=true; tab="det"; }
+      else if(d==="values"){ st.pivot=false; }
+      else if(d==="newf"){ st.newf=true; tab="fri"; }
+      closeMenu(); draw(); if(!dlg.hidden) inspect();
+    }
+    win.addEventListener("contextmenu",function(e){
+      if(locked) return;
+      var b=e.target.closest("[data-t]"); if(b){ e.preventDefault(); tabMenu(b); return; }
+      var c=e.target.closest("[data-pv]"); if(c){ e.preventDefault(); c.click(); }
+    });
     win.addEventListener("click",function(e){
       if(locked) return;
       var b=e.target.closest("button"); if(!b){ closeMenu(); return; }
-      if(b.dataset.col){ openMenu(b,[["hid:"+b.dataset.col,"Hide column"],["del:"+b.dataset.col,"Delete column"]]); return; }
-      if(b.dataset.sheet){ openMenu(b,[["hid:s2","Hide sheet"],["del:s2","Delete sheet"]],true); return; }
-      if(b.dataset.un){ set(b.dataset.un,"show"); return; }
-      if(b.dataset.t){ tab=b.dataset.t; closeMenu(); draw(); return; }
-      if(b.dataset["do"]){ var p=b.dataset["do"].split(":"); set(p[1],p[0]); return; }
-      if(b===undo){ var u=hist.pop(); if(u){ st[u[0]]=u[1]; closeMenu(); draw(); } return; }
+      if(b.dataset["do"]){ act(b.dataset["do"]); return; }
+      if(b.dataset.t){ if(b.dataset.t===tab){ tabMenu(b); } else { tab=b.dataset.t; closeMenu(); draw(); } return; }
+      if(b.dataset.pv){ menuAt(win,menu,b,[["details","Show details"],["values","Paste as values"],["x","Refresh"]]); return; }
+      if(b.hasAttribute("data-file")){ menuAt(win,menu,b,[["inspect","Inspect document"],["newf","New file with the visible cells only",st.newf]]); return; }
+      if(b===undo){ var u=hist.pop(); if(u){ u=JSON.parse(u); st=u[0]; tab=u[1]; closeMenu(); draw(); } return; }
       if(b.hasAttribute("data-send")) send();
     });
-    document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeMenu(); });
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeMenu(); if(dlg) dlg.hidden=true; } });
     function send(){
-      locked=true; closeMenu(); win.classList.add("locked"); tab="fri";
-      var shown=[], hidden=[], gone=[];
-      COLS.forEach(function(c){
-        if(c.need){ if(st[c.k]!=="show") gone.push(c.what); return; }
-        if(st[c.k]==="show") shown.push(c); else if(st[c.k]==="hid") hidden.push(c);
-      });
-      var s2=st.s2, left=shown.concat(hidden).map(function(c){ return c.short; });
-      if(s2!=="del") left.push("the whole staff list");
-      var anyHid=hidden.length>0 || s2==="hid";
-      ttl.insertAdjacentHTML("afterend","<em>as Claire at the hotel can open it</em>");
-      draw();
-      var h='<div class="side10-h">'+(left.length?"What the hotel can open in your file":"Nothing extra went with it")+'</div><ul class="wl">';
-      if(shown.length) h+="<li><b>"+join(shown.map(function(c){ return c.name; })).replace(/, ([A-Z])/g,function(m,x){ return ", "+x.toLowerCase(); }).replace(/ and ([A-Z])/,function(m,x){ return " and "+x.toLowerCase(); })+".</b> Left in the sheet. The hotel asked for names and lunch choices.</li>";
-      if(hidden.length) h+="<li><b>"+join(hidden.map(function(c){ return c.name; })).replace(/, ([A-Z])/g,function(m,x){ return ", "+x.toLowerCase(); }).replace(/ and ([A-Z])/,function(m,x){ return " and "+x.toLowerCase(); })+".</b> You hid "+(hidden.length===1?"the column":"the columns")+". Claire selects the columns on both sides, right-clicks and presses Unhide.</li>";
-      if(s2==="show") h+="<li><b>The whole staff list.</b> 42 people with salary and date of birth, on the second sheet.</li>";
-      if(s2==="hid") h+="<li><b>The whole staff list.</b> You hid the sheet. Claire right-clicks a sheet tab and presses Unhide: 42 people with salary and date of birth.</li>";
-      if(!left.length) h+='<li class="ok">Claire can open six names and six lunch choices, and nothing else.</li>';
-      if(gone.length) h+='<li class="nb">You took out '+join(gone)+", which the hotel asked for. She will have to write back.</li>";
-      side.innerHTML=h+"</ul>";
-      E.f1={left:left, hid:anyHid?1:0};
-      var fb = !left.length ? "The hotel got what it asked for. You deleted the rest, so it is no longer in the file."
-        : anyHid ? "Hiding a column or a sheet changes only what your screen shows. The data stays in the file, and anyone who receives it can show it again. To take something out, delete it."
-        : "The file was made from the staff list, and parts of that list were still in it. Before a file goes out, delete every column and every sheet the other person did not ask for.";
-      if(gone.length && !left.length) fb+=" You also took out "+join(gone)+", which she needs.";
-      finish("g-ok","g-no","g-vt",!left.length,fb);
+      locked=true; closeMenu(); dlg.hidden=true; win.classList.add("locked"); tab="fri"; draw();
+      g.innerHTML=friday(st.pivot && !st.newf, false);
+      var hr=!st.newf && st.s2!=="del", cache=!st.newf && st.pivot, det=!st.newf && st.detail;
+      var views=[], left=[];
+      if(hr){ views.push({k:"hr", tab:"HR export", how:st.s2==="hid"?"Right-click a tab, Unhide":"The second sheet", cap:"The company staff list: 42 people with job title, salary and home address.", html:grid(FULL,{lk:1,more:"and 36 more rows"})}); left.push(st.s2==="hid"?"a hidden sheet with the whole staff list":"a sheet with the whole staff list"); }
+      if(cache){ views.push({k:"pv", tab:"Sheet2", how:"Double-click the total", cap:"Excel keeps a copy of the rows a summary table was built from. A double-click on the total opens them: six people with salary and home address.", html:grid(FULL,{lk:1})}); left.push("the full rows behind the lunch count"); }
+      else if(det){ views.push({k:"det", tab:"Sheet2", how:"The sheet from Show details", cap:"Show details made a new sheet with six full rows, and it stayed in the file.", html:grid(FULL,{lk:1})}); left.push("a sheet with six full rows"); }
+      rl.textContent="Claire’s screen at the hotel";
+      function show(i){
+        var v=views[i];
+        right.innerHTML='<div class="x11"><div class="x11-h"><u>X</u><b>'+(st.newf?"Book1.xlsx":"Training day.xlsx")+'</b></div>'
+          +(views.length?'<div class="x11-how">'+views.map(function(w,j){ return '<button type="button" data-v="'+j+'"'+(j===i?' class="on"':"")+">"+(j+1)+". "+w.how+"</button>"; }).join("")+"</div>":"")
+          +'<div class="x11-g">'+(v?v.html:friday(false,false))+"</div>"
+          +'<div class="x11-tabs"><button type="button" class="x11-tab'+(v?"":" on")+'" disabled>Friday</button>'+views.map(function(w,j){ return '<button type="button" class="x11-tab lk" data-v="'+j+'">'+w.tab+"</button>"; }).filter(function(x,j,a){ return views.findIndex(function(w){ return w.tab===views[j].tab; })===j; }).join("")+"</div></div>"
+          +'<p class="duo-n'+(v?" bad":" good")+'">'+(v?v.cap:"Claire can open the names and the lunch count, and nothing else."+(st.newf?" You sent a new file, so nothing from Ben’s file came with it.":""))+"</p>";
+      }
+      right.onclick=function(e){ var b=e.target.closest("[data-v]"); if(b) show(+b.dataset.v); };
+      show(0);
+      E.f1={left:left, newf:st.newf};
+      var fb = !left.length ? (st.newf ? "A new file holds only what you put into it. Ben’s file also held a hidden staff list and the full rows behind the lunch count, and both stayed with you."
+                                       : "Claire got the names and the lunch count. The staff list and the rows behind the lunch count are no longer in the file.")
+        : (left.length===1 && det && !cache) ? "Show details put six full rows on a new sheet, and that sheet went with the file. After a check like this, delete the sheet it made."
+        : "On your screen the file showed two columns and a lunch count. It also held "+join(left)+". Check a file before you send it, also when somebody else made it.";
+      finish("g-ok","g-no","g-vt",!left.length,fb,left.length?"What went with the file":"What you kept back");
     }
-    draw();
+    message(); draw();
   })();
 
-  /* ---------- part 2: the document ---------- */
+  /* ---------- 1: the police file ---------- */
+  (function(){
+    var root=$("ps1"); if(!root) return;
+    var win=root.querySelector("[data-win]"), g=win.querySelector("[data-g]"), tabs=win.querySelector("[data-tabs]"), menu=win.querySelector("[data-menu]"),
+        right=root.querySelector("[data-right]"), rl=root.querySelector("[data-rl]");
+    var SUM=[["Rank","Officers"],["Constable","4,870"],["Sergeant","1,010"],["Inspector","340"],["Chief Inspector","85"],["Superintendent","50"]];
+    var EXPR=[["Surname","Initials","Rank","Role","Location"],["#","#","Constable","#","#"],["#","#","Sergeant","#","#"],["#","#","Constable","#","#"],["#","#","Inspector","#","#"],["#","#","Constable","#","#"]];
+    var found=false, done=false, tab="sum";
+    function closeMenu(){ menu.classList.remove("on"); menu.innerHTML=""; }
+    function draw(){
+      g.innerHTML = tab==="exp" ? grid(EXPR,{lk:1,more:"and 9,478 more rows, one for each officer and member of staff"}) : grid(SUM);
+      tabs.innerHTML='<button type="button" class="x11-tab'+(tab==="sum"?" on":"")+'" data-t="sum">By rank</button>'+(done?'<button type="button" class="x11-tab lk'+(tab==="exp"?" on":"")+'" data-t="exp">Export</button>':"");
+    }
+    function facts(){
+      right.innerHTML = !done
+        ? '<ul class="wl"><li class="nb">The question came from a member of the public.</li><li class="nb">The file went online on a public website at 14:31.</li><li class="nb">On the screen it shows one sheet with five numbers.</li></ul><button type="button" class="x11-show" data-showme>Show me what else was in it</button>'
+        : '<ul class="wl"><li><b>9,483 people.</b> The sheet lists the surname, initials, rank and role of every officer and member of staff.</li><li><b>About three hours online.</b> The service assumed that armed groups, who attack police officers there, had the list.</li><li><b>What it cost.</b> One officer left for a lower-paid job outside the police. Another spent over £1,000 on cameras and lighting at home. The regulator fined the service £750,000.</li></ul>';
+    }
+    function reveal(byReader){
+      if(done) return; done=true; found=byReader; tab="exp"; closeMenu(); draw();
+      rl.textContent="What was in the file"; facts();
+      E.psni={found:found};
+      finish("case-ok","case-no","case-vt",found,
+        (found?"You found it with one right-click. ":"It takes one right-click on the sheet tab, then Unhide. ")
+        +"Staff exported the data from the HR system, built the answer on new sheets and deleted the sheets they could see. The export stayed in the file. The file was checked before it was published, and nobody noticed.",
+        "How it was missed");
+    }
+    win.addEventListener("contextmenu",function(e){ var b=e.target.closest("[data-t]"); if(b && !done){ e.preventDefault(); menuAt(win,menu,b,[["unhide","Unhide…"],["x","Rename"],["x","Delete",true]],true); } });
+    win.addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b){ closeMenu(); return; }
+      if(b.dataset["do"]==="unhide"){ reveal(true); return; }
+      if(b.dataset["do"]){ closeMenu(); return; }
+      if(b.dataset.t){ if(done){ tab=b.dataset.t; draw(); } else menuAt(win,menu,b,[["unhide","Unhide…"],["x","Rename"],["x","Delete",true]],true); }
+    });
+    right.addEventListener("click",function(e){ if(e.target.closest("[data-showme]")) reveal(false); });
+    draw(); facts();
+  })();
+
+  /* ---------- 2: the document ---------- */
   (function(){
     var root=$("dc1"); if(!root) return;
-    var win=root.querySelector(".x11"), rt=root.querySelector("[data-rt]"), rb=root.querySelector("[data-rb]"), pg=root.querySelector("[data-pg]"),
-        side=$("side2"), ttl=root.querySelector("[data-ttl]");
+    var win=root.querySelector("[data-win]"), rt=win.querySelector("[data-rt]"), rb=win.querySelector("[data-rb]"), pg=win.querySelector("[data-pg]"),
+        right=root.querySelector("[data-right]"), rl=root.querySelector("[data-rl]");
     var rtab="home", view="none", tracked=true, comment=true, locked=false;
+    function page(t,c,red){
+      return '<div class="x11-pg'+(c?" mk":"")+'"><div class="x11-sheet"><h4>Proposal for Northgate Dental</h4>'
+        +"<p>Website support and hosting for 12 months, starting on 1 February.</p>"
+        +"<p>Monthly fee: "+(t?"<del>€3,100</del> <ins>€3,400</ins>":"€3,400")+". "+(t?"<del>The first month is free of charge.</del> ":"")+"The fee covers hosting, security updates and up to ten hours of changes a month.</p></div>"
+        +(c?'<div class="x11-cm"><b>Owen Clarke · comment</b>Raised the fee from 3,100. If they push back, we can go back to 3,100.</div>':"")+"</div>";
+    }
     function draw(){
       rt.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.tab===rtab); });
       rb.innerHTML = rtab==="home" ? '<span class="fk">Calibri</span><span class="fk">11</span><span class="fk"><b>B</b></span><span class="fk"><i>I</i></span><span class="fk"><u>U</u></span><span class="fk">Styles</span>'
         : rtab==="ins" ? '<span class="fk">Table</span><span class="fk">Picture</span><span class="fk">Link</span><span class="fk">Header</span><span class="fk">Page number</span>'
-        : '<label>Show:</label><span class="x11-seg"><button type="button" data-view="none"'+(view==="none"?' class="on"':'')+'>No Markup</button><button type="button" data-view="all"'+(view==="all"?' class="on"':'')+'>All Markup</button></span>'
-          +'<button type="button" class="x11-act" data-acc'+(tracked?"":" disabled")+'>Accept all changes</button><button type="button" class="x11-act" data-delc'+(comment?"":" disabled")+'>Delete all comments</button>';
-      var mk=view==="all", t=mk&&tracked, c=mk&&comment;
-      pg.className="x11-pg"+(c?" mk":"");
-      pg.innerHTML='<div class="x11-sheet"><h4>Proposal for Northgate Dental</h4>'
-        +"<p>Website support and hosting for 12 months, starting on 1 February.</p>"
-        +"<p>Monthly fee: "+(t?"<del>€3,100</del> <ins>€3,400</ins>":"€3,400")+". "+(t?"<del>The first month is free of charge.</del> ":"")+"The fee covers hosting, security updates and up to ten hours of changes a month.</p>"
-        +"</div>"
-        +(c?'<div class="x11-cm"><b>Owen Clarke · comment</b>Raised the fee from 3,100. If they push back, we can go back to 3,100.</div>':"");
-      if(!locked) side.innerHTML='<div class="side10-h">Part 2 · a document</div><p>The proposal looks ready. Before it goes to the client, find out whether the file still keeps anything from yesterday’s editing.</p><p>Nothing is marked this time. The window works like a real one: look through its tabs.</p>';
+        : '<span class="x11-seg"><button type="button" data-view="none"'+(view==="none"?' class="on"':'')+'>No Markup</button><button type="button" data-view="all"'+(view==="all"?' class="on"':'')+'>All Markup</button></span>'
+          +'<button type="button" class="x11-act" data-acc'+(tracked?"":" disabled")+'>Accept all changes</button><button type="button" class="x11-act" data-delc'+(comment?"":" disabled")+'>Delete comments</button>';
+      var mk=view==="all";
+      pg.innerHTML=page(mk&&tracked, mk&&comment);
     }
     win.addEventListener("click",function(e){
       if(locked) return;
@@ -4206,20 +4299,23 @@ html.staged .cv-art{width:min(100%,470px)}
       if(b.hasAttribute("data-send")) send();
     });
     function send(){
-      locked=true; win.classList.add("locked"); view="all";
-      ttl.insertAdjacentHTML("afterend","<em>as the client can open it</em>");
-      draw();
+      locked=true; win.classList.add("locked"); view="none"; draw();
       var left=[]; if(tracked) left.push("the earlier price"); if(comment) left.push("your manager’s note");
-      var h='<div class="side10-h">'+(left.length?"What the client can read in your file":"Nothing extra went with it")+'</div><ul class="wl">';
-      if(tracked) h+="<li><b>The earlier price and the free first month.</b> Word kept both as tracked changes. The client opens Review and switches the view to All Markup.</li>";
-      if(comment) h+="<li><b>Owen’s note.</b> It says your company would go back to €3,100 if she pushes. Comments are sent with the file.</li>";
-      if(!left.length) h+='<li class="ok">The client’s copy holds the final text only: no earlier wording and no notes.</li>';
-      side.innerHTML=h+"</ul>";
+      rl.textContent="Helen’s screen at Northgate Dental";
+      right.innerHTML='<div class="x11"><div class="x11-h"><u class="w">W</u><b>Proposal - Northgate Dental.docx</b></div>'
+        +(left.length?'<div class="x11-how"><button type="button" class="on" disabled>Review, then All Markup</button></div>':"")
+        +page(tracked,comment)+"</div>"
+        +'<p class="duo-n'+(left.length?" bad":" good")+'">'+(left.length
+          ? (tracked?"Word kept the earlier price and the free first month as tracked changes. ":"")+(comment?"Owen’s comment was sent with the file.":"")
+          : "Helen’s copy holds the final text only: no earlier wording and no notes.")+"</p>";
       E.f2={left:left};
       var fb = !left.length ? "The client got the final text. You accepted the changes and deleted the comment, so the earlier price and Owen’s note are no longer in the file."
         : "The proposal looked finished because the view was set to No Markup. The file still held "+join(left)+", and the client can now read how low your company would go. Before a document leaves, accept the changes and delete the comments.";
-      finish("f2-ok","f2-no","f2-vt",!left.length,fb);
+      finish("f2-ok","f2-no","f2-vt",!left.length,fb,left.length?"What went with the file":"What you kept back");
     }
+    right.innerHTML='<div class="x11-msg"><div class="who"><u>HW</u><b>Helen Ward</b><span>09:15</span></div>'
+      +"<p>Thank you for the call yesterday. Could you send the proposal as a Word file? We would like to write our comments into it.</p></div>"
+      +'<p class="duo-n">The proposal is open on the left. The window works like a real one: its tabs and buttons can be pressed.</p>';
     draw();
   })();
 })();
