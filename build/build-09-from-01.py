@@ -24,12 +24,12 @@ def one(s, a, b):
     assert s.count(a) == 1, (a, s.count(a))
     return s.replace(a, b)
 
-TITLE = 'Social Media: A Job Offer That Comes With a File'
+TITLE = 'Fake Job Offers: What to Ask a Recruiter Before Opening a File'
 s = one(s, '<title>Defence Lab &middot; Two-Step Login: Why a Password Alone Is Not Enough</title>',
         '<title>Defence Lab &middot; ' + TITLE + '</title>')
 if OUT.startswith('preview/'):
     s = s.replace('href="../preview/icons/edda-', 'href="icons/edda-')
-s = one(s, '<h2 class="rt">How a breach unfolds</h2>', '<h2 class="rt">A job offer that comes with a file</h2>')
+s = one(s, '<h2 class="rt">How a breach unfolds</h2>', '<h2 class="rt">Fake job offers</h2>')
 s = cut(s, '<p class="rd">', '</p>',
         '<p class="rd">A recruiter writes to you with a good offer. Where the conversation leads, and how to check her in three minutes.')
 
@@ -252,7 +252,7 @@ s = one(s, '</style>\n</head><body>', CSS + '</style>\n</head><body>')
 GATE = r'''<!-- ENTRANCE -->
   <!-- 0. The reader answers a recruiter they have never met. -->
   <section class="gate step" id="gate" data-mood="rgba(78,124,168,.15)">
-      <div class="tag">Social media</div>
+      <div class="tag">Fake job offers</div>
       <h1>A recruiter writes to you with a good offer.</h1>
       <p class="sub">Recruiters write to people they have never met every day, and most of them are real. This message arrives on the professional network where your profile shows your employer and your job title. Answer it the way you normally would.</p>
       <div class="talk">

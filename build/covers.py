@@ -33,7 +33,7 @@ COURSES = {
  '08': dict(n=8, mins=6, topic='Phone Security', head='What Your Apps Are Allowed to See',
             tease='You will see which apps on your phone can use the microphone, and switch off the ones with no reason to.',
             acc='#34B77D'),
- '09': dict(n=9, mins=6, topic='Social Media', head='A Job Offer That Comes With a File',
+ '09': dict(n=9, mins=6, topic='Fake Job Offers', head='What to Ask a Recruiter Before Opening a File',
             tease='You will know what to ask a recruiter before you open anything she sends.',
             acc='#D9A94B'),
 }
