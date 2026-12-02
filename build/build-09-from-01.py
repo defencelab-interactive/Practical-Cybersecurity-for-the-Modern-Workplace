@@ -194,7 +194,9 @@ html.staged .rrq{font-size:13px;padding:7px 10px}
 .sdone[hidden]{display:none}
 .dec.done .sdone,.dec.done #snote{display:none}
 .dec.done .qs button{pointer-events:none}
-.yrow .yl{white-space:nowrap}
+.recap .yrow{display:block}
+.recap .yrow .yl{display:block;white-space:nowrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);margin-bottom:3px}
+.recap .yrow .yv{display:block}
 .yrow .yv{text-wrap:pretty}
 
 html.staged .gate h1{font-size:31px;margin-bottom:6px}
@@ -229,7 +231,8 @@ html.staged .hit .you{margin-bottom:5px}
 html.staged .dec.done .qs{display:none}
 html.staged .scene.brd .pay p,html.staged #g-pay p{font-size:15.5px}
 html.staged .scene.brd .pay,html.staged #g-pay{margin-top:10px}
-html.staged .recap{padding-top:12px}
+html.staged .recap{padding-top:8px}
+html.staged .recap .yrow{padding-top:7px;padding-bottom:7px}
 html.staged .redo{margin-top:14px;padding-top:12px}
 '''
 s = one(s, '</style>\n</head><body>', CSS + '</style>\n</head><body>')
@@ -387,29 +390,49 @@ s = one(s, 'readPoll(dec.dataset.k, (opt.textContent||"").replace(/[\\u2713\\u27
 YOURS = r'''window.__showYours=function(){
     var box=document.getElementById("yours"); if(!box) return;
     box.hidden=false;
-    function row(id,state,text){
+    function row(id,state,text,label){
       var r=document.getElementById(id); if(!r) return;
       r.className="yrow"+(state?" "+state:"");
+      if(label) r.querySelector(".yl").textContent=label;
       r.querySelector(".yv").textContent=text; r.hidden=false;
     }
-    var c=EXP.chat||{end:"work"}, p=EXP.prof||"title";
-    row("y-chat", c.end==="stop" ? "held" : c.end==="home" ? "unsure" : "open",
-      c.fomo ? ( c.end==="stop" ? "You declined, then wanted back in, and chose to ask Laura first before opening her file." :
-                 c.end==="home" ? "You declined, then asked your friend for the file and opened it at home." :
-                                  "You declined, then asked your friend for the file and ran it on your work laptop." ) :
-      c.first==="no" ? ( c.end==="stop" ? "You declined, and suggested your friend ask her for a call before running her file." :
-                         c.end==="home" ? "You declined, and told your friend to run her file at home." :
-                                          "You declined, and told your friend to go ahead at the office." ) :
-      c.end==="stop" ? "You went along until the file, and refused the file." :
-      c.end==="home" ? "You agreed to open her file on your own computer." :
-      "You agreed to open her file on your work laptop.");
+    var c=EXP.chat||{end:"work"}, p=EXP.prof||"mail", end=c.end||"work";
+    /* three tracks: the reader talked to Laura; the reader declined and a
+       friend asked for an opinion; the reader declined and then asked the
+       friend for the file */
+    var track = c.fomo ? "back" : c.first==="no" ? "friend" : "laura";
+    var said;
+    if(track==="laura"){
+      said = (c.s2==="moved" ? "You gave Laura your number for Telegram, " : "You kept the chat on the network, ")
+           + (end==="stop" ? "and you did not run her file." : end==="home" ? "and you opened her file at home." : "and you ran her file on your work laptop.");
+    } else if(track==="friend"){
+      said = end==="stop" ? "You declined her offer, and suggested your friend ask her for a call before running her file."
+           : end==="home" ? "You declined her offer, and suggested your friend open her file at home."
+           : c.asked ? "You declined, heard that the call was about your friend’s access, and still wished him luck."
+                     : "You declined her offer, and told your friend to go ahead with her file.";
+    } else {
+      said = end==="stop" ? "You declined, then wanted the job back, and wrote to Laura before opening her file."
+           : end==="home" ? "You declined, then asked your friend for the file and opened it at home."
+                          : "You declined, then asked your friend for the file and ran it on your work laptop.";
+    }
+    row("y-chat", end==="stop" ? "held" : end==="home" ? "unsure" : "open", said, track==="friend" ? "You and Daniel" : "Your answers to Laura");
     row("y-prof", p==="mail"?"unsure":"open",
       p==="money" ? "Signed in to payments. A file run on it starts there." :
       p==="data" ? "Signed in to personal data. A file run on it starts there." :
       p==="tech" ? "Holds code, keys or admin access. A file run on it starts there." :
       "Signed in to email and chat: enough to write to colleagues as you.");
-    row("y-todo","", "Ask to do the task in a shared document or on a call, with no program to run.");
-    row("y-tell","", "Tell security that a recruiter sent you a file to run. A colleague may have the same one.");
+    row("y-todo","",
+      end==="stop" ? (track==="friend" ? "Your suggestion to Daniel works for you too: ask to do the task on a call." : "You asked before running anything. Ask every recruiter the same thing.")
+      : track==="friend" ? "When a friend asks if a recruiter’s file looks fine, suggest he asks her for a call instead."
+      : "Before you run anything a recruiter sends, ask to do the task on a call or in a shared document.",
+      end==="stop" ? "Keep doing this" : "Next time");
+    var tell, lab="If this happens for real";
+    if(track==="friend") tell = end==="stop" ? "Tell your security team that this recruiter wrote to you. Daniel can tell his."
+                              : "Daniel should tell his company’s security team the same day. Tell yours that she wrote to you too.";
+    else if(end==="work") tell="You ran the file at work: tell your security team the same day, even if nothing looks wrong.";
+    else if(end==="home") tell="You ran the file at home: change the passwords saved on that computer, starting with email and bank.";
+    else tell="Tell your security team that a recruiter sent you a file to run. A colleague may have the same one.";
+    row("y-tell","", tell, lab);
     box.classList.remove("said"); void box.offsetWidth; box.classList.add("said");
   };
   '''
@@ -427,7 +450,9 @@ TALE = r'''var TALE={
       get p(){
         var e=window.__expo||{}, p=e.prof;
         var what = p==="money" ? "payments" : p==="data" ? "personal data" : p==="tech" ? "code and keys" : "your email and chat";
-        return [ "Start with one sentence you can send any recruiter today: \u201CCould I do the task in a shared document or on a call?\u201D A real one agrees, and you lose nothing by asking.",
+        var stopped=(e.chat||{}).end==="stop";
+        return [ stopped ? "You asked before anything was run, so keep doing exactly that with every recruiter. A real one agrees to a call or a shared document, and you lose nothing by asking."
+                         : "Start with one sentence you can send any recruiter today: \u201CCould I do the task in a shared document or on a call?\u201D A real one agrees, and you lose nothing by asking.",
                  "And one rule has no exceptions: a program from a recruiter does not run on the laptop that is signed in to "+what+"." ];
       }}
   };
@@ -670,6 +695,16 @@ GJS = r'''<script>
       if(built) return; built=true;
       var e=window.__expo||{}, c=e.chat||{}, T = c.fomo ? BACK : c.first==="no" ? DAN : LAURA, Q=T.Q;
       if(T.lede){ dec.querySelector(".bk").textContent=T.bk; dec.querySelector(".lede").textContent=T.lede; dec.querySelector(".q").textContent=T.q; }
+      var stopped = c.end==="stop";
+      if(T===BACK && !stopped){ dec.querySelector(".bk").textContent="The same file, one step back"; dec.querySelector(".lede").textContent="One step back: this time you write to Laura before you open the file Daniel sent."; }
+      if(stopped){
+        dec.querySelector(".bk").textContent = T===DAN ? "What Daniel can ask her" : "What to ask her";
+        dec.querySelector(".q").textContent = T===DAN
+          ? "You suggested that Daniel ask her first. Here are three things he can ask. Send each suggestion under the chat: Laura\u2019s answer comes back through Daniel, and what a real recruiter says to the same request appears on the right."
+          : T===BACK ? "Here are three things to ask her before the file is opened. Send each request under the chat: her answer appears in the chat, and what a real recruiter says to the same request appears on the right."
+          : "You said you wanted to check a few things first. Here are three things to ask. Send each request under the chat: her answer appears in the chat, and what a real recruiter says to the same request appears on the right.";
+        if(T===LAURA) dec.querySelector(".lede").textContent="Back to the chat with Laura, right after she sends the file.";
+      }
       if(T.team){
         document.getElementById("chat2").classList.add("team");
         document.querySelector("#chat2 .chat-h").innerHTML='<div class="ava col">DR</div><div><b>Daniel Reed</b><span><i class="live"></i>Active now · a friend, you used to work together</span></div><span class="tag2">Messenger</span>';
