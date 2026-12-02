@@ -70,6 +70,11 @@ CSS = r'''
 .ch.off{background:#E9E4F7;box-shadow:none;color:#5A45A8;font-family:var(--mono);font-size:.84em;letter-spacing:.02em;padding:2px 6px}
 .ch.left{background:#FBE3E1;box-shadow:inset 0 -2px 0 #D2493F}
 .locked .ch{cursor:default;pointer-events:none}
+.pw.plain .ch{background:none;box-shadow:none;padding:1px 0}
+.pw.plain .ch:hover,.pw.plain .ch:focus-visible{background:#E0EEF9;outline:none}
+.pw.plain .ch.off{background:#E9E4F7;padding:2px 6px}
+.pw.plain .ch.left{background:#FBE3E1;box-shadow:inset 0 -2px 0 #D2493F}
+.pw.plain .ch.need{background:#FFF3D6;box-shadow:inset 0 -2px 0 #D9A94B;color:#6A5518}
 .aiw-f{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px 12px}
 .aiw-f small{font-size:12px;color:#7A878E}
 .sendb{appearance:none;cursor:pointer;font:inherit;font-size:14.5px;font-weight:700;color:#fff;background:#1F6A41;border:0;border-radius:20px;padding:9px 20px;display:inline-flex;gap:8px;align-items:center;flex:none}
@@ -109,6 +114,11 @@ html.staged .done .ptext{font-size:12.5px;line-height:1.55;padding:7px 10px}
 html.staged .done .areply{font-size:12.5px;padding:7px 11px;margin-bottom:9px}
 html.staged .done .aiw-l{display:none}
 html.staged .done .side10{padding:10px 14px;gap:6px}
+html.staged .done .wl{gap:4px}
+html.staged .done .wl li{font-size:12.5px;line-height:1.32}
+html.staged .scene.brd .dec.done .beat,html.staged .scene.brd .dec.done .lede,html.staged .done .aiw-h{display:none}
+html.staged .done .wl li{font-size:12px}
+html.staged .dec.done .pw{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
 html.staged .scene.brd .lede{font-size:25px;line-height:1.22;margin-bottom:8px}
 html.staged .scene.brd .dec.done .lede{font-size:21px;margin-bottom:6px}
 html.staged .scene.brd .q{font-size:16px;margin-bottom:10px}
@@ -126,7 +136,7 @@ def window(pid, sid):
           <div class="aiw-h"><u>A</u><b>AskAI</b><span>Free plan &middot; your personal account</span></div>
           <div class="aiw-b"><div class="aiw-l">Your message</div><div class="ptext" data-p></div></div>
           <div class="areply" data-r></div>
-          <div class="aiw-f"><small>Tap a marked part to replace it. Tap again to put it back.</small><button type="button" class="sendb" data-send>Send <span>&rarr;</span></button></div>
+          <div class="aiw-f"><small data-tip>Tap a marked part to replace it. Tap again to put it back.</small><button type="button" class="sendb" data-send>Send <span>&rarr;</span></button></div>
         </div>
         <div class="side10" id="%s"></div>
       </div>''' % (pid, sid)
@@ -134,7 +144,7 @@ def window(pid, sid):
 GATE = r'''<!-- ENTRANCE -->
   <!-- 0. A prompt with real work in it. -->
   <section class="gate step" id="gate" data-mood="rgba(78,124,168,.15)">
-      <div class="tag">AI tools at work</div>
+      <div class="tag">AI tools at work &middot; level 1, the parts are marked</div>
       <h1>You have 20 minutes and a page of notes from a client call.</h1>
       <p class="sub">An AI tool can turn them into a summary for your manager in seconds. This is the message you are about to send. Tap everything you would replace before it goes, then press Send.</p>
 ''' + window('pw1', 'side1') + r'''
@@ -193,9 +203,9 @@ STEPS = r'''<!-- 1 -->
   <!-- 3. A second message, with a customer's personal data in it. -->
   <section class="scene step two brd" data-stage="A customer's email" data-mood="rgba(237,239,236,.05)">
     <div class="dec" data-k="p2" data-noconf="1">
-        <div class="beat"><i></i><span class="bk">Somebody else's data</span></div>
-        <p class="lede">The next message has a customer in it.</p>
-        <p class="q">You want the tool to draft a polite reply to a complaint, so you paste the customer's email. Tap everything you would replace before it goes, then press Send.</p>
+        <div class="beat"><i></i><span class="bk">Level 2 &middot; nothing is marked</span></div>
+        <p class="lede">The next message has a customer in it, and this time nothing is marked.</p>
+        <p class="q">You want the tool to draft a reply to a complaint, so you paste the customer's email. Every part of the message can be tapped. Decide for yourself which parts the tool does not need, replace them, then press Send.</p>
 ''' + window('pw2', 'side2') + r'''
         <div class="vnote">An invented example. Elif Demir and her order are not real.</div>
         <div class="opts hid"><button type="button" class="opt" id="p2-ok" data-ok="1" tabindex="-1"><span class="mk"></span></button><button type="button" class="opt" id="p2-no" tabindex="-1"><span class="mk"></span></button></div>
@@ -316,13 +326,15 @@ GJS = r'''<script>
     var root=document.getElementById(cfg.root); if(!root) return;
     var holder=root.closest(".gate,.dec"), text=root.querySelector("[data-p]"), reply=root.querySelector("[data-r]"), side=document.getElementById(cfg.side);
     var P=cfg.parts, off={};
+    if(cfg.plain){ root.classList.add("plain"); var tip=root.querySelector("[data-tip]"); if(tip) tip.textContent="Tap any part of the message to replace it. Tap again to put it back."; }
+    function isOff(k){ return !!off[k]; }
     function val(k){ return off[k] ? P[k].sub : P[k].t; }
     function draw(){
       text.innerHTML=cfg.text.replace(/\{(\w+)\}/g,function(m,k){
         return '<span class="ch'+(off[k]?" off":"")+'" data-k="'+k+'" role="button" tabindex="0">'+esc(val(k))+'</span>'; });
       var n=Object.keys(off).filter(function(k){ return off[k]; }).length;
       if(!holder.classList.contains("done"))
-        side.innerHTML='<div class="side10-h">Before you send</div><p>'+cfg.hint+'</p><div class="cnt"><b>'+n+'</b>replaced so far</div>';
+        side.innerHTML='<div class="side10-h">'+(cfg.plain?"Level 2 \u00B7 you decide":"Level 1 \u00B7 the parts are marked")+'</div><p>'+cfg.hint+'</p><div class="cnt"><b>'+n+'</b>replaced so far</div>';
     }
     function tap(e){
       var c=e.target.closest(".ch"); if(!c || root.classList.contains("locked")) return;
@@ -336,14 +348,16 @@ GJS = r'''<script>
       var left=Object.keys(P).filter(function(k){ return P[k].s && !off[k]; });
       var extra=Object.keys(P).filter(function(k){ return !P[k].s && off[k]; });
       text.querySelectorAll(".ch").forEach(function(c){ if(left.indexOf(c.dataset.k)>=0) c.classList.add("left"); });
-      reply.innerHTML="<b>AskAI</b>"+cfg.reply(val);
+      reply.innerHTML="<b>AskAI</b>"+cfg.reply(val,isOff);
+      text.querySelectorAll(".ch").forEach(function(c){ if(extra.indexOf(c.dataset.k)>=0 && P[c.dataset.k].keep) c.classList.add("need"); });
       var h='<div class="side10-h">'+(left.length?"What went to AskAI with this message":"Nothing confidential went with it")+'</div><ul class="wl">';
       left.forEach(function(k){ h+="<li><b>"+P[k].name+".</b> "+P[k].why+"</li>"; });
       if(!left.length) h+='<li class="ok">'+cfg.clean+'</li>';
-      extra.forEach(function(k){ h+='<li class="nb">You also replaced “'+esc(P[k].t)+'”. It could stay: '+P[k].why+'</li>'; });
+      extra.slice(0,2).forEach(function(k){ h+='<li class="nb">You replaced \u201C'+esc(P[k].t.replace(/[\u201C\u201D]/g,""))+'\u201D. '+(P[k].keep || ("It could stay: "+P[k].why))+'</li>'; });
+      if(extra.length>2) h+='<li class="nb">And '+(extra.length-2)+' more, marked in yellow in the message.</li>';
       side.innerHTML=h+"</ul>";
       E[cfg.key]={left:left.map(function(k){ return P[k].short; })};
-      var hid=document.getElementById(left.length?cfg.no:cfg.ok); hid.dataset.fb=cfg.fb(left.map(function(k){ return P[k].short; }), left); hid.click();
+      var hid=document.getElementById(left.length?cfg.no:cfg.ok); hid.dataset.fb=cfg.fb(left.map(function(k){ return P[k].short; }), left, extra); hid.click();
       var vt=document.getElementById(cfg.vt); if(vt){ vt.textContent=left.length?"What went with the message":"What you kept back"; vt.classList.remove("miss"); }
     });
     draw();
@@ -371,24 +385,34 @@ GJS = r'''<script>
     }
   });
 
-  prompt({ root:"pw2", side:"side2", key:"p2", ok:"p2-ok", no:"p2-no", vt:"p2-vt",
-    hint:"The tool needs to know what went wrong and what tone you want. Ask yourself which of the marked parts it needs for that.",
-    text:"Write a {tone} reply to this customer email. From: {name}, {mail}. “{what} {health} Please refund the money to my account {iban}, {review}” Her delivery address is {addr}.",
+  prompt({ root:"pw2", side:"side2", key:"p2", ok:"p2-ok", no:"p2-no", vt:"p2-vt", plain:true,
+    hint:"For each part, ask one thing: can the tool write the reply without it? If it can, the part does not have to leave your company.",
+    text:"{ask} {intro} {name} {mail} {what} {health} {post} {refund} {iban} {review} {addr} {order}",
     parts:{
-      tone:{t:"polite", sub:"[tone]", why:"it is an instruction to the tool, and it needs it."},
-      name:{t:"Elif Demir", sub:"[Customer]", s:1, name:"The customer’s name", short:"the customer’s name", why:"The reply can be written to “[Customer]”, and you add the name yourself."},
-      mail:{t:"elif.demir@mailbox.example", sub:"[email]", s:1, name:"Her email address", short:"her email address", why:"The tool does not send the reply, so it has no use for the address."},
-      what:{t:"The blender I ordered arrived broken.", sub:"[what happened]", why:"the tool cannot write the reply without knowing what went wrong."},
-      health:{t:"I have a heart condition and cannot keep going to the post office.", sub:"I cannot easily get to the post office.", s:1, name:"Her health", short:"her health condition", why:"She told your company, not an AI tool. “Cannot easily get to the post office” is all the reply needs."},
-      iban:{t:"GB29 TEST 6016 1331 9268 19", sub:"[account]", s:1, name:"Her bank account number", short:"her bank account number", why:"Nothing in a polite reply depends on it."},
-      review:{t:"or I will leave a review.", sub:"[her warning]", why:"it tells the tool how upset she is, and it names nobody."},
-      addr:{t:"12 Harbour Street, Leith", sub:"[address]", s:1, name:"Her home address", short:"her home address", why:"The tool does not ship the parcel."}
+      ask:{t:"Write a polite reply", sub:"[instruction]", keep:"The tool needs this: it is the task."},
+      intro:{t:"to this customer email.", sub:"[\u2026]", keep:"The tool needs this: it says what the text below is."},
+      name:{t:"From Elif Demir,", sub:"From [Customer],", s:1, name:"The customer\u2019s name", short:"the customer\u2019s name", why:"The tool can write to “[Customer]”, and you add her name before sending."},
+      mail:{t:"elif.demir@mailbox.example.", sub:"[email].", s:1, name:"Her email address", short:"her email address", why:"You send the reply, not the tool, so it never uses the address."},
+      what:{t:"\u201CThe blender I ordered arrived broken.", sub:"\u201C[what happened]", keep:"The tool needs this to know what the reply is about."},
+      health:{t:"I have a heart condition and", sub:"I", s:1, name:"Her health", short:"her heart condition", why:"“I cannot keep going to the post office” says enough for the reply."},
+      post:{t:"cannot keep going to the post office.", sub:"[\u2026]", keep:"The tool needs this: it is why she should not have to send the blender back."},
+      refund:{t:"Please refund the money", sub:"[her request]", keep:"The tool needs this: it is what she asks for."},
+      iban:{t:"to my account GB29 TEST 6016 1331 9268 19,", sub:"to my account [account],", s:1, name:"Her bank account number", short:"her bank account number", why:"The refund is made in your payment system, not in the reply."},
+      review:{t:"or I will leave a review.\u201D", sub:"[\u2026]\u201D", keep:"It could stay: it identifies nobody."},
+      addr:{t:"Her delivery address is 12 Harbour Street, Leith.", sub:"[address removed]", s:1, name:"Her home address", short:"her home address", why:"The reply does not depend on where she lives."},
+      order:{t:"Order number 48213.", sub:"[order]", keep:"It could stay: it means something only inside your company’s system."}
     },
-    reply:function(v){ return "Dear "+esc(v("name"))+", I am sorry that your blender arrived broken, and that getting to the post office is difficult for you. We will refund you in full within three working days, and you do not need to send anything back."; },
+    reply:function(v,off){
+      return "Dear "+(off("name")?"[Customer]":"Elif Demir")+", "
+        +(off("what") ? "I am sorry about the problem with your order." : "I am sorry that your blender arrived broken"+(off("post")?".":", and that getting to the post office is difficult for you."))
+        +(off("refund") ? " Please tell us how we can put this right." : " We will refund you in full within three working days"+(off("post")?".":", and you do not need to send anything back."));
+    },
     clean:"The draft reads the same. You add her name when you paste it into your reply.",
-    fb:function(shorts,left){
-      if(!left.length) return "The tool needed the complaint and the tone, and that is all it got. The customer gave her details to your company, and they stayed there.";
-      return "The draft would have been the same without "+(left.length===1?"the detail":"the "+left.length+" details")+" listed on the right. The customer gave them to your company to get a refund, and nobody asked her whether an AI tool may have them.";
+    fb:function(shorts,left,extra){
+      var need=(extra||[]).filter(function(k){ return ["what","post","refund","ask","intro"].indexOf(k)>=0; }).length;
+      var tail = need ? " You also took out "+(need===1?"one part":need+" parts")+" that the tool needed, so the draft came out weaker." : "";
+      if(!left.length) return "The tool got the complaint and the tone, and nothing that identifies the customer. She gave her details to your company, and they stayed there."+tail;
+      return "The draft would have been the same without "+(left.length===1?"the detail":"the "+left.length+" details")+" listed on the right. The customer gave them to your company to get a refund, and nobody asked her whether an AI tool may have them."+tail;
     }
   });
 })();
