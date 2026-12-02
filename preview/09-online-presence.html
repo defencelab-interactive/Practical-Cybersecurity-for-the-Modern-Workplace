@@ -2133,14 +2133,25 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
 .talk{display:grid;gap:16px;width:100%;align-self:stretch}
 .talk>*{min-width:0}
 .rcol{display:flex;flex-direction:column;justify-content:center;min-width:0}
-.thk{display:grid;gap:16px;align-content:center;padding:0 6px 0 26px}
-.thk-h{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)}
-.thk p{position:relative;justify-self:start;max-width:340px;font-family:var(--disp,Georgia,serif);font-size:19px;font-style:italic;line-height:1.3;color:var(--tw);
- background:rgba(217,169,75,.1);border:1.5px solid rgba(217,169,75,.5);border-radius:22px;padding:12px 18px;animation:c9in .4s ease both}
-.thk p::before,.thk p::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(217,169,75,.5);background:rgba(217,169,75,.1)}
-.thk p::before{width:11px;height:11px;left:-13px;bottom:4px}
-.thk p::after{width:6px;height:6px;left:-23px;bottom:-3px}
-.thk p:nth-of-type(2){margin-left:34px}
+.thk{display:flex;flex-direction:column;height:100%;min-height:250px;padding:0 4px 0 18px}
+.thk-sky{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:0;padding-bottom:26px}
+.tb{position:relative;max-width:330px;padding:26px 36px 30px;animation:tbIn .7s cubic-bezier(.2,.8,.3,1) both,tbBob 6s ease-in-out .7s infinite}
+.tb:nth-child(1){align-self:flex-start;margin-left:2%}
+.tb:nth-child(2){align-self:flex-end;margin-right:0;animation-delay:0s,1.9s}
+.tb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tb svg path{fill:rgba(237,239,236,.09);stroke:rgba(237,239,236,.5);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.tb p{position:relative;margin:0;font-family:var(--disp,Georgia,serif);font-style:italic;font-size:18px;line-height:1.3;color:var(--tw);text-align:center;text-wrap:balance}
+.tb i{position:absolute;border-radius:50%;border:1.5px solid rgba(237,239,236,.5);background:rgba(237,239,236,.09)}
+.tb i.d1{width:15px;height:15px;bottom:-9px;left:58%}
+.tb i.d2{width:9px;height:9px;bottom:-24px;left:63%}
+.tb:not(:last-child) i{display:none}
+.thk-me{align-self:center;margin-left:34%;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.75}
+.thk-me svg{width:46px;height:46px;display:block}
+.thk-me svg *{fill:rgba(237,239,236,.34)}
+.thk-me span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tf)}
+@keyframes tbIn{from{opacity:0;transform:translateY(16px) scale(.8);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes tbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){ .tb{animation:none} }
 .vp{appearance:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:600;margin-left:auto;flex:none;background:#fff;color:#1A4FA0;border:1.5px solid #9DB6DA;border-radius:18px;padding:5px 13px}
 .vp:hover{background:#EAF2FB}
 .prof{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 12px 26px rgba(0,0,0,.34);overflow:hidden;animation:c9in .3s ease both}
@@ -2162,7 +2173,7 @@ html.staged .askedda{font-size:17px;padding:12px 16px}
 .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2EAD6B;margin-right:5px}
 .chat-h span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat-h>div:last-child{min-width:0}
-@media(max-width:899px){ .thk{padding-left:22px;min-height:120px} .thk p{font-size:17px} }
+@media(max-width:899px){ .thk{padding-left:8px;min-height:230px} .tb p{font-size:16.5px} }
 @media(max-width:899px){ .chat{height:420px} }
 @media(min-width:900px){ .talk{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:stretch} }
 .chat{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 12px 26px rgba(0,0,0,.34);display:flex;flex-direction:column;overflow:hidden;height:360px}
@@ -2282,7 +2293,8 @@ html.staged .gate .tag{margin-bottom:6px}
 html.staged #gate .sub{font-size:16px;line-height:1.42;margin-bottom:10px}
 html.staged .chat{height:346px}
 html.staged .facts li{padding:3px 9px}
-html.staged .thk p{font-size:17.5px;padding:10px 16px}
+html.staged .tb{padding:22px 32px 26px}
+html.staged .tb p{font-size:16.5px}
 html.staged .prof .facts{padding:6px 10px 9px}
 html.staged .msg{font-size:13.5px}
 html.staged .rep{font-size:13.5px;padding:6px 13px}
@@ -2591,7 +2603,7 @@ html.staged .cv-art{width:min(100%,470px)}
           <div class="reps" id="reps"></div>
         </div>
         <div class="rcol" id="rcol">
-          <div class="thk" id="thk" aria-live="polite"></div>
+          <div class="thk" id="thk"><div class="thk-sky" id="thksky" aria-live="polite" aria-label="What goes through your head"></div><div class="thk-me" aria-hidden="true"><svg viewBox="0 0 46 46"><circle cx="23" cy="15" r="10"/><path d="M4 46c0-12 8-18 19-18s19 6 19 18z"/></svg><span>You</span></div></div>
           <div class="prof" id="prof" hidden>
             <div class="prof-bar"><span>Laura Mitchell &middot; profile</span><button type="button" id="profx">&larr; Back to the chat</button></div>
             <div class="prof-ban"></div>
@@ -4140,10 +4152,13 @@ html.staged .cv-art{width:min(100%,470px)}
     }
     var thk=document.getElementById("thk"), who="Laura";
     function think(a){
-      thk.innerHTML="";
+      var sky=document.getElementById("thksky"); sky.innerHTML="";
       if(!a) return;
-      var h=document.createElement("div"); h.className="thk-h"; h.textContent="What goes through your head"; thk.appendChild(h);
-      a.forEach(function(t,n){ setTimeout(function(){ var p=document.createElement("p"); p.textContent=t; thk.appendChild(p); }, 500+n*1500); });
+      a.forEach(function(t,n){ setTimeout(function(){
+        var d=document.createElement("div"); d.className="tb";
+        d.innerHTML='<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 80C9 80 3 60 15 50C5 33 24 17 42 24C50 7 78 5 90 18C104 3 134 5 142 22C163 13 186 28 179 47C197 55 193 80 170 80C160 94 132 94 122 83C108 96 78 96 68 83C56 94 36 92 30 80Z"/></svg><p></p><i class="d1"></i><i class="d2"></i>';
+        d.querySelector("p").textContent=t; sky.appendChild(d);
+      }, 500+n*1500); });
     }
     function her(list,then){
       if(typeof list==="string") list=[list];
