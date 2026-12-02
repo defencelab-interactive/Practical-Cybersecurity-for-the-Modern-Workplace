@@ -36,6 +36,9 @@ COURSES = {
  '09': dict(n=9, mins=6, topic='Fake Job Offers', head='What to Ask a Recruiter Before Opening a File',
             tease='You will know what to ask a recruiter before you open anything she sends.',
             acc='#D9A94B'),
+ '10': dict(n=10, mins=6, topic='AI Tools at Work', head='What Is Safe to Paste',
+            tease='You will rewrite a message so that the AI tool still does the job, and nothing confidential leaves with it.',
+            acc='#8E7DF0'),
 }
 
 # ---------- the pictures: one animated scene per course, viewBox 0 0 520 520 ----------
@@ -148,6 +151,23 @@ ART['09'] = '''
   <g class="o cvdrop" style="--d:3.2s"><rect x="94" y="332" width="214" height="54" rx="14" class="file"/><rect x="108" y="346" width="32" height="26" rx="6" class="accf"/><rect x="152" y="350" width="124" height="8" rx="4" class="dim"/><rect x="152" y="365" width="60" height="6" rx="3" class="dim"/></g>
   <g class="acc">''' + ''.join('<circle cx="%d" cy="422" r="6" class="o cvtype" style="--d:%.2fs"/>' % (108+i*20, i*0.18) for i in range(3)) + '''</g>
  </g>'''
+
+ART['10'] = '''
+ <g class="o cvfloat">
+  <rect x="60" y="90" width="400" height="330" rx="24" class="card"/>
+  <rect x="86" y="114" width="34" height="34" rx="10" class="accf"/><rect x="132" y="126" width="110" height="10" rx="5" class="dim"/>
+  <rect x="86" y="170" width="348" height="170" rx="14" class="field"/>
+  <rect x="104" y="190" width="150" height="9" rx="4" class="dim"/>
+  <rect x="264" y="184" width="96" height="20" rx="6" class="reda o cvswapa"/><rect x="264" y="184" width="96" height="20" rx="6" class="accf o cvswapb"/>
+  <rect x="104" y="222" width="70" height="9" rx="4" class="dim"/>
+  <rect x="184" y="216" width="120" height="20" rx="6" class="reda o cvswapa" style="animation-delay:.5s"/><rect x="184" y="216" width="120" height="20" rx="6" class="accf o cvswapb" style="animation-delay:.5s"/>
+  <rect x="314" y="222" width="90" height="9" rx="4" class="dim"/>
+  <rect x="104" y="254" width="180" height="9" rx="4" class="dim"/>
+  <rect x="294" y="248" width="80" height="20" rx="6" class="reda o cvswapa" style="animation-delay:1s"/><rect x="294" y="248" width="80" height="20" rx="6" class="accf o cvswapb" style="animation-delay:1s"/>
+  <rect x="104" y="286" width="240" height="9" rx="4" class="dim"/><rect x="104" y="310" width="140" height="9" rx="4" class="dim"/>
+  <rect x="330" y="362" width="104" height="38" rx="19" class="accf o cvpulse"/><path d="M366 381h30m-10-9 10 9-10 9" class="stroke3" style="stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/>
+ </g>
+ <g class="acc"><path d="M430 96 C470 60 486 50 500 20" class="o cvflow"/></g>'''
 
 CSS = r'''
 #cover{position:fixed;inset:0;z-index:9000;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:2vw;
