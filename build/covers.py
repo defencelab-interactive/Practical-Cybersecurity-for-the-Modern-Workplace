@@ -39,6 +39,9 @@ COURSES = {
  '10': dict(n=10, mins=6, topic='AI Tools at Work', head='What Is Safe to Paste',
             tease='You will rewrite a message so that the AI tool still does the job, and nothing confidential leaves with it.',
             acc='#8E7DF0'),
+ '11': dict(n=11, mins=6, topic='Handling Data', head='What Else Is Inside the File You Send',
+            tease='You will learn two quick checks that show what a spreadsheet or a document still holds before you send it.',
+            acc='#3FBF7F'),
 }
 
 # ---------- the pictures: one animated scene per course, viewBox 0 0 520 520 ----------
@@ -166,6 +169,19 @@ ART['10'] = '''
   <rect x="294" y="248" width="80" height="20" rx="6" class="reda o cvswapa" style="animation-delay:1s"/><rect x="294" y="248" width="80" height="20" rx="6" class="accf o cvswapb" style="animation-delay:1s"/>
   <rect x="104" y="286" width="240" height="9" rx="4" class="dim"/><rect x="104" y="310" width="140" height="9" rx="4" class="dim"/>
   <rect x="330" y="362" width="104" height="38" rx="19" class="accf o cvpulse"/><path d="M366 381h30m-10-9 10 9-10 9" class="stroke3" style="stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/>
+ </g>
+ <g class="acc"><path d="M430 96 C470 60 486 50 500 20" class="o cvflow"/></g>'''
+
+ART['11'] = '''
+ <g class="o cvfloat">
+  <rect x="60" y="96" width="400" height="320" rx="22" class="card"/>
+  <rect x="60" y="96" width="400" height="44" rx="22" class="accf"/><rect x="60" y="120" width="400" height="20" class="accf"/>
+  <rect x="84" y="112" width="120" height="10" rx="5" style="fill:#fff;opacity:.85"/>
+  <path d="M60 190h400M60 236h400M60 282h400M60 328h400M170 140v234M280 140v234M370 140v234" style="stroke:#D5DCD7;stroke-width:2;fill:none"/>
+''' + ''.join('<rect x="%d" y="%d" width="%d" height="10" rx="5" class="dim"/>' % (x, y, w) for y in (160, 208, 254, 300, 346) for x, w in ((84, 64), (190, 70))) + ''.join('<rect x="%d" y="%d" width="%d" height="22" rx="5" class="reda o cvswapa" style="animation-delay:%.1fs"/><rect x="%d" y="%d" width="%d" height="10" rx="5" class="dim o cvswapb" style="animation-delay:%.1fs"/>' % (x, y-6, w, d, x, y, w, d) for d, y in ((0, 160), (.3, 208), (.6, 254), (.9, 300), (1.2, 346)) for x, w in ((294, 62), (384, 60))) + '''
+  <rect x="60" y="374" width="400" height="20" style="fill:#EEF1EE"/><rect x="60" y="372" width="400" height="44" rx="22" style="fill:#EEF1EE"/>
+  <rect x="84" y="374" width="96" height="30" class="card"/><rect x="84" y="374" width="96" height="4" class="accf"/><rect x="100" y="388" width="64" height="8" rx="4" class="accf"/>
+  <rect x="186" y="374" width="96" height="30" rx="4" class="reda o cvswapa" style="animation-delay:1.6s"/><rect x="202" y="388" width="64" height="8" rx="4" style="fill:#fff" class="o cvswapa" />
  </g>
  <g class="acc"><path d="M430 96 C470 60 486 50 500 20" class="o cvflow"/></g>'''
 
