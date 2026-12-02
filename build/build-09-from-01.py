@@ -56,6 +56,7 @@ CSS = r'''
 .talk>*{min-width:0}
 .rcol{display:flex;flex-direction:column;justify-content:center;min-width:0}
 #gate{position:relative}
+.introsay .intro2{margin-top:12px;font-size:.88em;color:var(--tn)}
 .thk{display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-height:120px}
 /* the thoughts are a layer of their own, above the page, top right */
 .thk-sky{position:absolute;right:-8px;top:120px;width:44%;z-index:6;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
@@ -295,7 +296,7 @@ GATE = r'''<!-- ENTRANCE -->
 s = cut(s, '<!-- ENTRANCE -->', '<!-- 2: hers', GATE)
 
 s = one(s, 'I am Edda. You answer each question first, and then I show you what the same situation led to at a real American company.',
-        'I am Edda, and I keep the record of cases that really happened. Laura Mitchell was invented for this course. The recruiters in my story were real: they wrote to the engineers of a payments company in Estonia with an offer like hers, and one engineer answered. I tell it on the next page.')
+        'I am Edda. You have just seen where one message from a recruiter can lead. On the next pages I tell you about real people who received a message like this one: what they did, what it cost their company, and what would have stopped it.</p><p class="intro2">This course has several storylines, and you have seen one of them. At the end you can start again from the top and answer differently, to see where the other choices lead.')
 
 STEPS = r'''<!-- 1 -->
   <section class="scene step two edda" data-stage="Why you" data-mood="rgba(78,124,168,.17)">
@@ -375,7 +376,7 @@ STEPS = r'''<!-- 1 -->
 
     <div class="redo">
       <button type="button" class="again" id="restart">Start again from the top</button>
-      <p class="redot">Everything opens again and your answers are cleared.</p>
+      <p class="redot">Start again and answer differently: this course has several storylines, and each one ends with its own summary.</p>
     </div>
   </section>
 '''

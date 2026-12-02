@@ -41,6 +41,13 @@ async def run(b,idx,track,path):
     await nxt(); await tick(8000); await chk('end')
     await pg.screenshot(path=f'c9/end-{idx+1}.png')
     rows=await fr.evaluate('()=>[...document.querySelectorAll("#yours .yrow")].map(r=>r.querySelector(".yl").textContent+" :: "+r.querySelector(".yv").textContent)')
+    import os
+    rs=None
+    if os.environ.get('RESTART'):
+        await fr.locator('#restart').click(); await tick(9000)
+        fr=pg.frame(name='dlstage') or pg
+        rs=await fr.evaluate('()=>({cover:!!document.getElementById("cover"), msgs:document.querySelectorAll("#msgs .msg").length, reps:document.querySelectorAll("#reps .rep").length, gateDone:document.getElementById("gate").classList.contains("done"), gateOn:document.getElementById("gate").classList.contains("on"), team:document.getElementById("chat").classList.contains("team")})')
+        print('RESTART',rs,flush=True)
     await pg.close()
     return dict(n=idx+1,track=track,path=path,poll=idx%4,step3=who,lede=lede,fb0=fb0,fb3=fb3[:60],rows=rows,over=over,errs=errs)
 async def main():
