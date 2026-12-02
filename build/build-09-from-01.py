@@ -303,9 +303,9 @@ STEPS = r'''<!-- 1 -->
     <div class="dec" data-k="s1" data-poll="1">
       <div class="colq">
         <div class="beat"><i></i><span class="bk">Why she wrote to you</span></div>
-        <p class="lede">She picked you for where you work.</p>
+        <p class="lede">A recruiter like Laura chooses people by where they work.</p>
         <p class="sit">Think of everything your work laptop is signed in to at this moment.</p>
-        <p class="q">Which of these would be worth the most to her?</p>
+        <p class="q">If a file like hers ran on it, which of these would be worth the most to her?</p>
         <div class="pollnote">No right answer &middot; whichever is true for you</div>
         <div class="opts">
         <button class="opt" data-c="money"><span class="mk"></span>Payments, invoices or the company&rsquo;s bank</button>
@@ -433,11 +433,13 @@ YOURS = r'''window.__showYours=function(){
                           : "You declined, then asked your friend for the file and ran it on your work laptop.";
     }
     row("y-chat", end==="stop" ? "held" : end==="home" ? "unsure" : "open", said, track==="friend" ? "You and Daniel" : "Your answers to Laura");
-    row("y-prof", p==="mail"?"unsure":"open",
-      p==="money" ? "Signed in to payments. A file run on it starts there." :
-      p==="data" ? "Signed in to personal data. A file run on it starts there." :
-      p==="tech" ? "Holds code, keys or admin access. A file run on it starts there." :
-      "Signed in to email and chat: enough to write to colleagues as you.");
+    var has = p==="money" ? "Signed in to payments." : p==="data" ? "Signed in to personal data." : p==="tech" ? "Holds code, keys or admin access." : "Signed in to your email and chat.";
+    var ranHere = track!=="friend" && end==="work";
+    row("y-prof", ranHere ? "open" : "held",
+      has + ( ranHere ? " The file ran on it, so this is what she can reach now."
+            : track==="friend" ? ( end==="work" ? " No file ran on it. The laptop at risk is Daniel\u2019s." : " No file ran on it." )
+            : end==="home" ? " The file ran on your home computer, so none of this was reached."
+            : " No file ran on it, so none of this was reached." ));
     row("y-todo","",
       end==="stop" ? (track==="friend" ? "Your suggestion to Daniel works for you too: ask to do the task on a call." : "You asked before running anything. Ask every recruiter the same thing.")
       : track==="friend" ? "When a friend asks if a recruiter’s file looks fine, suggest he asks her for a call instead."
@@ -478,7 +480,7 @@ s = cut(s, 'var TALE={', 'var introSlot=', TALE)
 
 PROMPTS = r'''var PROMPTS=[
    "Has this happened at a real company?",
-   "Why did she write to you?",
+   "Why does she write to people like you?",
    "Go back and ask her three things",
    "See your summary"
   ];
