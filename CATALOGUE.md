@@ -869,6 +869,7 @@ a scene-2 checklist that assembles the learner's personal action plan.
 | Course 8 | Phone Security: What Your Apps Are Allowed to See | `courses/08-phone-security.html` | Rebuilt: scanner app with five permission requests, the microphone list, the reader's own phone. ~6 min |
 | Course 9 | Fake Job Offers: What to Ask a Recruiter Before Opening a File | `courses/09-online-presence.html` | Rebuilt: branching chat with a recruiter (13 paths, all tested by `build/test-09-all-paths.py`), Edda with CoinsPaid, three requests. ~6 min |
 | Course 10 | AI Tools at Work: What Is Safe to Paste | `courses/10-ai-tools.html` | Rebuilt: two messages to rewrite before sending (level 1 with the parts marked, level 2 with nothing marked), Edda with Samsung. The part about checking what the tool gives back was dropped. ~6 min |
+| Course 11 | Handling Data: What Else Goes Out With Your Message | `courses/11-data-classification.html` | Rebuilt: a forwarded email seen as the recipient, then forwarded by the reader; the PSNI spreadsheet with a hidden sheet (real case, no narrator); a screenshot to crop. Two screens side by side on every page. ~6 min |
 | Byte 2a | Who to Check With Before You Act | `bytes/02a-verification-card.html` | Built — adapts to org size; `ORG` block at the top lets a client pre-fill their own details |
 | Byte 6b | Check Where a Link Really Goes | `bytes/06b-link-inspector.html` | Built |
 
