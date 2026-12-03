@@ -2229,6 +2229,7 @@ html.staged .redo{margin-top:14px;padding-top:12px}
 .t12-msg b{display:block;font-size:12.5px;color:#51616A;margin-bottom:2px}
 .t12-grp{display:grid;gap:5px}
 .t12-grp>span{font-size:12.5px;color:#51616A;font-weight:600}
+.t12-grp>span em{font-style:normal;font-weight:400;color:#7A878E}
 .t12-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .t12-seg button,.t12-ch button{appearance:none;font:inherit;font-size:14.5px;line-height:1.3;text-align:left;color:#1B2428;background:#F4F6F7;border:1.5px solid #C9D3D8;border-radius:10px;padding:8px 12px;cursor:pointer}
 .t12-seg button:hover,.t12-ch button:hover{border-color:#51616A}
@@ -2532,7 +2533,7 @@ html.staged .cv-art{width:min(100%,470px)}
   <div class="mark">Defence<span>Lab</span></div>
   <div class="rk">Course &middot; General awareness</div>
   <h2 class="rt">One link, one year</h2>
-  <p class="rd">You share one contract and follow the link for a year. Three settings decide who can open it at each point.</p>
+  <p class="rd">You share one price offer and follow the link for a year. Three settings decide who can open it at each point.</p>
   <div class="rsegs" id="rsegs"></div>
   <div class="rxp" id="rxp">0 XP</div>
   <div class="railowl" id="railowl"><div class="say" id="rail-say"></div></div>
@@ -2543,8 +2544,8 @@ html.staged .cv-art{width:min(100%,470px)}
   <!-- ENTRANCE -->
   <section class="gate step" id="gate" data-mood="rgba(52,140,96,.15)">
       <div class="tag">Sharing files &middot; one link, followed for a year</div>
-      <h1>You share one contract. Then you follow the link for a year.</h1>
-      <p class="sub">The signed contract has to go to Helen Ward, the client's lawyer. She needs to read it until the deal closes on 30 April.</p>
+      <h1>You share one price offer. Then you follow the link for a year.</h1>
+      <p class="sub">Your price offer has to go to Sarah Blake, who buys for Avery Hotels. She needs to read it until she decides, by 30 April.</p>
       <div class="t12" id="sim">
         <ol class="t12-track" data-track></ol>
         <div class="t12-stage"><div class="t12-ev" data-ev></div><div class="t12-who" data-who></div></div>
@@ -2581,6 +2582,7 @@ html.staged .cv-art{width:min(100%,470px)}
       <div class="yrow" id="y-sim"><span class="yl">Your link after a year</span><span class="yv">&mdash;</span></div>
       <div class="yrow" id="y-ms"><span class="yl">The link at Microsoft</span><span class="yv">&mdash;</span></div>
       <div class="yrow" id="y-do"><span class="yl">Three settings</span><span class="yv">&mdash;</span></div>
+      <div class="yrow" id="y-lim"><span class="yl">What the settings cannot do</span><span class="yv">&mdash;</span></div>
       <div class="yrow" id="y-own"><span class="yl">One thing to do today</span><span class="yv">&mdash;</span></div>
     </div>
 
@@ -2933,10 +2935,11 @@ html.staged .cv-art{width:min(100%,470px)}
     }
     var a=EXP.sim||{bad:[],still:false}, m=EXP.ms||{c:"extend"};
     row("y-sim", a.bad.length?"open":(a.still?"unsure":"held"),
-      a.bad.length ? a.bad.join(" ") : (a.still ? "Nobody opened it who should not. Helen can still open it, long after the deal closed." : "Nobody outside your company can open it. The end date closed the link."));
+      a.bad.length ? a.bad.join(" ") : (a.still ? "Nobody opened it who should not. The access has no end date, so it stays until you remove it." : "Nobody opened it who should not, and the end date closed the link."));
     row("y-ms", m.c==="new"?"held":"unsure", m.c==="new" ? "You chose a new link for one folder. The team moved the end date by 30 years." : "You moved the end date, as the team did. Theirs moved by 30 years.");
-    row("y-do","", "Share the file, not the folder it sits in. Name the people who may open it. Set an end date.");
-    row("y-own","", "Open the Share window of a file you sent to someone months ago. It lists who can still open it.");
+    row("y-do","", "Share the file, not its folder. Name the people. Set an end date, or remove the access when the work is done.");
+    row("y-lim","", "Someone who can open a file can still save a copy and send it on.");
+    row("y-own","", "Open Share on a file you sent months ago and see who still has access.");
     box.classList.remove("said"); void box.offsetWidth; box.classList.add("said");
   };
   var tpl=document.getElementById("bldg-tpl");
@@ -3953,22 +3956,22 @@ html.staged .cv-art{width:min(100%,470px)}
   (function(){
     var root=$("sim"); if(!root) return;
     var tr=root.querySelector("[data-track]"), ev=root.querySelector("[data-ev]"), who=root.querySelector("[data-who]");
-    var STOPS=[["Today","You share the contract"],["Next morning","Helen opens it"],["A week later","She forwards your email"],["Three months later","New files in the folder"],["A year later","A mailbox is broken into"]];
+    var STOPS=[["Today","You share the offer"],["Next morning","Sarah opens it"],["A week later","She forwards your email"],["Three months later","New files in the folder"],["A year later","Sarah has changed jobs"]];
     var st, cur, marks, sub, finished=false;
-    function reset(){ st={what:null,who:null,until:null,mark:false,changed:false}; cur=0; marks=[]; sub=null; }
+    function reset(){ st={what:null,who:null,until:null,paul:false,changed:false}; cur=0; marks=[]; sub=null; }
     function expired(){ return st.until==="date" && cur>=3; }
-    function things(){ return st.what==="folder" ? (cur>=3?"the folder, now 8 files":"the folder, 6 files") : "the contract"; }
+    function things(){ return st.what==="folder" ? (cur>=3?"the folder, now 8 files":"the folder, 6 files") : "the offer"; }
     function drawWho(){
-      if(cur===0 && !sub){ who.innerHTML='<h4>Who can open it</h4><p class="none">Nobody outside your company yet.</p>'; return; }
+      if(cur===0){ who.innerHTML='<h4>Who can open it</h4><p class="none">Nobody outside your company yet.</p>'; return; }
       var ex=expired(), any=st.who==="any";
-      var h='<h4>Your Share window says</h4><div class="set"><span><b>'+(st.what==="folder"?"Folder: Hartwell deal":"File: Hartwell contract.pdf")+'</b></span><span>'+(any?"Anyone who has the link":"Helen Ward"+(st.mark?", Mark Ellis":""))+'</span><em>'+(st.until==="date"?(ex?"Ended on 30 April":"Ends on 30 April"):"No end date")+"</em></div><h4>Who can really open "+(st.what==="folder"?"the folder":"it")+" now</h4>";
-      h+=person("HW","Helen Ward","the client’s lawyer",!ex,false);
+      var h='<h4>Your Share window says</h4><div class="set"><span><b>'+(st.what==="folder"?"Folder: Avery offer":"File: Offer for Avery Hotels.pdf")+'</b></span><span>'+(any?"Anyone who has the link":"Sarah Blake"+(st.paul?", Paul Grant":""))+'</span><em>'+(st.until==="date"?(ex?"Ended on 30 April":"Ends on 30 April"):"No end date")+"</em></div><h4>Who can really open "+(st.what==="folder"?"the folder":"it")+" now</h4>";
+      if(cur<4) h+=person("SB","Sarah Blake","buyer at Avery Hotels",!ex,false);
+      else h+=person("SB","Sarah Blake","now at another company",!ex&&any,true);
       if(cur>=2){
-        var seen=cur>2||sub==="done";
-        h+=person("ME","Mark Ellis","her assistant",!ex&&seen&&(any||st.mark),false);
-        h+=person("?","The other side’s lawyer","copied in by Helen",!ex&&seen&&any,true);
+        var seen=cur>2||sub==="done"||any;
+        h+=person("PG","Paul Grant","finance at Avery Hotels",!ex&&seen&&(any||st.paul),false);
+        h+=person("?","Another supplier","your competitor",!ex&&seen&&any,true);
       }
-      if(cur>=4) h+=person("!","An outsider","reading Mark’s mailbox",!ex&&(any||st.mark),true);
       who.innerHTML=h;
     }
     function nextBtn(label){ return '<button type="button" class="t12-go" data-next>'+label+" →</button>"; }
@@ -3977,63 +3980,61 @@ html.staged .cv-art{width:min(100%,470px)}
       track(tr,STOPS,cur,marks);
       var h="<h4>"+STOPS[cur][0]+"</h4>";
       if(cur===0){
-        function grp(k,label,o){ return '<div class="t12-grp"><span>'+label+'</span><div class="t12-seg">'+o.map(function(x){ return '<button type="button" data-set="'+k+":"+x[0]+'"'+(st[k]===x[0]?' class="on"':"")+">"+x[1]+"</button>"; }).join("")+"</div></div>"; }
-        h+=grp("what","What you share",[["file","Only the contract"],["folder","The folder “Hartwell deal”, 6 files"]])
-          +grp("who","Who can open the link",[["any","Anyone who has the link"],["named","Only Helen, after she signs in"]])
-          +grp("until","Until when",[["none","No end date"],["date","Until 30 April"]])
-          +'<button type="button" class="t12-go" data-share'+(st.what&&st.who&&st.until?"":" disabled")+">Share with Helen →</button>";
+        function grp(k,label,o,note){ return '<div class="t12-grp"><span>'+label+(note?" <em>"+note+"</em>":"")+'</span><div class="t12-seg">'+o.map(function(x){ return '<button type="button" data-set="'+k+":"+x[0]+'"'+(st[k]===x[0]?' class="on"':"")+">"+x[1]+"</button>"; }).join("")+"</div></div>"; }
+        h+=grp("what","What you share",[["file","Only the offer"],["folder","The folder “Avery offer”, 6 files"]])
+          +grp("who","Who can open the link",[["any","Anyone who has the link"],["named","Only Sarah, after she signs in"]])
+          +grp("until","Until when",[["none","No end date"],["date","Until 30 April"]],"(where a service has no end date, you remove the access yourself on that day)")
+          +'<button type="button" class="t12-go" data-share'+(st.what&&st.who&&st.until?"":" disabled")+">Share with Sarah →</button>";
       } else if(cur===1){
-        if(st.who==="any" && !st.changed) h+="<p>Helen opens the contract on her phone. Nothing asks her to sign in.</p>"+nextBtn(NEXT[1]);
-        else if(!sub) h+='<div class="t12-msg"><b>Helen Ward</b>I am on the train and it wants me to sign in. Could you just send an ordinary link?</div><div class="t12-ch"><button type="button" data-pick="loosen">Change it to “Anyone who has the link”</button><button type="button" data-pick="ask">Ask her to sign in with her work email</button></div>';
-        else h+='<p class="res">'+(st.changed?"You change the setting, and Helen opens the contract at once. From now on the link opens for anyone who has it.":"Helen signs in ten minutes later and opens the contract.")+"</p>"+nextBtn(NEXT[1]);
+        if(st.who==="any" && !st.changed) h+="<p>Sarah opens the offer on her phone. Nothing asks her to sign in.</p>"+nextBtn(NEXT[1]);
+        else if(!sub) h+='<div class="t12-msg"><b>Sarah Blake</b>I am on the train and it wants me to sign in. Could you just send an ordinary link?</div><div class="t12-ch"><button type="button" data-pick="loosen">Change it to “Anyone who has the link”</button><button type="button" data-pick="ask">Ask her to sign in with her work email</button></div>';
+        else h+='<p class="res">'+(st.changed?"You change the setting, and Sarah opens the offer at once. From now on the link opens for anyone who has it.":"Sarah signs in ten minutes later and opens the offer.")+"</p>"+nextBtn(NEXT[1]);
       } else if(cur===2){
-        h+="<p>Helen forwards your email to her assistant, Mark Ellis, and copies in the lawyer of the other side.</p>";
-        if(st.who==="any") h+='<p class="res bad">Both press the link, and it opens. Your Share window does not list their names.</p>'+nextBtn(NEXT[2]);
-        else if(!sub) h+='<p class="res">Both press the link and see “You need access”. Mark sends you a request. The other lawyer does not.</p><div class="t12-ch"><button type="button" data-pick="give">Give Mark access</button><button type="button" data-pick="keep">Leave it with Helen only</button></div>';
-        else h+='<p class="res good">'+(st.mark?"Mark is added by name. The other lawyer still cannot open it.":"Helen shows Mark the contract herself. The other lawyer cannot open it.")+"</p>"+nextBtn(NEXT[2]);
+        h+="<p>Sarah forwards your email to Paul Grant in her finance team. She also forwards it to another supplier and asks him to beat your price.</p>";
+        if(st.who==="any") h+='<p class="res bad">Both press the link, and it opens. Your competitor now reads your whole offer. Your Share window does not list either name.</p>'+nextBtn(NEXT[2]);
+        else if(!sub) h+='<p class="res">Both press the link and see “You need access”. Paul sends you a request. The other supplier does not.</p><div class="t12-ch"><button type="button" data-pick="give">Give Paul access</button><button type="button" data-pick="keep">Leave it with Sarah only</button></div>';
+        else h+='<p class="res good">'+(st.paul?"Paul is added by name.":"Sarah shows Paul the offer herself.")+" The other supplier cannot open the link. He knows only what Sarah chose to tell him.</p>"+nextBtn(NEXT[2]);
       } else if(cur===3){
-        h+="<p>The deal closed on 30 April. Today you save two new files into the folder Hartwell deal: next year’s price calculation and a note about the client’s late payments.</p>";
-        if(st.until==="date") h+='<p class="res good">The link stopped working on 30 April. Nobody outside your company can open the contract'+(st.what==="folder"?" or the folder":"")+".</p>";
-        else if(st.what==="folder") h+='<p class="res bad">Everyone who can open the folder now sees the two new files as well. A shared folder also shares what is put into it later.</p>';
-        else h+='<p class="res">You shared one file, so the new files reach nobody. The contract itself can still be opened: the link has no end date.</p>';
+        h+="<p>Avery Hotels signed with you in April. Today you save two new files into the folder Avery offer: your cost calculation, and the offer you are preparing for another hotel group.</p>";
+        if(st.until==="date") h+='<p class="res good">The link stopped working on 30 April. Nobody outside your company can open the offer'+(st.what==="folder"?" or the folder":"")+".</p>";
+        else if(st.what==="folder") h+='<p class="res bad">Everyone who can open the folder now sees both new files, your costs included. A shared folder also shares what is put into it later.</p>';
+        else h+='<p class="res">You shared one file, so the new files reach nobody. The offer itself can still be opened: the link has no end date.</p>';
         h+=nextBtn(NEXT[3]);
       } else {
-        h+="<p>Helen’s law firm writes to its clients: an outsider got into Mark Ellis’s mailbox. Your email with the link is in it.</p>";
-        if(st.until==="date") h+='<p class="res good">The link ended on 30 April. The outsider gets nothing from it.</p>';
-        else if(st.who==="any") h+='<p class="res bad">The outsider presses the link and opens '+things()+".</p>";
-        else if(st.mark) h+='<p class="res bad">The outsider is signed in as Mark, and Mark has access. He opens '+things()+".</p>";
-        else h+='<p class="res good">The link asks for Helen’s sign-in. The outsider cannot open it.</p>';
+        h+="<p>Sarah left Avery Hotels in the summer and now buys for a different company. She kept your link in her own notes.</p>";
+        if(st.until==="date") h+='<p class="res good">The link ended on 30 April. It opens nothing.</p>';
+        else if(st.who==="any") h+='<p class="res bad">The link still opens '+things()+" for her, at her new company.</p>";
+        else h+='<p class="res good">The link asks for her Avery Hotels sign-in, and that account was closed when she left. It opens nothing for her.</p>';
         h+= finished ? '<button type="button" class="t12-go alt" data-again>Run the year again with other settings</button>' : nextBtn(NEXT[4]);
       }
       ev.innerHTML=h; drawWho();
     }
     function mark(){
-      var ex=expired(), any=st.who==="any";
+      var any=st.who==="any";
+      if(cur===1) marks[1]=st.changed?"bad":"ok";
       if(cur===2) marks[2]=any?"bad":"ok";
       if(cur===3) marks[3]=(st.until!=="date" && st.what==="folder")?"bad":"ok";
-      if(cur===1) marks[1]=st.changed?"bad":"ok";
-      if(cur===0) marks[0]="";
     }
     function end(){
       var ex=st.until==="date", any=st.who==="any", bad=[];
-      if(any) bad.push("The other side’s lawyer read the contract.");
-      if(!ex && st.what==="folder") bad.push("Your price calculation and the note about late payments reached "+(any?"everyone with the link":"the law firm")+".");
-      if(!ex && (any||st.mark)) bad.push("A year later an outsider opened "+(st.what==="folder"?"the folder":"the contract")+".");
-      marks[4]=(!ex && (any||st.mark))?"bad":"ok";
-      E.sim={bad:bad, still:!ex, st:st};
+      if(any) bad.push("A competing supplier read your offer.");
+      if(!ex && st.what==="folder") bad.push("Your cost calculation and an offer for another client reached "+(any?"everyone who had the link":"Avery Hotels")+".");
+      if(!ex && any) bad.push("A year later the link still worked for Sarah at her new company.");
+      marks[4]=(!ex && any)?"bad":"ok";
+      E.sim={bad:bad, still:!ex};
       finished=true; draw();
-      var fb = bad.length ? bad.join(" ")+" Three settings decide this: share the file and not the folder, name the people, and set an end date."
-        : ex ? "Nobody opened the contract who should not, and after 30 April nobody outside could open it at all. The end date did that without you."
-        : "Nobody opened the contract who should not. Helen can still open it a year after the deal closed: an end date would have closed that as well.";
+      var fb = bad.length ? bad.join(" ")+" Three settings decide this: share the file and not the folder, name the people, and set an end date or remove the access when the work is done."
+        : ex ? "Nobody opened the offer who should not, and after 30 April the link opened nothing. The end date did that without you."
+        : "Nobody opened the offer who should not. The access has no end date, so it stays until you remove it yourself.";
       finish("g-ok","g-no","g-vt",!bad.length,fb,"The link after a year");
     }
     root.addEventListener("click",function(e){
       var b=e.target.closest("button"); if(!b) return;
       if(b.dataset.set){ var p=b.dataset.set.split(":"); st[p[0]]=p[1]; draw(); return; }
-      if(b.hasAttribute("data-share")){ mark(); cur=1; sub=null; draw(); return; }
+      if(b.hasAttribute("data-share")){ cur=1; sub=null; draw(); return; }
       if(b.dataset.pick){
         if(b.dataset.pick==="loosen"){ st.who="any"; st.changed=true; }
-        if(b.dataset.pick==="give") st.mark=true;
+        if(b.dataset.pick==="give") st.paul=true;
         sub="done"; draw(); return;
       }
       if(b.hasAttribute("data-next")){ mark(); if(cur===4){ end(); return; } cur++; sub=null; draw(); return; }
