@@ -39,6 +39,9 @@ COURSES = {
  '10': dict(n=10, mins=6, topic='AI Tools at Work', head='What Is Safe to Paste',
             tease='You will rewrite a message so that the AI tool still does the job, and nothing confidential leaves with it.',
             acc='#8E7DF0'),
+ '12': dict(n=12, mins=5, topic='Sharing Files', head='Who Can Open Your Link',
+            tease='You will follow one shared link for a year and learn the three settings that decide who can open it.',
+            acc='#4FA3E0'),
  '11': dict(n=11, mins=6, topic='Handling Data', head='What Else Goes Out With Your Message',
             tease='You will learn three quick checks for an email, a file and a screenshot before you send them.',
             acc='#3FBF7F'),
@@ -184,6 +187,16 @@ ART['11'] = '''
   <rect x="186" y="374" width="96" height="30" rx="4" class="reda o cvswapa" style="animation-delay:1.6s"/><rect x="202" y="388" width="64" height="8" rx="4" style="fill:#fff" class="o cvswapa" />
  </g>
  <g class="acc"><path d="M430 96 C470 60 486 50 500 20" class="o cvflow"/></g>'''
+
+ART['12'] = '''
+ <g class="o cvfloat">
+  <rect x="150" y="60" width="220" height="130" rx="18" class="card"/>
+  <rect x="174" y="84" width="110" height="12" rx="6" class="accf"/>
+  <rect x="174" y="110" width="170" height="9" rx="4.5" class="dim"/><rect x="174" y="130" width="150" height="9" rx="4.5" class="dim"/><rect x="174" y="150" width="120" height="9" rx="4.5" class="dim"/>
+ </g>
+ <g class="acc"><path d="M260 190 C260 250 100 240 100 320" class="o cvflow"/><path d="M260 190 C260 260 210 260 210 320" class="o cvflow" style="--d:.5s"/><path d="M260 190 C260 260 320 260 320 320" class="o cvflow" style="--d:1s"/><path d="M260 190 C260 250 430 240 430 320" class="o cvflow" style="--d:1.5s"/></g>
+''' + ''.join('<g><circle cx="%d" cy="360" r="38" class="%s"%s/><circle cx="%d" cy="348" r="12" style="fill:#fff;opacity:.9"/><path d="M%d 384 a22 18 0 0 1 44 0" style="fill:#fff;opacity:.9"/></g>' % (x, cls, extra, x, x-22) for x, cls, extra in ((100, 'accf', ''), (210, 'accf', ''), (320, 'reda o cvswapa', ' style="animation-delay:1s"'), (430, 'reda o cvswapa', ' style="animation-delay:1.6s"'))) + '''
+'''
 
 CSS = r'''
 #cover{position:fixed;inset:0;z-index:9000;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:2vw;
